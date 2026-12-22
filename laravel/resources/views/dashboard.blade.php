@@ -1,17 +1,55 @@
+@php
+    $user = auth()->user();
+    $role = $user->role;
+@endphp
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
             {{ __('Dashboard') }}
+            <span class="ms-2 text-sm font-normal text-gray-500">{{ $role->label() }}</span>
         </h2>
     </x-slot>
 
     <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
-                <div class="p-6 text-gray-900">
-                    {{ __("You're logged in!") }}
+        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            @can('viewAny', App\Models\Design::class)
+                @php
+                    $designs = App\Models\Design::query()->when(! $user->isAdmin(), fn ($q) => $q->ownedBy($user));
+                @endphp
+                <a href="{{ route('admin.designs.index') }}" class="block bg-white shadow-sm sm:rounded-lg p-6 hover:ring-2 hover:ring-indigo-200">
+                    <div class="text-sm text-gray-500">{{ $user->isAdmin() ? 'Designs' : 'My designs' }}</div>
+                    <div class="mt-1 text-3xl font-semibold">{{ (clone $designs)->count() }}</div>
+                    <div class="mt-1 text-sm text-amber-700">{{ (clone $designs)->where('status', 'submitted')->count() }} waiting for review</div>
+                </a>
+            @endcan
+            @can('viewAny', App\Models\Box::class)
+                <a href="{{ route('admin.boxes.index') }}" class="block bg-white shadow-sm sm:rounded-lg p-6 hover:ring-2 hover:ring-indigo-200">
+                    <div class="text-sm text-gray-500">Boxes</div>
+                    <div class="mt-1 text-3xl font-semibold">{{ App\Models\Box::count() }}</div>
+                    <div class="mt-1 text-sm text-gray-500">{{ App\Models\Box::active()->count() }} shown on the site</div>
+                </a>
+            @endcan
+            @can('viewAny', App\Models\Enquiry::class)
+                <a href="{{ route('admin.enquiries.index', ['status' => 'new']) }}" class="block bg-white shadow-sm sm:rounded-lg p-6 hover:ring-2 hover:ring-indigo-200">
+                    <div class="text-sm text-gray-500">New enquiries</div>
+                    <div class="mt-1 text-3xl font-semibold">{{ App\Models\Enquiry::where('status', 'new')->count() }}</div>
+                    <div class="mt-1 text-sm text-gray-500">{{ App\Models\Enquiry::count() }} in total</div>
+                </a>
+            @endcan
+            @can('viewAny', App\Models\Category::class)
+                <a href="{{ route('admin.categories.index') }}" class="block bg-white shadow-sm sm:rounded-lg p-6 hover:ring-2 hover:ring-indigo-200">
+                    <div class="text-sm text-gray-500">Categories</div>
+                    <div class="mt-1 text-3xl font-semibold">{{ App\Models\Category::count() }}</div>
+                </a>
+            @endcan
+
+            @if ($role === App\Enums\Role::Jeweller)
+                <div class="sm:col-span-2 lg:col-span-4 bg-white shadow-sm sm:rounded-lg p-6 text-gray-700">
+                    <p>Welcome, {{ $user->name }}. Your purchases, downloads and membership will appear here.</p>
+                    {{-- TODO(commerce): purchases, download history and membership for jewellers. --}}
+                    <p class="mt-3"><a class="text-indigo-600 underline" href="{{ route('boxes.index') }}">Browse jewellery boxes</a></p>
                 </div>
-            </div>
+            @endif
         </div>
     </div>
 </x-app-layout>

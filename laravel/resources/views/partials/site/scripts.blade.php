@@ -1,0 +1,10 @@
+		<script src="{{ asset('theme/libs/popper/js/popper.min.js') }}"></script>
+		<script src="{{ asset('theme/libs/jquery/js/jquery.min.js') }}"></script>
+		<script src="{{ asset('theme/libs/bootstrap/js/bootstrap.min.js') }}"></script>
+		<script src="{{ asset('theme/libs/slick/js/slick.min.js') }}"></script>
+		<script src="{{ asset('theme/libs/mmenu/js/jquery.mmenu.all.min.js') }}"></script>
+		<script src="{{ asset('theme/libs/slider/js/tmpl.js') }}"></script>
+		<script src="{{ asset('theme/libs/slider/js/jquery.dependClass-0.1.js') }}"></script>
+		<script src="{{ asset('theme/libs/slider/js/draggable-0.1.js') }}"></script>
+		<script src="{{ asset('theme/libs/slider/js/jquery.slider.js') }}"></script>
+		<script src="{{ asset('theme/assets/js/app.js') }}"></script>

@@ -1,0 +1,355 @@
+/* Ported from html/jewellery-packaging-boxes.html inline <style> blocks. Keep in sync with the frontend team's changes. */
+/* Split header navigation: retain the theme's original menu typography. */
+@media (min-width: 992px) {
+  .header-desktop .site-navigation.left > nav > ul > li:nth-child(n+5) { display: none !important; }
+}
+@media (max-width: 991px) {
+  .site-mobile-navigation .site-navigation.left > nav > ul > li:nth-child(n+5) { display: block !important; }
+}
+
+/* Desktop: one balanced row with navigation split around the centred logo. */
+@media (min-width: 992px) {
+  #site-header .header-desktop .header-wrapper .section-container > .row {
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+  }
+  #site-header .header-desktop .header-left,
+  #site-header .header-desktop .header-right {
+    display: none !important;
+  }
+  #site-header .header-desktop .header-center {
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: clamp(14px, 2vw, 36px) !important;
+  }
+  #site-header .header-desktop .site-navigation.left,
+  #site-header .header-desktop .site-navigation.right {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+  #site-header .header-desktop .site-navigation.left {
+    justify-content: flex-end !important;
+  }
+  #site-header .header-desktop .site-navigation.right {
+    justify-content: flex-start !important;
+  }
+  #site-header .header-desktop .site-logo {
+    flex: 0 0 auto !important;
+    margin: 0 clamp(12px, 1.8vw, 34px) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  #site-header .header-desktop .site-navigation > nav,
+  #site-header .header-desktop .site-navigation > nav > ul {
+    width: auto !important;
+  }
+  #site-header .header-desktop .site-navigation > nav > ul {
+    display: flex !important;
+    flex-flow: row nowrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: clamp(10px, 1.35vw, 25px) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    white-space: nowrap !important;
+  }
+  #site-header .header-desktop .site-navigation > nav > ul > li {
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    white-space: nowrap !important;
+  }
+  #site-header .header-desktop .site-navigation > nav > ul > li > a {
+    white-space: nowrap !important;
+  }
+}
+/* Hide search, account, wishlist and cart controls in the header on all sizes. */
+#site-header .search-box,
+#site-header .login-header,
+#site-header .my-account,
+#site-header .wishlist-box,
+#site-header .mojuri-topcart,
+#site-header .shop-page {
+  display: none !important;
+}
+@media (max-width: 991px) {
+  #site-header .header-mobile .header-right {
+    display: none !important;
+  }
+}
+
+.page-catalogue-publishing { color:#716b67; }
+
+
+.vbc-catalogue-eyebrow,.vbc-catalogue-kicker {
+  display:inline-block;
+  color:#B9785E;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:3px;
+  line-height:1.5;
+  margin-bottom:18px;
+}
+
+
+
+
+.vbc-catalogue-intro { padding-top:90px; padding-bottom:90px; }
+.vbc-catalogue-intro-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:70px;
+  align-items:center;
+}
+.vbc-catalogue-intro-copy h2,.vbc-catalogue-section-heading h2 {
+  color:#B9785E;
+  font-family:inherit;
+  font-size:clamp(32px,3.4vw,48px);
+  font-weight:400;
+  line-height:1.15;
+  margin:0 0 20px;
+}
+.vbc-catalogue-intro-copy p,.vbc-catalogue-section-heading p {
+  color:#77716d;
+  font-size:15px;
+  line-height:1.9;
+  margin:0 0 15px;
+}
+.vbc-catalogue-intro-image img {
+  display:block;
+  width:100%;
+  height:480px;
+  object-fit:cover;
+  border:1px solid rgba(185,120,94,.28);
+  padding:8px;
+  box-sizing:border-box;
+}
+
+
+.vbc-catalogue-section-heading p { margin:0; }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media(max-width:991px) {
+ .vbc-catalogue-intro-grid { gap:35px; }
+ 
+ 
+}
+@media(max-width:767px) {
+ 
+ 
+ 
+ .vbc-catalogue-intro { padding-top:58px; padding-bottom:58px; }
+ .vbc-catalogue-intro-grid { grid-template-columns:1fr; gap:28px; }
+ .vbc-catalogue-intro-image img { height:340px; }
+ .vbc-catalogue-services,
+ 
+ .vbc-catalogue-service-grid,
+ 
+ 
+}
+
+.vbc-catalogue-download-gallery { background:#FEF9F3; padding-top:78px; padding-bottom:88px; }
+.vbc-catalogue-gallery-heading { text-align:center; max-width:760px; margin:0 auto 42px; }
+.vbc-catalogue-gallery-heading h2 { color:#B9785E; font-family:inherit; font-size:clamp(30px,3.2vw,44px); font-weight:400; line-height:1.15; margin:0 0 13px; }
+.vbc-catalogue-gallery-heading p { color:#77716d; font-size:15px; line-height:1.8; margin:0; }
+.vbc-catalogue-download-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:24px; }
+.vbc-catalogue-download-card { min-width:0; background:#fff; border:1px solid rgba(185,120,94,.22); padding:10px; text-align:center; }
+.vbc-catalogue-image-link { display:block; overflow:hidden; background:#F8F0E9; }
+.vbc-catalogue-image-link img { display:block; width:100%; aspect-ratio:1/1; object-fit:cover; transition:transform .35s ease; }
+.vbc-catalogue-image-link:hover img { transform:scale(1.035); }
+.vbc-catalogue-download-button {
+ display:inline-flex; align-items:center; justify-content:center; gap:9px; min-width:145px;
+ margin:13px auto 2px; padding:11px 20px; border:1px solid #B9785E; border-radius:0;
+ background:#F8EEE7; color:#A9654D !important; font-size:11px; font-weight:600;
+ letter-spacing:2px; line-height:1.3; text-transform:uppercase; text-decoration:none !important;
+ transition:background .2s ease,color .2s ease,border-color .2s ease;
+}
+.vbc-catalogue-download-button span { font-size:17px; line-height:1; }
+.vbc-catalogue-download-button:hover,.vbc-catalogue-download-button:focus { background:#B9785E; border-color:#B9785E; color:#fff !important; }
+@media(max-width:991px) { .vbc-catalogue-download-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; } }
+@media(max-width:575px) {
+ .vbc-catalogue-download-gallery { padding-top:55px; padding-bottom:60px; }
+ .vbc-catalogue-gallery-heading { margin-bottom:28px; }
+ .vbc-catalogue-download-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+ .vbc-catalogue-download-card { padding:7px; }
+ .vbc-catalogue-download-button { min-width:0; width:100%; box-sizing:border-box; padding:10px 7px; font-size:10px; letter-spacing:1px; }
+}
+
+.vbc-packaging-gallery { background:#fff; padding-top:64px; padding-bottom:88px; }
+
+.vbc-packaging-product-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:24px; }
+.vbc-packaging-product-card { min-width:0; padding:10px; text-align:center; background:#fff; border: none; }
+.vbc-packaging-product-image { display:block; overflow:hidden; background:#F8F0E9; }
+.vbc-packaging-product-image img { display:block; width:100%; aspect-ratio:1/1; object-fit:cover; transition:transform .35s ease; }
+.vbc-packaging-product-image:hover img { transform:scale(1.035); }
+.vbc-packaging-view-button {
+ display:inline-flex; align-items:center; justify-content:center; min-width:145px;
+ margin:13px auto 2px; padding:11px 20px; border:1px solid #B9785E;
+ background:#F8EEE7; color:#A9654D !important; font-size:11px; font-weight:600;
+ letter-spacing:2px; line-height:1.3; text-transform:uppercase; text-decoration:none !important;
+ transition:background .2s ease,color .2s ease,border-color .2s ease;
+}
+.vbc-packaging-view-button:hover,.vbc-packaging-view-button:focus { background:#B9785E; border-color:#B9785E; color:#fff !important; }
+@media(max-width:991px) { .vbc-packaging-product-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; } }
+@media(max-width:575px) {
+ .vbc-packaging-gallery { padding-top:48px; padding-bottom:58px; }
+ .vbc-packaging-product-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+ .vbc-packaging-product-card { padding:7px; }
+ .vbc-packaging-view-button { min-width:0; width:100%; box-sizing:border-box; padding:10px 7px; font-size:10px; letter-spacing:1px; }
+}
+
+.vbc-packaging-product-card {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Show the complete custom 1920 x 300 banner image without a dark overlay. */
+#title.page-title {
+  background-image: url("media/banner/vbc_packaging_banner.jpg.jpeg") !important;
+  background-size: 100% 100% !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  height: 300px !important;
+  min-height: 300px !important;
+  padding: 0 15px !important;
+  margin: 0 0 60px !important;
+  border: 0 !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: center !important;
+}
+#title.page-title .section-container {
+  width: 100%;
+}
+#title.page-title .content-title-heading,
+#title.page-title .breadcrumbs {
+  position: relative;
+  z-index: 1;
+}
+#title.page-title .content-title-heading .text-title-heading {
+  color: #fff !important;
+  text-shadow: 0 1px 4px rgba(0,0,0,.12);
+}
+#title.page-title .breadcrumbs,
+#title.page-title .breadcrumbs a,
+#title.page-title .breadcrumbs .delimiter {
+  color: #fff !important;
+}
+@media (max-width: 767px) {
+  #title.page-title {
+    height: clamp(150px, 42vw, 200px) !important;
+    min-height: clamp(150px, 42vw, 200px) !important;
+    /* Stretch the full-width banner to the mobile container so no sides are cropped. */
+    background-size: 100% 100% !important;
+    background-position: center center !important;
+    padding: 0 12px !important;
+    margin-bottom: 40px !important;
+  }
+  #title.page-title .content-title-heading .text-title-heading {
+    font-size: clamp(24px, 6vw, 32px) !important;
+    line-height: 1.2 !important;
+  }
+  #title.page-title .breadcrumbs {
+    font-size: 12px !important;
+  }
+}
+
+/* Match the enlarged header logo used on index2.html across every page. */
+.site-header .site-logo img {
+    max-height: 65px !important;
+    height: 65px !important;
+    width: auto !important;
+    max-width: none !important;
+    object-fit: contain;
+}
+
+.vbc-packaging-intro {
+  width: 100%;
+  padding: 58px 20px 38px;
+  text-align: center;
+  box-sizing: border-box;
+}
+.vbc-packaging-intro-inner {
+  max-width: 850px;
+  margin: 0 auto;
+}
+.vbc-packaging-intro-kicker {
+  display: block;
+  margin-bottom: 14px;
+  color: #a97860;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+.vbc-packaging-intro h2 {
+  margin: 0 0 16px;
+  color: #b77c64;
+  font-size: clamp(30px, 3.4vw, 46px);
+  font-weight: 400;
+  line-height: 1.2;
+}
+.vbc-packaging-intro p {
+  max-width: 760px;
+  margin: 0 auto;
+  color: #777;
+  font-size: 16px;
+  line-height: 1.85;
+}
+@media (max-width: 767px) {
+  .vbc-packaging-intro {
+    padding: 42px 20px 26px;
+  }
+  .vbc-packaging-intro h2 {
+    font-size: 29px;
+  }
+  .vbc-packaging-intro p {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+}
+
+/* VBC logo size increased by 10 percent on all pages */
+.site-logo img { transform: scale(1.1); transform-origin: center center; }
+
+/* Laravel additions for the dynamic box pages (not in the static HTML). */
+.vbc-box-filters { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 30px; }
+.vbc-box-filters select, .vbc-box-filters input { height: 44px; padding: 0 14px; border: 1px solid #ddd; min-width: 200px; }
+.vbc-box-card-name { text-align: center; margin: 10px 0 6px; font-size: 15px; }
+.vbc-box-empty { text-align: center; padding: 40px 0; }
+.vbc-box-pagination { margin-top: 30px; display: flex; justify-content: center; }
+.vbc-box-detail { margin-bottom: 50px; }
+.vbc-box-detail-image { width: 100%; height: auto; margin-bottom: 25px; }
+.vbc-box-code, .vbc-box-category { color: #868686; margin-bottom: 6px; }
+.vbc-box-description { margin: 18px 0; line-height: 1.8; }
+.vbc-box-specs { width: 100%; margin: 10px 0 20px; }
+.vbc-box-specs th { width: 120px; padding: 8px 0; font-weight: 600; vertical-align: top; }
+.vbc-box-specs td { padding: 8px 0; }
+.vbc-box-enquiry { margin-top: 30px; padding-top: 25px; border-top: 1px solid #eee; }
+.vbc-box-enquiry h3 { font-size: 24px; margin-bottom: 18px; }
+.vbc-box-related-title { text-align: center; margin: 20px 0 25px; font-size: 28px; }

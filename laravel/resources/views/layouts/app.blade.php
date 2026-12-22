@@ -29,6 +29,7 @@
 
             <!-- Page Content -->
             <main>
+                @include('admin.partials.flash')
                 {{ $slot }}
             </main>
         </div>

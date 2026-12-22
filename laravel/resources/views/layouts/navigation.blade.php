@@ -15,6 +15,26 @@
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
+                    @can('viewAny', App\Models\Design::class)
+                        <x-nav-link :href="route('admin.designs.index')" :active="request()->routeIs('admin.designs.*')">
+                            {{ auth()->user()->isAdmin() ? __('Designs') : __('My designs') }}
+                        </x-nav-link>
+                    @endcan
+                    @can('viewAny', App\Models\Box::class)
+                        <x-nav-link :href="route('admin.boxes.index')" :active="request()->routeIs('admin.boxes.*')">
+                            {{ __('Boxes') }}
+                        </x-nav-link>
+                    @endcan
+                    @can('viewAny', App\Models\Category::class)
+                        <x-nav-link :href="route('admin.categories.index')" :active="request()->routeIs('admin.categories.*')">
+                            {{ __('Categories') }}
+                        </x-nav-link>
+                    @endcan
+                    @can('viewAny', App\Models\Enquiry::class)
+                        <x-nav-link :href="route('admin.enquiries.index')" :active="request()->routeIs('admin.enquiries.*')">
+                            {{ __('Enquiries') }}
+                        </x-nav-link>
+                    @endcan
                 </div>
             </div>
 
@@ -70,6 +90,18 @@
             <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                 {{ __('Dashboard') }}
             </x-responsive-nav-link>
+            @can('viewAny', App\Models\Design::class)
+                <x-responsive-nav-link :href="route('admin.designs.index')" :active="request()->routeIs('admin.designs.*')">{{ __('Designs') }}</x-responsive-nav-link>
+            @endcan
+            @can('viewAny', App\Models\Box::class)
+                <x-responsive-nav-link :href="route('admin.boxes.index')" :active="request()->routeIs('admin.boxes.*')">{{ __('Boxes') }}</x-responsive-nav-link>
+            @endcan
+            @can('viewAny', App\Models\Category::class)
+                <x-responsive-nav-link :href="route('admin.categories.index')" :active="request()->routeIs('admin.categories.*')">{{ __('Categories') }}</x-responsive-nav-link>
+            @endcan
+            @can('viewAny', App\Models\Enquiry::class)
+                <x-responsive-nav-link :href="route('admin.enquiries.index')" :active="request()->routeIs('admin.enquiries.*')">{{ __('Enquiries') }}</x-responsive-nav-link>
+            @endcan
         </div>
 
         <!-- Responsive Settings Options -->
