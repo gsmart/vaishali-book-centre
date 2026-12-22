@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<!-- Meta Data -->
+		<meta charset="UTF-8">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>About Us | Mojuri</title>
+		
+		<!-- Favicon -->
+		<link rel="shortcut icon" type="image/x-icon" href="media/favicon.png">
+		
+		<!-- Dependency Styles -->
+		<link rel="stylesheet" href="libs/bootstrap/css/bootstrap.min.css" type="text/css">
+		<link rel="stylesheet" href="libs/feather-font/css/iconfont.css" type="text/css">
+		<link rel="stylesheet" href="libs/icomoon-font/css/icomoon.css" type="text/css">
+		<link rel="stylesheet" href="libs/font-awesome/css/font-awesome.css" type="text/css">
+		<link rel="stylesheet" href="libs/wpbingofont/css/wpbingofont.css" type="text/css">
+		<link rel="stylesheet" href="libs/elegant-icons/css/elegant.css" type="text/css">
+		<link rel="stylesheet" href="libs/slick/css/slick.css" type="text/css">
+		<link rel="stylesheet" href="libs/slick/css/slick-theme.css" type="text/css">
+		<link rel="stylesheet" href="libs/mmenu/css/mmenu.min.css" type="text/css">
+		<link rel="stylesheet" href="libs/slider/css/jslider.css">
+
+		<!-- Site Stylesheet -->
+		<link rel="stylesheet" href="assets/css/app.css" type="text/css">
+		<link rel="stylesheet" href="assets/css/responsive.css" type="text/css">
+		
+		<!-- Google Web Fonts -->
+		<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+		<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
+	
+<style id="custom-split-header-menu">
+/* Split header navigation: retain the theme's original menu typography. */
+@media (min-width: 992px) {
+  .header-desktop .site-navigation.left > nav > ul > li:nth-child(n+5) { display: none !important; }
+}
+@media (max-width: 991px) {
+  .site-mobile-navigation .site-navigation.left > nav > ul > li:nth-child(n+5) { display: block !important; }
+}
+</style>
+
+<style id="custom-header-alignment-and-cleanup">
+/* Desktop: one balanced row with navigation split around the centred logo. */
+@media (min-width: 992px) {
+  #site-header .header-desktop .header-wrapper .section-container > .row {
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+  }
+  #site-header .header-desktop .header-left,
+  #site-header .header-desktop .header-right {
+    display: none !important;
+  }
+  #site-header .header-desktop .header-center {
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: clamp(14px, 2vw, 36px) !important;
+  }
+  #site-header .header-desktop .site-navigation.left,
+  #site-header .header-desktop .site-navigation.right {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+  #site-header .header-desktop .site-navigation.left {
+    justify-content: flex-end !important;
+  }
+  #site-header .header-desktop .site-navigation.right {
+    justify-content: flex-start !important;
+  }
+  #site-header .header-desktop .site-logo {
+    flex: 0 0 auto !important;
+    margin: 0 clamp(12px, 1.8vw, 34px) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  #site-header .header-desktop .site-navigation > nav,
+  #site-header .header-desktop .site-navigation > nav > ul {
+    width: auto !important;
+  }
+  #site-header .header-desktop .site-navigation > nav > ul {
+    display: flex !important;
+    flex-flow: row nowrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: clamp(10px, 1.35vw, 25px) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    white-space: nowrap !important;
+  }
+  #site-header .header-desktop .site-navigation > nav > ul > li {
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    white-space: nowrap !important;
+  }
+  #site-header .header-desktop .site-navigation > nav > ul > li > a {
+    white-space: nowrap !important;
+  }
+}
+/* Hide search, account, wishlist and cart controls in the header on all sizes. */
+#site-header .search-box,
+#site-header .login-header,
+#site-header .my-account,
+#site-header .wishlist-box,
+#site-header .mojuri-topcart,
+#site-header .shop-page {
+  display: none !important;
+}
+@media (max-width: 991px) {
+  #site-header .header-mobile .header-right {
+    display: none !important;
+  }
+}
+</style>
+
+
+
+<style id="vbc-custom-page-header-banner">
+/* Show the complete custom 1920 x 300 banner image without a dark overlay. */
+#title.page-title {
+  background-image: url("media/banner/vbc_about.jpg.jpeg") !important;
+  background-size: 100% 100% !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  height: 300px !important;
+  min-height: 300px !important;
+  padding: 0 15px !important;
+  margin: 0 0 60px !important;
+  border: 0 !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: center !important;
+}
+#title.page-title .section-container {
+  width: 100%;
+}
+#title.page-title .content-title-heading,
+#title.page-title .breadcrumbs {
+  position: relative;
+  z-index: 1;
+}
+#title.page-title .content-title-heading .text-title-heading {
+  color: #fff !important;
+  text-shadow: 0 1px 4px rgba(0,0,0,.12);
+}
+#title.page-title .breadcrumbs,
+#title.page-title .breadcrumbs a,
+#title.page-title .breadcrumbs .delimiter {
+  color: #fff !important;
+}
+@media (max-width: 767px) {
+  #title.page-title {
+    height: clamp(150px, 42vw, 200px) !important;
+    min-height: clamp(150px, 42vw, 200px) !important;
+    /* Stretch the full-width banner to the mobile container so no sides are cropped. */
+    background-size: 100% 100% !important;
+    background-position: center center !important;
+    padding: 0 12px !important;
+    margin-bottom: 40px !important;
+  }
+  #title.page-title .content-title-heading .text-title-heading {
+    font-size: clamp(24px, 6vw, 32px) !important;
+    line-height: 1.2 !important;
+  }
+  #title.page-title .breadcrumbs {
+    font-size: 12px !important;
+  }
+}
+</style>
+
+
+
+<style id="vbc-global-header-logo-size">
+/* Match the enlarged header logo used on index2.html across every page. */
+.site-header .site-logo img {
+    max-height: 65px !important;
+    height: 65px !important;
+    width: auto !important;
+    max-width: none !important;
+    object-fit: contain;
+}
+</style>
+
+
+<style>
+/* VBC logo size increased by 10 percent on all pages */
+.site-logo img { transform: scale(1.1); transform-origin: center center; }
+</style>
+
+<style id="vbc-about-intro-theme-font-fix">
+/* Keep the About Us intro copy in the site's theme typography. */
+.block-intro.layout-5 .intro-text {
+  font-family: inherit !important;
+  font-size: 16px !important;
+  line-height: 1.8 !important;
+  font-weight: 400 !important;
+}
+</style>
+</head>
+	
+	<body class="page">
+		<div id="page" class="hfeed page-wrapper">
+			<header id="site-header" class="site-header header-v1">
+				<div class="header-mobile">
+					<div class="section-padding">
+						<div class="section-container">
+							<div class="row">
+								<div class="col-xl-4 col-lg-4 col-md-4 col-sm-3 col-3 header-left">
+									<div class="navbar-header">
+										<button type="button" id="show-megamenu" class="navbar-toggle"></button>
+									</div>
+								</div>
+								<div class="col-xl-4 col-lg-4 col-md-4 col-sm-6 col-6 header-center">
+									<div class="site-logo">
+										<a href="index2.html">
+											<img width="400" height="79" src="media/logo.webp" alt="Mojuri – Jewelry Store HTML Template" />
+										</a>
+									</div>
+								</div>
+								<div class="col-xl-4 col-lg-4 col-md-4 col-sm-3 col-3 header-right">
+									<div class="mojuri-topcart dropdown">
+										<div class="dropdown mini-cart top-cart">
+											<div class="remove-cart-shadow"></div>
+											<a class="dropdown-toggle cart-icon" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+												<div class="icons-cart"><i class="icon-large-paper-bag"></i><span class="cart-count">2</span></div>
+											</a>
+											<div class="dropdown-menu cart-popup">
+												<div class="cart-empty-wrap">
+													<ul class="cart-list">
+														<li class="empty">
+															<span>No products in the cart.</span>
+															<a class="go-shop" href="shop-grid-left.html">GO TO SHOP<i aria-hidden="true" class="arrow_right"></i></a>
+														</li>
+													</ul>
+												</div>
+												<div class="cart-list-wrap">
+													<ul class="cart-list ">
+														<li class="mini-cart-item">
+															<a href="#" class="remove" title="Remove this item"><i class="icon_close"></i></a>
+															<a href="shop-details.html" class="product-image"><img width="600" height="600" src="media/product/3.jpg" alt=""></a>
+															<a href="shop-details.html" class="product-name">Twin Hoops</a>		
+															<div class="quantity">Qty: 1</div>
+															<div class="price">$150.00</div>
+														</li>
+														<li class="mini-cart-item">
+															<a href="#" class="remove" title="Remove this item"><i class="icon_close"></i></a>													
+															<a href="shop-details.html" class="product-image"><img width="600" height="600" src="media/product/1.jpg" alt=""></a>
+															<a href="shop-details.html" class="product-name">Medium Flat Hoops</a>
+															<div class="quantity">Qty: 1</div>
+															<div class="price">$100.00</div>						
+														</li>
+													</ul>
+													<div class="total-cart">
+														<div class="title-total">Total: </div>
+														<div class="total-price"><span>$250.00</span></div>
+													</div>
+													<div class="free-ship">
+														<div class="title-ship">Buy <strong>$400</strong> more to enjoy <strong>FREE Shipping</strong></div>
+														<div class="total-percent"><div class="percent" style="width:20%"></div></div>
+													</div>
+													<div class="buttons">
+														<a href="shop-cart.html" class="button btn view-cart btn-primary">View cart</a>
+														<a href="shop-checkout.html" class="button btn checkout btn-default">Check out</a>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="header-mobile-fixed">
+						<!-- Shop -->
+						<div class="shop-page">
+							<a href="shop-grid-left.html"><i class="wpb-icon-shop"></i></a>
+						</div>
+
+						<!-- Login -->
+						<div class="my-account">
+							<div class="login-header">
+								<a href="page-my-account.html"><i class="wpb-icon-user"></i></a>
+							</div>
+						</div>
+
+						<!-- Search -->
+						<div class="search-box">
+							<div class="search-toggle"><i class="wpb-icon-magnifying-glass"></i></div>
+						</div>
+
+						<!-- Wishlist -->
+						<div class="wishlist-box">
+							<a href="shop-wishlist.html"><i class="wpb-icon-heart"></i></a>
+						</div>
+					</div>
+				</div>
+
+				<div class="header-desktop">
+					<div class="header-wrapper">
+						<div class="section-padding">
+							<div class="section-container large p-l-r">
+								<div class="row">
+									<div class="col-xl-2 col-lg-2 col-md-12 col-sm-12 col-12 header-left">
+										<div class="header-page-link">
+											<!-- Search -->
+											<div class="search-box">
+												<div class="search-toggle"><i class="icon-search"></i></div>
+											</div>
+										</div>
+									</div>
+
+									<div class="col-xl-8 col-lg-8 col-md-12 col-sm-12 col-12 header-center">
+										<div class="site-navigation left">
+											<nav id="main-navigation"><ul id="menu-main-menu" class="menu">
+								<li class="level-0 menu-item"><a href="index2.html"><span class="menu-item-text">Home</span></a></li>
+								<li class="level-0 menu-item"><a href="page-about.html"><span class="menu-item-text">About Us</span></a></li>
+								<li class="level-0 menu-item"><a href="jewellery-catalogue-publishing.html"><span class="menu-item-text">Catalogue</span></a></li>
+								<li class="level-0 menu-item"><a href="jewellery-packaging-boxes.html"><span class="menu-item-text">Packaging &amp; Boxes</span></a></li>
+								<li class="level-0 menu-item"><a href="fine-jewellery.html"><span class="menu-item-text">Fine Jewellery</span></a></li>
+								<li class="level-0 menu-item menu-item-has-children"><a href="services.html"><span class="menu-item-text">Services</span></a><ul class="sub-menu"><li class="level-1 menu-item"><a href="photography.html"><span class="menu-item-text">Photography</span></a></li></ul></li>
+								<li class="level-0 menu-item"><a href="subscription.html"><span class="menu-item-text">Subscription</span></a></li>
+								<li class="level-0 menu-item"><a href="page-contact.html"><span class="menu-item-text">Contact Us</span></a></li>
+							</ul></nav>
+										</div>
+
+										<div class="site-logo">
+											<a href="index2.html">
+												<img width="400" height="140" src="media/logo.webp" alt="Mojuri – Jewelry Store HTML Template" />
+											</a>
+										</div>
+
+										<div class="site-navigation right">
+											<nav id="main-navigation"><ul id="menu-main-menu" class="menu">
+								<li class="level-0 menu-item"><a href="fine-jewellery.html"><span class="menu-item-text">Fine Jewellery</span></a></li>
+								<li class="level-0 menu-item menu-item-has-children"><a href="services.html"><span class="menu-item-text">Services</span></a><ul class="sub-menu"><li class="level-1 menu-item"><a href="photography.html"><span class="menu-item-text">Photography</span></a></li></ul></li>
+								<li class="level-0 menu-item"><a href="subscription.html"><span class="menu-item-text">Subscription</span></a></li>
+								<li class="level-0 menu-item"><a href="page-contact.html"><span class="menu-item-text">Contact Us</span></a></li>
+							</ul></nav>
+										</div>
+									</div>
+
+									<div class="col-xl-2 col-lg-2 col-md-12 col-sm-12 col-12 header-right">
+										<div class="header-page-link">
+											<!-- Login -->
+											<div class="login-header icon">
+												<a class="active-login" href="#"><i class="icon-user"></i></a>
+												<div class="form-login-register">
+													<div class="box-form-login">
+														<div class="active-login"></div>
+														<div class="box-content">
+															<div class="form-login active">
+																<form id="login_ajax" method="post" class="login">
+																	<h2>Sign in</h2>
+																	<p class="status"></p>
+																	<div class="content">
+																		<div class="username">
+																			<input type="text" required="required" class="input-text" name="username" id="username" placeholder="Your name"/>
+																		</div>
+																		<div class="password">
+																			<input class="input-text" required="required" type="password" name="password" id="password" placeholder="Password"/>
+																		</div>
+																		<div class="rememberme-lost">
+																			<div class="rememberme">
+																				<input name="rememberme" type="checkbox" id="rememberme" value="forever"/>
+																				<label for="rememberme" class="inline">Remember me</label>
+																			</div>
+																			<div class="lost_password">
+																				<a href="forgot-password.html">Lost your password?</a>
+																			</div>
+																		</div>
+																		<div class="button-login">
+																			<input type="submit" class="button" name="login" value="Login"/>
+																		</div>
+																		<div class="button-next-reregister">Create An Account</div>
+																	</div>						
+																</form>
+															</div>
+															<div class="form-register">
+																<form method="post" class="register">
+																	<h2>REGISTER</h2>
+																	<div class="content">
+																		<div class="email">
+																			<input type="email" class="input-text" placeholder="Email" name="email" id="reg_email" value=""/>
+																		</div>
+																		<div class="password">
+																			<input type="password" class="input-text" placeholder="Password" name="password" id="reg_password"/>
+																		</div>															
+																		<div class="button-register">
+																			<input type="submit" class="button" name="register" value="Register"/>
+																		</div>
+																		<div class="button-next-login">Already has an account</div>
+																	</div>
+																</form>
+															</div>
+														</div>
+													</div>
+												</div>
+											</div>
+											
+											<!-- Wishlist -->
+											<div class="wishlist-box">
+												<a href="shop-wishlist.html"><i class="icon-heart"></i></a>
+												<span class="count-wishlist">1</span>
+											</div>
+											
+											<!-- Cart -->
+											<div class="mojuri-topcart dropdown light">
+												<div class="dropdown mini-cart top-cart">
+													<div class="remove-cart-shadow"></div>
+													<a class="dropdown-toggle cart-icon" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+														<div class="icons-cart"><i class="icon-large-paper-bag"></i><span class="cart-count">2</span></div>
+													</a>
+													<div class="dropdown-menu cart-popup">
+														<div class="cart-empty-wrap">
+															<ul class="cart-list">
+																<li class="empty">
+																	<span>No products in the cart.</span>
+																	<a class="go-shop" href="shop-grid-left.html">GO TO SHOP<i aria-hidden="true" class="arrow_right"></i></a>
+																</li>
+															</ul>
+														</div>
+														<div class="cart-list-wrap">
+															<ul class="cart-list ">
+																<li class="mini-cart-item">
+																	<a href="#" class="remove" title="Remove this item"><i class="icon_close"></i></a>
+																	<a href="shop-details.html" class="product-image"><img width="600" height="600" src="media/product/3.jpg" alt=""></a>
+																	<a href="shop-details.html" class="product-name">Twin Hoops</a>		
+																	<div class="quantity">Qty: 1</div>
+																	<div class="price">$150.00</div>
+																</li>
+																<li class="mini-cart-item">
+																	<a href="#" class="remove" title="Remove this item"><i class="icon_close"></i></a>													
+																	<a href="shop-details.html" class="product-image"><img width="600" height="600" src="media/product/1.jpg" alt=""></a>
+																	<a href="shop-details.html" class="product-name">Medium Flat Hoops</a>
+																	<div class="quantity">Qty: 1</div>
+																	<div class="price">$100.00</div>						
+																</li>
+															</ul>
+															<div class="total-cart">
+																<div class="title-total">Total: </div>
+																<div class="total-price"><span>$250.00</span></div>
+															</div>
+															<div class="free-ship">
+																<div class="title-ship">Buy <strong>$400</strong> more to enjoy <strong>FREE Shipping</strong></div>
+																<div class="total-percent"><div class="percent" style="width:20%"></div></div>
+															</div>
+															<div class="buttons">
+																<a href="shop-cart.html" class="button btn view-cart btn-primary">View cart</a>
+																<a href="shop-checkout.html" class="button btn checkout btn-default">Check out</a>
+															</div>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</header>
+
+			<div id="site-main" class="site-main">
+				<div id="main-content" class="main-content">
+					<div id="primary" class="content-area">
+						<div id="title" class="page-title">
+							<div class="section-container">
+								<div class="content-title-heading">
+									<h1 class="text-title-heading">
+										About Us
+									</h1>
+								</div>
+								<div class="breadcrumbs">
+									<a href="index.html">Home</a><span class="delimiter"></span>About Us
+								</div>
+							</div>
+						</div>
+
+						<div id="content" class="site-content" role="main">
+							<div class="page-about-us">
+								<section class="section section-padding m-t-20 m-b-70">
+									<div class="section-container">
+										<!-- Block Banners -->
+										<div class="block block-banners banners-effect">
+											<div class="block-widget-wrap">
+												<div class="row">
+													<div class="col-md-4 sm-m-b-20">
+														<div class="block-widget-banner">
+															<div class="bg-banner">
+																<div class="banner-wrapper banners">
+																	<div class="banner-image hover-opacity">
+																		<a href="shop-grid-left.html">
+																			<img src="media/banner/01_jewellery_catalogue.jpg.webp" alt="Banner Image">
+																		</a>
+																	</div>
+																</div>
+															</div>
+														</div>
+													</div>
+													<div class="col-md-4 sm-m-b-20">
+														<div class="block-widget-banner">
+															<div class="bg-banner">
+																<div class="banner-wrapper banners">
+																	<div class="banner-image hover-opacity">
+																		<a href="shop-grid-left.html">
+																			<img src="media/banner/02_jewellery_packaging_boxes.jpg.webp" alt="Banner Image">
+																		</a>
+																	</div>
+																</div>
+															</div>
+														</div>
+													</div>
+													<div class="col-md-4">
+														<div class="block-widget-banner">
+															<div class="bg-banner">
+																<div class="banner-wrapper banners">
+																	<div class="banner-image hover-opacity">
+																		<a href="shop-grid-left.html">
+																			<img src="media/banner/03_fine_jewellery_display.jpg.webp" alt="Banner Image">
+																		</a>
+																	</div>
+																</div>
+															</div>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</section>
+
+								<section class="section section-padding m-b-70">
+									<div class="section-container">
+										<!-- Block Intro (Layout 5) -->
+										<div class="block block-intro layout-5 text-center">
+											<div class="block-widget-wrap">
+												<div class="intro-wrap">
+													<div class="intro-icon animation-horizontal">
+														<svg xmlns="http://www.w3.org/2000/svg" id="Capa_1" height="512" viewBox="0 0 512.001 512.001" width="512"><g><g><g><g><path d="m479.371 131.029c-3.099 0-6.154-1.436-8.11-4.139-3.236-4.475-2.233-10.727 2.241-13.963l22.638-16.376c4.475-3.239 10.727-2.233 13.964 2.241 3.236 4.475 2.233 10.727-2.241 13.963l-22.638 16.376c-1.772 1.281-3.823 1.898-5.854 1.898z"></path></g></g><g><g><path d="m32.63 131.029c-2.032 0-4.082-.617-5.854-1.898l-22.637-16.376c-4.475-3.237-5.478-9.488-2.241-13.963 3.238-4.474 9.49-5.478 13.964-2.241l22.638 16.375c4.475 3.237 5.478 9.488 2.241 13.963-1.956 2.703-5.012 4.14-8.111 4.14z"></path></g></g><g><g><path d="m256.001 49.025c-5.522 0-10-4.477-10-10v-23.867c0-5.523 4.478-10 10-10s10 4.477 10 10v23.866c0 5.523-4.478 10.001-10 10.001z"></path></g></g><g><path d="m492.647 215.277-77.499-133.949c-1.787-3.09-5.086-4.992-8.655-4.992h-300.986c-3.569 0-6.868 1.902-8.655 4.992l-77.498 133.949c-2.092 3.614-1.717 8.147.939 11.369l227.991 276.558c1.899 2.305 4.729 3.639 7.716 3.639s5.816-1.334 7.716-3.639l85.631-103.871 1.009.399 22.572 57.368c1.505 3.824 5.196 6.338 9.306 6.338s7.801-2.514 9.306-6.338l22.572-57.368 57.228-22.623c3.817-1.509 6.324-5.196 6.324-9.3s-2.507-7.791-6.323-9.3l-57.229-22.623-4.026-10.231 81.621-99.009c2.657-3.222 3.032-7.754.94-11.369zm-25.994-4.992h-113.904l53.737-103.991zm-210.652 248.864-67.465-228.863h22.259c5.522 0 10-4.477 10-10s-4.478-10-10-10h-17.303l62.508-102.427 62.508 102.426h-17.301c-5.522 0-10 4.477-10 10s4.478 10 10 10h22.26zm79.601-259.246-63.204-103.567h116.722zm-167.918 30.382 65.943 223.697-184.414-223.697zm8.713-30.382-53.517-103.567h116.722zm-70.883-93.609 53.736 103.991h-113.902zm172.86 347.689 21.836-74.074 29.588 11.696zm162.089-86.174-37.741 14.919c-2.577 1.019-4.615 3.06-5.63 5.638l-14.857 37.76-14.857-37.76c-1.015-2.578-3.053-4.62-5.63-5.638l-37.741-14.919 37.742-14.92c2.576-1.019 4.614-3.06 5.629-5.638l14.857-37.76 14.857 37.76c1.015 2.578 3.053 4.62 5.629 5.638zm-48.923-89.291c-1.505-3.824-5.196-6.338-9.306-6.338s-7.801 2.514-9.306 6.338l-22.572 57.368-42.071 16.631 36.032-122.232h118.47l-61.075 74.087z"></path><g><path d="m256.18 230.291c-4.12 0-7.897-2.638-9.35-6.483-1.491-3.948-.269-8.58 3.006-11.255 3.235-2.643 7.897-2.987 11.481-.842 3.583 2.144 5.496 6.426 4.674 10.529-.924 4.61-5.103 8.051-9.811 8.051z"></path></g></g></g></g></svg>
+													</div>
+													<h2 class="intro-title">
+												 		Where It All Began
+													</h2>
+													<div class="intro-text">
+Creating Impressions That Last
+
+In the jewellery business, presentation is just as important as the product itself. At Vaishali Book Centre, we bring together thoughtfully curated jewellery catalogues and premium packaging solutions that help jewellers present their collections with distinction.
+
+From beautifully designed catalogues that showcase every detail to elegant jewellery boxes and customised packaging that enhance the unboxing experience, we understand what makes a lasting impression.													</div>
+												</div>
+											</div>
+										</div>
+									</div>	
+								</section>
+
+								
+
+			
+<section class="section section-padding vbc-jewel-pitara-journey">
+  <div class="section-container">
+    <div class="vbc-journey-heading">
+      <span class="vbc-journey-kicker">OUR STORY &amp; MILESTONES</span>
+      <h2>The Journey Behind The Jewel Pitara</h2>
+      <p>A journey shaped by global exposure, trusted relationships, leadership and team spirit.</p>
+    </div>
+
+    <div class="vbc-journey-grid">
+      <article class="vbc-journey-card">
+        <div class="vbc-journey-icon" aria-hidden="true">🌏</div>
+        <span class="vbc-journey-number">01</span>
+        <h3>Sourcing at the Source: Canton Fair, China</h3>
+        <p>Our founder attended the Canton Fair in Guangzhou, one of the world's largest trade fairs. He explored the latest materials, finishes and packaging innovations there first-hand, so the trends our clients see come straight from the global market.</p>
+      </article>
+
+      <article class="vbc-journey-card">
+        <div class="vbc-journey-icon" aria-hidden="true">🤝</div>
+        <span class="vbc-journey-number">02</span>
+        <h3>Invited to Meet Suppliers in China</h3>
+        <p>On invitation from manufacturers, our founder visited their offices in China and met suppliers in person. Those meetings built direct relationships and gave him a close look at production standards. That's how we keep our quality consistent and our sourcing dependable.</p>
+      </article>
+
+      <article class="vbc-journey-card">
+        <div class="vbc-journey-icon" aria-hidden="true">🏆</div>
+        <span class="vbc-journey-number">03</span>
+        <h3>Most Important Member (Male): Rotaract Club of H.R. College</h3>
+        <p>As a senior member, Hospitality Head and part of the Community Service team, our founder was named the club's Most Important Member (Male). The same commitment to people, detail and hospitality goes into every client relationship at The Jewel Pitara.</p>
+      </article>
+
+      <article class="vbc-journey-card">
+        <div class="vbc-journey-icon" aria-hidden="true">🥇</div>
+        <span class="vbc-journey-number">04</span>
+        <h3>International Throwball, Malaysia: 4th Place</h3>
+        <p>In school, our founder represented his team at an international throwball tournament in Malaysia, where they finished fourth. That early taste of competing on a global stage shaped the discipline and team spirit he brings to the business today.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style id="vbc-jewel-pitara-journey-style">
+.vbc-jewel-pitara-journey {
+  background: #FEF9F3;
+  padding: 88px 0 96px;
+}
+.vbc-journey-heading {
+  max-width: 760px;
+  margin: 0 auto 48px;
+  text-align: center;
+}
+.vbc-journey-kicker {
+  display: inline-block;
+  color: #B9785E;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 14px;
+}
+.vbc-journey-heading h2 {
+  color: #B9785E;
+  font-size: clamp(34px, 3.5vw, 48px);
+  font-weight: 400;
+  line-height: 1.12;
+  margin: 0 0 14px;
+}
+.vbc-journey-heading p {
+  color: #77716d;
+  font-size: 16px;
+  line-height: 1.7;
+  margin: 0;
+}
+.vbc-journey-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.vbc-journey-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr);
+  column-gap: 20px;
+  align-content: start;
+  background: rgba(255,255,255,.78);
+  border: 1px solid rgba(185,120,94,.22);
+  padding: 30px 32px 32px;
+  min-height: 240px;
+  box-sizing: border-box;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.vbc-journey-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 34px rgba(104,74,57,.08);
+}
+.vbc-journey-icon {
+  grid-column: 1;
+  grid-row: 1 / span 3;
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #F5E8DD;
+  font-size: 25px;
+}
+.vbc-journey-number {
+  color: #B9785E;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin: 2px 0 9px;
+}
+.vbc-journey-card h3 {
+  color: #302720;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.3;
+  margin: 0 0 13px;
+}
+.vbc-journey-card p {
+  grid-column: 2;
+  color: #77716d;
+  font-size: 14px;
+  line-height: 1.85;
+  margin: 0;
+}
+@media (max-width: 767px) {
+  .vbc-jewel-pitara-journey { padding: 60px 0 66px; }
+  .vbc-journey-heading { margin-bottom: 32px; padding: 0 12px; }
+  .vbc-journey-grid { grid-template-columns: 1fr; gap: 16px; }
+  .vbc-journey-card { padding: 25px 22px 27px; grid-template-columns: 46px minmax(0,1fr); column-gap: 15px; }
+  .vbc-journey-icon { width: 44px; height: 44px; font-size: 22px; }
+  .vbc-journey-card h3 { font-size: 19px; }
+}
+</style>
+
+<footer id="site-footer" class="site-footer background four-columns m-t-0">
+				<div class="footer">
+					<div class="section-padding">
+						<div class="section-container">
+							<div class="block-widget-wrap">
+								<div class="row">
+									<div class="col-lg-3 col-md-6 column-1">
+										<div class="block block-menu m-b-20">
+											<h2 class="block-title">Contact Us</h2>
+											<div class="block-content">
+												<ul>
+													<li>
+														<span>Head Office:</span> 26 Wyle Cop, Shrewsbury, Shropshire, SY1 1XD
+													</li>
+													<li>
+														<span>Tel:</span> 01743 234500
+													</li>
+													<li>
+														<span>Email:</span> <a href="mailto:support@mojuri.com">support@mojuri.com</a>
+													</li>
+												</ul>
+											</div>
+										</div>
+
+										<div class="block block-social">
+											<ul class="social-link">
+												<li><a href="#"><i class="fa fa-twitter"></i></a></li>
+												<li><a href="#"><i class="fa fa-instagram"></i></a></li>
+												<li><a href="#"><i class="fa fa-dribbble"></i></a></li>
+												<li><a href="#"><i class="fa fa-behance"></i></a></li>
+											</ul>
+										</div>
+									</div>
+									<div class="col-lg-3 col-md-6 column-2">
+										<div class="block block-menu">
+											<h2 class="block-title">Customer Services</h2>
+											<div class="block-content">
+												<ul>
+													<li>
+														<a href="shop-grid-left.html">Contact Us</a>
+													</li>
+													<li>
+														<a href="shop-grid-left.html">Track Your Order</a>
+													</li>
+													<li>
+														<a href="shop-grid-left.html">Product Care & Repair</a>
+													</li>
+													<li>
+														<a href="shop-grid-left.html">Book an Appointment</a>
+													</li>
+													<li>
+														<a href="shop-grid-left.html">Frequently Asked Questions</a>
+													</li>
+													<li>
+														<a href="shop-grid-left.html">Shipping & Returns</a>
+													</li>
+												</ul>
+											</div>
+										</div>
+									</div>
+									<div class="col-lg-3 col-md-6 column-3">
+										<div class="block block-menu">
+											<h2 class="block-title">About Us</h2>
+											<div class="block-content">
+												<ul>
+													<li>
+														<a href="#">About Us</a>
+													</li>
+													<li>
+														<a href="#">FAQ</a>
+													</li>
+													<li>
+														<a href="#">Our Producers</a>
+													</li>
+													<li>
+														<a href="#">Sitemap</a>
+													</li>
+													<li>
+														<a href="#">Terms & Conditions</a>
+													</li>
+													<li>
+														<a href="#">Privacy Policy</a>
+													</li>
+												</ul>
+											</div>
+										</div>
+									</div>
+									<div class="col-lg-3 col-md-6 column-4">
+										<div class="block block-menu">
+											<h2 class="block-title">Catalog</h2>
+											<div class="block-content">
+												<ul>
+													<li>
+														<a href="shop-grid-left.html">Earrings</a>
+													</li>
+													<li>
+														<a href="shop-grid-left.html">Necklaces</a>
+													</li>
+													<li>
+														<a href="shop-grid-left.html">Bracelets</a>
+													</li>
+													<li>
+														<a href="shop-grid-left.html">Rings</a>
+													</li>
+													<li>
+														<a href="shop-grid-left.html">Jewelry Box</a>
+													</li>
+													<li>
+														<a href="shop-grid-left.html">Studs</a>
+													</li>
+												</ul>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="footer-bottom">
+					<div class="section-padding">
+						<div class="section-container">
+							<div class="block-widget-wrap">
+								<div class="row">
+									<div class="col-md-6">
+										<div class="footer-left">
+											<p class="copyright">Copyright © 2023. All Right Reserved</p>
+										</div>
+									</div>
+									<div class="col-md-6">
+										<div class="footer-right">
+											<div class="block block-image">
+												<img width="309" height="32" src="media/payments.png" alt="">
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</footer>
+		</div>
+
+		<!-- Back Top button -->
+		<div class="back-top button-show">
+			<i class="arrow_carrot-up"></i>
+		</div>
+
+		<!-- Search -->
+		<div class="search-overlay">
+			<div class="close-search"></div>
+			<div class="wrapper-search">
+				<form role="search" method="get" class="search-from ajax-search" action="">
+					<a href="#" class="search-close"></a>
+					<div class="search-box">
+						<button id="searchsubmit" class="btn" type="submit">
+							<i class="icon-search"></i>
+						</button>
+						<input type="text" autocomplete="off" value="" name="s" class="input-search s" placeholder="Search...">
+						<div class="content-menu_search">
+							<label>Suggested</label>
+							<ul id="menu_search" class="menu">
+								<li><a href="#">Earrings</a></li>
+								<li><a href="#">Necklaces</a></li>
+								<li><a href="#">Bracelets</a></li>
+								<li><a href="#">Jewelry Box</a></li>
+							</ul>			
+						</div>
+					</div>
+				</form>	
+			</div>	
+		</div>
+
+		<!-- Wishlist -->
+		<div class="wishlist-popup">
+			<div class="wishlist-popup-inner">
+                <div class="wishlist-popup-content">
+                    <div class="wishlist-popup-content-top">
+                        <span class="wishlist-name">Wishlist</span>
+						<span class="wishlist-count-wrapper"><span class="wishlist-count">2</span></span>                                
+						<span class="wishlist-popup-close"></span>
+                    </div>
+                    <div class="wishlist-popup-content-mid">
+						<table class="wishlist-items">                        
+							<tbody>
+								<tr class="wishlist-item">
+									<td class="wishlist-item-remove"><span></span></td>
+									<td class="wishlist-item-image">
+                                    	<a href="shop-details.html">
+											<img width="600" height="600" src="media/product/3.jpg" alt="">                                        
+										</a>
+		                       		</td>
+			                        <td class="wishlist-item-info">
+										<div class="wishlist-item-name">
+											<a href="shop-details.html">Twin Hoops</a>
+										</div>
+										<div class="wishlist-item-price">
+											<span>$150.00</span>
+										</div>
+										<div class="wishlist-item-time">June 4, 2022</div>                                
+									</td>
+			                        <td class="wishlist-item-actions">
+			                            <div class="wishlist-item-stock">
+											In stock 
+										</div>
+			                            <div class="wishlist-item-add">
+											<div data-title="Add to cart">
+												<a rel="nofollow" href="#">Add to cart</a>
+											</div>
+										</div>
+	                                </td>
+								</tr>
+								<tr class="wishlist-item">
+									<td class="wishlist-item-remove"><span></span></td>
+									<td class="wishlist-item-image">
+                                    	<a href="shop-details.html">
+											<img width="600" height="600" src="media/product/4.jpg" alt="">                                        
+										</a>
+		                       		</td>
+			                        <td class="wishlist-item-info">
+										<div class="wishlist-item-name">
+											<a href="shop-details.html">Yilver And Turquoise Earrings</a>
+										</div>
+										<div class="wishlist-item-price">
+											<del aria-hidden="true"><span>$150.00</span></del> 
+											<ins><span>$100.00</span></ins>
+										</div>
+										<div class="wishlist-item-time">June 4, 2022</div>                                
+									</td>
+			                        <td class="wishlist-item-actions">
+			                            <div class="wishlist-item-stock">
+											In stock 
+										</div>
+			                            <div class="wishlist-item-add">
+											<div data-title="Add to cart">
+												<a rel="nofollow" href="#">Add to cart</a>
+											</div>
+										</div>
+	                                </td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+                    <div class="wishlist-popup-content-bot">
+                        <div class="wishlist-popup-content-bot-inner">
+                            <a class="wishlist-page" href="shop-wishlist.html">
+								Open wishlist page                                    
+							</a>
+                            <span class="wishlist-continue" data-url="">
+                                Continue shopping                                        
+                            </span>
+                        </div>
+                        <div class="wishlist-notice wishlist-notice-show">Added to the wishlist!</div>
+                    </div>
+                </div>
+            </div>
+		</div>
+
+		<!-- Compare -->
+		<div class="compare-popup">
+		    <div class="compare-popup-inner">
+		        <div class="compare-table">
+		            <div class="compare-table-inner">
+                    	<a href="#" id="compare-table-close" class="compare-table-close">
+                    		<span class="compare-table-close-icon"></span>
+                    	</a>
+                    	<div class="compare-table-items">
+                    		<table id="product-table" class="product-table">
+                    			<thead>
+                    				<tr>
+                    					<th>
+                    						<a href="#" class="compare-table-settings">Settings</a>
+                    					</th>
+                    					<th>
+                    						<a href="shop-details.html">Twin Hoops</a> <span class="remove">remove</span>
+                    					</th>
+                    					<th>
+                    						<a href="shop-details.html">Medium Flat Hoops</a> <span class="remove">remove</span>
+                    					</th>
+                    					<th>
+                    						<a href="shop-details.html">Bold Pearl Hoop Earrings</a> <span class="remove">remove</span>
+                    					</th>
+                    				</tr>
+                    			</thead>
+                    			<tbody>
+                    				<tr class="tr-image">
+                    					<td class="td-label">Image</td>
+                    					<td>
+                    						<a href="shop-details.html">
+                    							<img width="600" height="600" src="media/product/3.jpg" alt="">
+                    						</a>
+                    					</td>
+                    					<td>
+                    						<a href="shop-details.html">
+                    							<img width="600" height="600" src="media/product/1.jpg" alt="">
+                    						</a>
+                    					</td>
+                    					<td>
+                    						<a href="shop-details.html">
+                    							<img width="600" height="600" src="media/product/2.jpg" alt="">
+                    						</a>
+                    					</td>
+                    				</tr>
+                    				<tr class="tr-sku">
+                    					<td class="td-label">SKU</td>
+                    					<td>VN00189</td>
+                    					<td></td>
+                    					<td>D1116</td>
+                    				</tr>
+                    				<tr class="tr-rating">
+                    					<td class="td-label">Rating</td>
+                    					<td>
+                    						<div class="star-rating">
+                    							<span style="width:80%"></span>
+                    						</div>
+                    					</td>
+                    					<td>
+                    						<div class="star-rating">
+                    							<span style="width:100%"></span>
+                    						</div>
+                    					</td>
+                    					<td></td>
+                    				</tr>
+                    				<tr class="tr-price">
+                    					<td class="td-label">Price</td>
+                    					<td><span class="amount">$150.00</span></td>
+                    					<td><del><span class="amount">$150.00</span></del> <ins><span class="amount">$100.00</span></ins></td>
+                    					<td><span class="amount">$200.00</span></td>
+                    				</tr>
+                    				<tr class="tr-add-to-cart">
+                    					<td class="td-label">Add to cart</td>
+                    					<td>
+                    						<div data-title="Add to cart">
+                    							<a href="#" class="button">Add to cart</a>
+                    						</div>
+                    					</td>
+                    					<td>
+                    						<div data-title="Add to cart">
+                    							<a href="#" class="button">Add to cart</a>
+                    						</div>
+                    					</td>
+                    					<td>
+                    						<div data-title="Add to cart">
+                    							<a href="#" class="button">Add to cart</a>
+                    						</div>
+                    					</td>
+                    				</tr>
+                    				<tr class="tr-description">
+                    					<td class="td-label">Description</td>
+                    					<td>Phasellus sed volutpat orci. Fusce eget lore mauris vehicula elementum gravida nec dui. Aenean aliquam varius ipsum, non ultricies tellus sodales eu. Donec dignissim viverra nunc, ut aliquet magna posuere eget.</td>
+                    					<td>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</td>
+                    					<td>The EcoSmart Fleece Hoodie full-zip hooded jacket provides medium weight fleece comfort all year around. Feel better in this sweatshirt because Hanes keeps plastic bottles of landfills by using recycled polyester.7.8 ounce fleece sweatshirt made with up to 5 percent polyester created from recycled plastic.</td>
+                    				</tr>
+                    				<tr class="tr-content">
+                    					<td class="td-label">Content</td>
+                    					<td>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.</td>
+                    					<td>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.</td>
+                    					<td>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.</td>
+                    				</tr>
+                    				<tr class="tr-dimensions">
+                    					<td class="td-label">Dimensions</td>
+                    					<td>N/A</td>
+                    					<td>N/A</td>
+                    					<td>N/A</td>
+                    				</tr>
+                    			</tbody>
+                    		</table>
+                    	</div>
+		            </div>
+		        </div>
+		    </div>
+		</div>
+
+		<!-- Quickview -->
+		<div class="quickview-popup">
+			<div id="quickview-container"> 
+				<div class="quickview-container"> 
+					<a href="#" class="quickview-close"></a> 
+					<div class="quickview-notices-wrapper"></div> 
+					<div class="product single-product product-type-simple">
+						<div class="product-detail">
+							<div class="row"> 
+								<div class="img-quickview"> 
+									<div class="product-images-slider">
+										<div id="quickview-slick-carousel"> 
+											<div class="images"> 
+												<div class="scroll-image">
+													<div class="slick-wrap">
+														<div class="slick-sliders image-additional" data-dots="true" data-columns4="1" data-columns3="1" data-columns2="1" data-columns1="1" data-columns="1" data-nav="true">
+															<div class="img-thumbnail slick-slide"> 
+																<a href="media/product/3.jpg" class="image-scroll" title="">
+																	<img width="900" height="900" src="media/product/3.jpg" alt="">
+																</a> 
+															</div>
+															<div class="img-thumbnail slick-slide"> 
+																<a href="media/product/3-2.jpg" class="image-scroll" title="">
+																	<img width="900" height="900" src="media/product/3-2.jpg" alt="">
+																</a> 
+															</div>
+														</div>
+													</div>
+												</div> 
+											</div> 
+										</div> 
+									</div> 
+								</div> 
+								<div class="quickview-single-info">
+									<div class="product-content-detail entry-summary">
+										<h1 class="product-title entry-title">Twin Hoops</h1>
+										<div class="price-single">
+											<div class="price">
+												<del><span>$150.00</span></del>
+												<span>$100.00</span>
+											</div>
+										</div>
+										<div class="product-rating"> 
+											<div class="star-rating" role="img" aria-label="Rated 4.00 out of 5">
+												<span style="width:80%">Rated <strong class="rating">4.00</strong> out of 5 based on <span class="rating">1</span> customer rating</span>
+											</div> 
+											<a href="#" class="review-link">(<span class="count">1</span> customer review)</a> 
+										</div>
+										<div class="description"> 
+											<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis…</p> 
+										</div>
+										<form class="cart" method="post" enctype="multipart/form-data">
+											<div class="quantity-button">
+												<div class="quantity"> 
+													<button type="button" class="plus">+</button> 
+													<input type="number" class="input-text qty text" step="1" min="1" max="" name="quantity" value="1" title="Qty" size="4" placeholder="" inputmode="numeric" autocomplete="off"> 
+													<button type="button" class="minus">-</button> 
+												</div> 
+												<button type="submit" class="single-add-to-cart-button button alt">Add to cart</button> 
+											</div> 
+											<button class="button quick-buy">Buy It Now</button>
+										</form> 
+									</div> 
+								</div> 
+							</div> 
+						</div>
+					</div> 
+					<div class="clearfix"></div> 
+				</div> 
+			</div>
+		</div>
+
+		<!-- Page Loader -->
+		<div class="page-preloader">
+	    	<div class="loader">
+	    		<div></div>
+	    		<div></div>
+	    	</div>
+	    </div>
+
+		<!-- Dependency Scripts -->
+		<script src="libs/popper/js/popper.min.js"></script>
+		<script src="libs/jquery/js/jquery.min.js"></script>
+		<script src="libs/bootstrap/js/bootstrap.min.js"></script>
+		<script src="libs/slick/js/slick.min.js"></script>
+		<script src="libs/mmenu/js/jquery.mmenu.all.min.js"></script>
+		<script src="libs/slider/js/tmpl.js"></script>
+		<script src="libs/slider/js/jquery.dependClass-0.1.js"></script>
+		<script src="libs/slider/js/draggable-0.1.js"></script>
+		<script src="libs/slider/js/jquery.slider.js"></script>
+		
+		<!-- Site Scripts -->
+		<script src="assets/js/app.js"></script>
+	</body>
+</html>
