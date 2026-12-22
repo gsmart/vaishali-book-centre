@@ -16,6 +16,17 @@
             <x-input-error :messages="$errors->get('email')" class="mt-2" />
         </div>
 
+        <!-- Account type: owner and box manager accounts are created by the owner, not here -->
+        <div class="mt-4">
+            <x-input-label for="role" :value="__('I am registering as')" />
+            <select id="role" name="role" class="block mt-1 w-full border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm">
+                @foreach (\App\Enums\Role::selfRegistrable() as $option)
+                    <option value="{{ $option->value }}" @selected(old('role', 'jeweller') === $option->value)>{{ $option->label() }}</option>
+                @endforeach
+            </select>
+            <x-input-error :messages="$errors->get('role')" class="mt-2" />
+        </div>
+
         <!-- Password -->
         <div class="mt-4">
             <x-input-label for="password" :value="__('Password')" />
