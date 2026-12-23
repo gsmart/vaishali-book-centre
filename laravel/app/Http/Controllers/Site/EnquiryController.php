@@ -8,9 +8,6 @@ use App\Mail\EnquiryReceived;
 use App\Models\Box;
 use App\Models\Enquiry;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Mail;
-use Throwable;
 
 class EnquiryController extends Controller
 {
@@ -23,16 +20,8 @@ class EnquiryController extends Controller
         $enquiry->box_code = $box->code;
         $enquiry->save();
 
-        // Notify the agreed recipient by email. Sent immediately because shared
-        // hosting often has no queue worker. A mail failure must not lose the enquiry.
         // TODO(sms): SMS alert once the SMS provider is chosen.
-        if ($to = config('vbc.enquiry_notify_email')) {
-            try {
-                Mail::to($to)->send(new EnquiryReceived($enquiry));
-            } catch (Throwable $e) {
-                Log::error('Enquiry email failed', ['enquiry_id' => $enquiry->id, 'error' => $e->getMessage()]);
-            }
-        }
+        EnquiryReceived::notify($enquiry);
 
         return redirect()
             ->route('boxes.show', $box)

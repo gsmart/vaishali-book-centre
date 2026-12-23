@@ -1,7 +1,9 @@
 <x-mail::message>
-# New box enquiry
+# {{ $enquiry->box_code ? 'New box enquiry' : 'New website enquiry' }}
 
+@if ($enquiry->box_code)
 **Box:** {{ $enquiry->box?->name ?? 'Deleted box' }} ({{ $enquiry->box_code }})
+@endif
 
 **Name:** {{ $enquiry->name }}
 

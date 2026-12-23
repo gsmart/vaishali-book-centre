@@ -1,6 +1,7 @@
 @extends('layouts.site')
 
 @section('title', 'Jewellery Packaging & Boxes | Vaishali Book Centre')
+@section('banner', asset('theme/media/banner/vbc_packaging_banner.jpg.jpeg'))
 @section('heading', $category ? $category->name : 'Packaging & Boxes')
 @section('breadcrumb')
     @if ($category)
@@ -39,7 +40,7 @@
                     @foreach ($boxes as $box)
                         <article class="vbc-packaging-product-card">
                             <a class="vbc-packaging-product-image" href="{{ route('boxes.show', $box) }}">
-                                <img src="{{ $box->image ? Storage::disk(config('filesystems.uploads'))->url($box->image) : asset('theme/media/product/jewellery01.webp') }}" alt="{{ $box->name }}" loading="lazy">
+                                <img src="{{ $box->imageUrl() }}" alt="{{ $box->name }}" loading="lazy">
                             </a>
                             <div class="vbc-box-card-name">{{ $box->name }}</div>
                             <a class="vbc-packaging-view-button" href="{{ route('boxes.show', $box) }}">VIEW DETAILS</a>
@@ -47,7 +48,7 @@
                     @endforeach
                 </div>
 
-                <div class="vbc-box-pagination">{{ $boxes->links() }}</div>
+                <div class="vbc-box-pagination">{{ $boxes->links('pagination::bootstrap-4') }}</div>
             @endif
         </div>
     </section>

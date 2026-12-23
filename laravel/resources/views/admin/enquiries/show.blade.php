@@ -10,7 +10,7 @@
                 <div><dt class="text-gray-500">Status</dt><dd>@include('admin.partials.status-badge', ['status' => $enquiry->status])</dd></div>
                 <div><dt class="text-gray-500">Phone</dt><dd><a href="tel:{{ $enquiry->phone }}" class="text-indigo-600">{{ $enquiry->phone }}</a></dd></div>
                 <div><dt class="text-gray-500">Email</dt><dd>{{ $enquiry->email ?: '—' }}</dd></div>
-                <div><dt class="text-gray-500">Box</dt><dd>{{ $enquiry->box?->name ?? 'Deleted box' }} ({{ $enquiry->box_code }})</dd></div>
+                <div><dt class="text-gray-500">Box</dt><dd>{{ $enquiry->box?->name ?? ($enquiry->box_code ? 'Deleted box' : 'Contact form') }} @if ($enquiry->box_code)({{ $enquiry->box_code }})@endif</dd></div>
                 <div><dt class="text-gray-500">Quantity</dt><dd>{{ $enquiry->quantity ?: '—' }}</dd></div>
             </dl>
             @if ($enquiry->message)

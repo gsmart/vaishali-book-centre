@@ -1,6 +1,7 @@
 @extends('layouts.site')
 
 @section('title', $box->name.' | Vaishali Book Centre')
+@section('banner', asset('theme/media/banner/vbc_packaging_banner.jpg.jpeg'))
 @section('heading', $box->name)
 @section('breadcrumb')
     <a href="{{ route('boxes.index') }}">Packaging &amp; Boxes</a><span class="delimiter"></span>{{ $box->name }}
@@ -8,10 +9,10 @@
 
 @section('content')
     <section class="section section-padding">
-        <div class="section-container">
+        <div class="section-container p-l-r">
             <div class="row vbc-box-detail">
                 <div class="col-lg-6 col-md-12">
-                    <img class="vbc-box-detail-image" src="{{ $box->image ? Storage::disk(config('filesystems.uploads'))->url($box->image) : asset('theme/media/product/jewellery01.webp') }}" alt="{{ $box->name }}">
+                    <img class="vbc-box-detail-image" src="{{ $box->imageUrl() }}" alt="{{ $box->name }}">
                 </div>
                 <div class="col-lg-6 col-md-12">
                     <p class="vbc-box-code">Product code: {{ $box->code }}</p>
@@ -81,7 +82,7 @@
                     @foreach ($related as $item)
                         <article class="vbc-packaging-product-card">
                             <a class="vbc-packaging-product-image" href="{{ route('boxes.show', $item) }}">
-                                <img src="{{ $item->image ? Storage::disk(config('filesystems.uploads'))->url($item->image) : asset('theme/media/product/jewellery01.webp') }}" alt="{{ $item->name }}" loading="lazy">
+                                <img src="{{ $item->imageUrl() }}" alt="{{ $item->name }}" loading="lazy">
                             </a>
                             <a class="vbc-packaging-view-button" href="{{ route('boxes.show', $item) }}">VIEW DETAILS</a>
                         </article>

@@ -228,7 +228,7 @@
 
 /* Show the complete custom 1920 x 300 banner image without a dark overlay. */
 #title.page-title {
-  background-image: url("media/banner/vbc_packaging_banner.jpg.jpeg") !important;
+  background-image: var(--vbc-banner, url("../theme/media/banner/vbc_about.jpg.jpeg")) !important; /* set per page in layouts/site */
   background-size: 100% 100% !important;
   background-position: center center !important;
   background-repeat: no-repeat !important;
@@ -353,3 +353,28 @@
 .vbc-box-enquiry { margin-top: 30px; padding-top: 25px; border-top: 1px solid #eee; }
 .vbc-box-enquiry h3 { font-size: 24px; margin-bottom: 18px; }
 .vbc-box-related-title { text-align: center; margin: 20px 0 25px; font-size: 28px; }
+
+/* Public jewellery design pages. */
+.vbc-design-price { font-size: 20px; color: #B9785E; margin-bottom: 10px; }
+.vbc-design-sidebar li.current > a { color: #B9785E; font-weight: 600; }
+.header-desktop .site-navigation .sub-menu { text-align: left; }
+.vbc-footer-contact span { display: inline; }
+/* The theme takes the card height from a second hover image. We have one image per item,
+   so it has to take up space itself. */
+.products-list .product-wapper .products-thumb,
+.products-list .product-wapper .products-thumb .product-thumb-hover { display: block; width: 100%; }
+.products-list.grid .product-wapper .products-thumb .product-thumb-hover .post-image,
+.products-list.grid .product-wapper:hover .products-thumb .product-thumb-hover .post-image { position: static; display: block; width: 100%; aspect-ratio: 1; object-fit: cover; opacity: 1; visibility: visible; }
+/* Contact form: plain brand background instead of the theme's "1920 x 670" placeholder. */
+.section.vbc-contact-form { background: #FEF9F3; }
+.contact-form input[type="tel"].form-control { height: 50px; border: 1px solid #000; border-radius: 0; background: #fff; padding: 5px 20px; }
+.vbc-solid-button { display: inline-block; padding: 14px 28px; background: #B9785E; color: #fff; }
+.vbc-solid-button:hover { background: #000; color: #fff; }
+.site-content .alert { padding: 14px 18px; margin-bottom: 20px; font-size: 15px; border: 1px solid; }
+.site-content .alert-success { color: #1d5b2f; background: #e9f6ec; border-color: #b9dfc3; }
+.site-content .alert-danger { color: #8a1f1f; background: #fcebeb; border-color: #efc2c2; }
+/* Small laptops and landscape tablets: tighten the split menu so it fits beside the logo. */
+@media (min-width: 992px) and (max-width: 1199px) {
+  .header-desktop .site-navigation .menu > li.level-0 { padding-left: 7px !important; padding-right: 7px !important; margin-left: 0 !important; margin-right: 0 !important; }
+  .header-desktop .site-navigation .menu > li.level-0 > a, .header-desktop .site-navigation .menu > li.level-0 > a .menu-item-text { font-size: 11px !important; letter-spacing: 0.4px !important; }
+}

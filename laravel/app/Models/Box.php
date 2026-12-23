@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 #[Fillable(['category_id', 'code', 'name', 'slug', 'description', 'specifications', 'material', 'sizes', 'colours', 'image', 'is_featured', 'is_active'])]
@@ -47,6 +48,13 @@ class Box extends Model
     public function scopeActive(Builder $query): void
     {
         $query->where('is_active', true);
+    }
+
+    public function imageUrl(): string
+    {
+        return $this->image
+            ? Storage::disk(config('filesystems.uploads'))->url($this->image)
+            : asset('theme/media/product/jewellery01.webp');
     }
 
     /** @return array<int, string> */

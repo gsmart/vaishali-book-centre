@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 /**
@@ -59,6 +60,19 @@ class Design extends Model
     public function scopeApproved(Builder $query): void
     {
         $query->where('status', DesignStatus::Approved);
+    }
+
+    /** Visible on the public site: approved and in an active category. */
+    public function scopePublished(Builder $query): void
+    {
+        $query->approved()->whereHas('category', fn ($q) => $q->active());
+    }
+
+    public function previewUrl(): string
+    {
+        return $this->preview_image
+            ? Storage::disk(config('filesystems.uploads'))->url($this->preview_image)
+            : asset('theme/media/product/jewellery01.webp');
     }
 
     public function scopeOwnedBy(Builder $query, User $user): void

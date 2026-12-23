@@ -30,7 +30,7 @@
                                 <td class="px-4 py-3 whitespace-nowrap">{{ $enquiry->created_at->format('d M Y, H:i') }}</td>
                                 <td class="px-4 py-3">{{ $enquiry->name }}</td>
                                 <td class="px-4 py-3">{{ $enquiry->phone }}</td>
-                                <td class="px-4 py-3">{{ $enquiry->box?->name ?? 'Deleted box' }} <span class="text-xs text-gray-500">{{ $enquiry->box_code }}</span></td>
+                                <td class="px-4 py-3">{{ $enquiry->box?->name ?? ($enquiry->box_code ? 'Deleted box' : 'Contact form') }} <span class="text-xs text-gray-500">{{ $enquiry->box_code }}</span></td>
                                 <td class="px-4 py-3">@include('admin.partials.status-badge', ['status' => $enquiry->status])</td>
                                 <td class="px-4 py-3 text-right"><a href="{{ route('admin.enquiries.show', $enquiry) }}" class="text-indigo-600 hover:underline">Open</a></td>
                             </tr>

@@ -39,6 +39,10 @@ Run the tests with `php artisan test` (uses in-memory SQLite, no MySQL needed).
 
 | Area | URL | Code |
 |---|---|---|
+| Home, catalogue samples (public) | `/`, `/catalogue`, `/catalogue/{number}` | `Site\PageController`, `config/vbc.php` |
+| Jewellery designs (public, approved only) | `/designs`, `/designs/{slug}` | `Site\DesignCatalogueController` |
+| Contact form (public) | `/contact` | `Site\ContactController` (stored as an enquiry without a box) |
+| About, Photography, FAQ (public) | `/about`, `/photography`, `/faq` | `resources/views/site` |
 | Box catalogue (public) | `/boxes`, `/boxes/{slug}` | `app/Http/Controllers/Site` |
 | Box enquiry form (public) | POST `/boxes/{slug}/enquiry` | `Site\EnquiryController`, `App\Mail\EnquiryReceived` |
 | Admin: designs | `/admin/designs` | `Admin\DesignController`, `Admin\DesignReviewController` |
@@ -49,7 +53,7 @@ Run the tests with `php artisan test` (uses in-memory SQLite, no MySQL needed).
 
 Roles live in `users.role` (`App\Enums\Role`). The `role:` middleware guards whole sections; the policies check every record, for example a designer can only see and edit their own designs, only while they are draft or rejected, and can never approve.
 
-Public pages reuse the header, footer and styles of `html/jewellery-packaging-boxes.html` (`resources/views/partials/site`, `public/css/site.css`). When the frontend team changes the shared header or footer, update those partials and run `php artisan theme:publish` again.
+Public pages share `layouts/site`, `partials/site` and `public/css/site.css`; styles for a single page are in `public/css/pages`. They come from these files in `../html`: `index2` (home), `page-about`, `jewellery-catalogue-publishing`, `catalogue-1`, `jewellery-packaging-boxes`, `photography`, `shop-grid-left` and `shop-details` (designs), `page-contact`, `page-faq`, `page-404`. Old `*.html` addresses redirect to the new ones (`routes/web.php`). When the frontend team changes one of these files, update the matching view and run `php artisan theme:publish` again.
 
 ## Settings
 
@@ -68,8 +72,9 @@ Public pages reuse the header, footer and styles of `html/jewellery-packaging-bo
 
 ## Not built yet (TODOs in code)
 
-- Home page and the public design catalogue (approved designs, watermarked previews)
 - Original design files on private storage, checkout, verified payments, protected downloads
 - Memberships, commissions, payouts and reports
 - Enquiry CSV export, SMS alerts, designer review emails
-- Porting the other HTML pages (about, contact, policies); unported header links point to `#`
+- Subscription page (no design yet; the menu item opens the contact form)
+- Client testimonials on the home page (the design only has placeholder quotes)
+- Real FAQ answers (`/faq` has theme text, is not linked and is marked noindex)

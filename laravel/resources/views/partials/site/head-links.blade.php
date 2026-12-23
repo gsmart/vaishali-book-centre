@@ -1,4 +1,4 @@
-		<link rel="shortcut icon" type="image/x-icon" href="{{ asset('theme/media/favicon.png') }}">
+		<link rel="shortcut icon" href="{{ asset('images/vbc-logo.png') }}">
 		<link rel="stylesheet" href="{{ asset('theme/libs/bootstrap/css/bootstrap.min.css') }}" type="text/css">
 		<link rel="stylesheet" href="{{ asset('theme/libs/feather-font/css/iconfont.css') }}" type="text/css">
 		<link rel="stylesheet" href="{{ asset('theme/libs/icomoon-font/css/icomoon.css') }}" type="text/css">

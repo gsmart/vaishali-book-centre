@@ -8,8 +8,18 @@ use Illuminate\Support\Facades\Route;
 /*
 | Public site
 */
-// TODO(home): port html/index2.html as the home page with the two journeys.
-Route::redirect('/', '/boxes')->name('home');
+Route::get('/', [Site\PageController::class, 'home'])->name('home');
+Route::view('/about', 'site.about')->name('about');
+Route::view('/photography', 'site.photography')->name('photography');
+Route::view('/faq', 'site.faq')->name('faq');
+Route::get('/catalogue', [Site\PageController::class, 'catalogue'])->name('catalogue.index');
+Route::get('/catalogue/{number}', [Site\PageController::class, 'catalogueShow'])->whereNumber('number')->name('catalogue.show');
+
+Route::get('/contact', [Site\ContactController::class, 'show'])->name('contact');
+Route::post('/contact', [Site\ContactController::class, 'store'])->middleware('throttle:5,1')->name('contact.store');
+
+Route::get('/designs', [Site\DesignCatalogueController::class, 'index'])->name('designs.index');
+Route::get('/designs/{slug}', [Site\DesignCatalogueController::class, 'show'])->name('designs.show');
 
 Route::get('/boxes', [Site\BoxCatalogueController::class, 'index'])->name('boxes.index');
 Route::get('/boxes/{box:slug}', [Site\BoxCatalogueController::class, 'show'])->name('boxes.show');
@@ -17,7 +27,16 @@ Route::post('/boxes/{box:slug}/enquiry', [Site\EnquiryController::class, 'store'
     ->middleware('throttle:5,1')
     ->name('boxes.enquiry');
 
-// TODO(designs): public design catalogue (approved designs only, watermarked previews).
+// Addresses of the static pages in ../html, so links written for them keep working.
+foreach ([
+    'index' => '/', 'index2' => '/', 'page-about' => '/about', 'page-contact' => '/contact', 'page-faq' => '/faq',
+    'photography' => '/photography', 'services' => '/photography', 'subscription' => '/contact?about=Subscription',
+    'jewellery-catalogue-publishing' => '/catalogue', 'catalogue-1' => '/catalogue/1',
+    'jewellery-packaging-boxes' => '/boxes', 'fine-jewellery' => '/designs', 'shop-grid-left' => '/designs', 'shop-details' => '/designs',
+    'page-login' => '/login', 'page-forgot-password' => '/forgot-password', 'page-my-account' => '/dashboard',
+] as $page => $target) {
+    Route::redirect("/{$page}.html", $target);
+}
 
 /*
 | Signed-in area
