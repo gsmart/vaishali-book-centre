@@ -50,8 +50,8 @@ class PagesTest extends TestCase
     {
         $this->get('/')->assertSeeInOrder([
             'Home', 'About Us', 'VBC OG', 'Catalogue', 'Archive', 'Jewel Pitara', 'Jewel Designs', 'Services', 'Jewel Pitara',
-            'Designs', 'Social Media', 'AI', 'Photography', 'Videography', 'Subscription', 'Contact Us',
-        ])->assertDontSee('Fine Jewellery</span>', false);
+            'Designs', 'Social Media', 'AI', 'Photography', 'Videography', '</ul>', 'Subscription', 'Contact Us',
+        ], false)->assertDontSee('Fine Jewellery</span>', false);
     }
 
     public function test_unknown_pages_show_the_site_404(): void

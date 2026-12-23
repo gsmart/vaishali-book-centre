@@ -10,15 +10,15 @@
         ]],
         ['Jewel Pitara', route('boxes.index'), ['boxes.*']],
         ['Jewel Designs', route('designs.index'), ['designs.*']],
-        ['Services', route('photography'), ['photography', 'social-media', 'ai', 'videography', 'subscription'], [
+        ['Services', route('photography'), ['photography', 'social-media', 'ai', 'videography'], [
             ['Jewel Pitara', route('boxes.index')],
             ['Designs', route('designs.index')],
             ['Social Media', route('social-media')],
             ['AI', route('ai')],
             ['Photography', route('photography')],
             ['Videography', route('videography')],
-            ['Subscription', route('subscription')],
         ]],
+        ['Subscription', route('subscription'), ['subscription']],
         ['Contact Us', route('contact'), ['contact']],
     ];
 @endphp
