@@ -75,6 +75,6 @@ Public pages share `layouts/site`, `partials/site` and `public/css/site.css`; st
 - Original design files on private storage, checkout, verified payments, protected downloads
 - Memberships, commissions, payouts and reports
 - Enquiry CSV export, SMS alerts, designer review emails
-- Subscription page (no design yet; the menu item opens the contact form)
+- Content for Archive, Social Media, AI, Videography and Subscription (`site/coming-soon` for now)
 - Client testimonials on the home page (the design only has placeholder quotes)
 - Real FAQ answers (`/faq` has theme text, is not linked and is marked noindex)

@@ -4,7 +4,7 @@
 @section('banner', asset('theme/media/banner/vbc_packaging_banner.jpg.jpeg'))
 @section('heading', $box->name)
 @section('breadcrumb')
-    <a href="{{ route('boxes.index') }}">Packaging &amp; Boxes</a><span class="delimiter"></span>{{ $box->name }}
+    <a href="{{ route('boxes.index') }}">Jewel Pitara</a><span class="delimiter"></span>{{ $box->name }}
 @endsection
 
 @section('content')

@@ -30,6 +30,11 @@ class PagesTest extends TestCase
             'designs' => ['/designs', 'coming soon'],
             'boxes' => ['/boxes', 'Packaging That Makes an Impression'],
             'contact' => ['/contact', 'Send Us Your Questions!'],
+            'archive' => ['/archive', 'coming soon'],
+            'social media' => ['/social-media', 'coming soon'],
+            'ai' => ['/ai', 'coming soon'],
+            'videography' => ['/videography', 'coming soon'],
+            'subscription' => ['/subscription', 'coming soon'],
             'faq' => ['/faq', 'When do I receive my order?'],
         ];
     }
@@ -39,6 +44,14 @@ class PagesTest extends TestCase
     {
         $this->get($url)->assertOk()->assertSee($text)
             ->assertDontSee('.html"', false)->assertDontSee('Mojuri')->assertDontSee('href="#"', false);
+    }
+
+    public function test_menu_order(): void
+    {
+        $this->get('/')->assertSeeInOrder([
+            'Home', 'About Us', 'VBC OG', 'Catalogue', 'Archive', 'Jewel Pitara', 'Jewel Designs', 'Services', 'Jewel Pitara',
+            'Designs', 'Social Media', 'AI', 'Photography', 'Videography', 'Subscription', 'Contact Us',
+        ])->assertDontSee('Fine Jewellery</span>', false);
     }
 
     public function test_unknown_pages_show_the_site_404(): void

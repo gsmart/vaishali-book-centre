@@ -4,7 +4,7 @@
 @section('title', $design->title.' | Vaishali Book Centre')
 @section('heading', $design->title)
 @section('breadcrumb')
-    <a href="{{ route('designs.index') }}">Fine Jewellery</a><span class="delimiter"></span>{{ $design->title }}
+    <a href="{{ route('designs.index') }}">Jewel Designs</a><span class="delimiter"></span>{{ $design->title }}
 @endsection
 @section('banner', asset('theme/media/banner/vbc_about.jpg.jpeg'))
 

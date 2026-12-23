@@ -22,8 +22,8 @@
                                 <div class="block-content">
                                     <ul>
                                         <li><a href="{{ route('catalogue.index') }}">Catalogue</a></li>
-                                        <li><a href="{{ route('boxes.index') }}">Packaging &amp; Boxes</a></li>
-                                        <li><a href="{{ route('designs.index') }}">Fine Jewellery</a></li>
+                                        <li><a href="{{ route('boxes.index') }}">Jewel Pitara</a></li>
+                                        <li><a href="{{ route('designs.index') }}">Jewel Designs</a></li>
                                         <li><a href="{{ route('photography') }}">Photography</a></li>
                                     </ul>
                                 </div>

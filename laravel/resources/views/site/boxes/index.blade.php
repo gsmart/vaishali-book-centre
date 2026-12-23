@@ -1,13 +1,13 @@
 @extends('layouts.site')
 
-@section('title', 'Jewellery Packaging & Boxes | Vaishali Book Centre')
+@section('title', 'Jewel Pitara: Jewellery Packaging & Boxes | Vaishali Book Centre')
 @section('banner', asset('theme/media/banner/vbc_packaging_banner.jpg.jpeg'))
-@section('heading', $category ? $category->name : 'Packaging & Boxes')
+@section('heading', $category ? $category->name : 'Jewel Pitara')
 @section('breadcrumb')
     @if ($category)
-        <a href="{{ route('boxes.index') }}">Packaging &amp; Boxes</a><span class="delimiter"></span>{{ $category->name }}
+        <a href="{{ route('boxes.index') }}">Jewel Pitara</a><span class="delimiter"></span>{{ $category->name }}
     @else
-        Packaging &amp; Boxes
+        Jewel Pitara
     @endif
 @endsection
 

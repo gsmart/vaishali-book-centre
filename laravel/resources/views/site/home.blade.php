@@ -131,7 +131,7 @@ Bringing creativity and craftsmanship to the jewellery industry since 1987. From
 										<div class="banner-wrapper-infor">
 											<div class="info">
 												<div class="content">
-													<h3 class="title-banner">Fine Jewellery</h3>
+													<h3 class="title-banner">Jewel Designs</h3>
 													<div class="banner-image-description">
 														Browse our jewellery designs by category.
 													</div>

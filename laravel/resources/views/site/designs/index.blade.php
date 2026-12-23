@@ -1,13 +1,13 @@
 {{-- From html/shop-grid-left.html. The theme's demo filters, cart and wishlist buttons are left out. --}}
 @extends('layouts.site')
 
-@section('title', ($category?->name ?? 'Fine Jewellery').' | Vaishali Book Centre')
-@section('heading', $category?->name ?? 'Fine Jewellery')
+@section('title', ($category?->name ?? 'Jewel Designs').' | Vaishali Book Centre')
+@section('heading', $category?->name ?? 'Jewel Designs')
 @section('breadcrumb')
     @if ($category)
-        <a href="{{ route('designs.index') }}">Fine Jewellery</a><span class="delimiter"></span>{{ $category->name }}
+        <a href="{{ route('designs.index') }}">Jewel Designs</a><span class="delimiter"></span>{{ $category->name }}
     @else
-        Fine Jewellery
+        Jewel Designs
     @endif
 @endsection
 
