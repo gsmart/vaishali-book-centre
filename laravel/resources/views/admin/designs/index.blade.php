@@ -40,7 +40,7 @@
                                 <td class="px-4 py-3">
                                     <div class="flex items-center gap-3">
                                         @if ($design->preview_image)
-                                            <img src="{{ Storage::url($design->preview_image) }}" alt="" class="h-10 w-10 rounded object-cover">
+                                            <img src="{{ Storage::disk(config('filesystems.uploads'))->url($design->preview_image) }}" alt="" class="h-10 w-10 rounded object-cover">
                                         @endif
                                         <div>
                                             <a href="{{ route('admin.designs.show', $design) }}" class="font-medium hover:underline">{{ $design->title }}</a>

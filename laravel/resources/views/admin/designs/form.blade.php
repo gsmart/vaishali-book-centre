@@ -62,7 +62,7 @@
                 <div>
                     <x-input-label for="preview_image" value="Preview image (watermarked, max 4 MB)" />
                     @if ($design->preview_image)
-                        <img src="{{ Storage::url($design->preview_image) }}" alt="" class="mt-2 h-24 rounded">
+                        <img src="{{ Storage::disk(config('filesystems.uploads'))->url($design->preview_image) }}" alt="" class="mt-2 h-24 rounded">
                     @endif
                     <input id="preview_image" name="preview_image" type="file" accept="image/*" class="mt-2 block text-sm">
                     <x-input-error :messages="$errors->get('preview_image')" class="mt-2" />

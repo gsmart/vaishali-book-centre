@@ -37,7 +37,7 @@
                                 <td class="px-4 py-3">
                                     <div class="flex items-center gap-3">
                                         @if ($box->image)
-                                            <img src="{{ Storage::url($box->image) }}" alt="" class="h-10 w-10 rounded object-cover">
+                                            <img src="{{ Storage::disk(config('filesystems.uploads'))->url($box->image) }}" alt="" class="h-10 w-10 rounded object-cover">
                                         @endif
                                         <div>
                                             <div class="font-medium">{{ $box->name }} @if ($box->is_featured)<span class="text-xs text-amber-700">Featured</span>@endif</div>

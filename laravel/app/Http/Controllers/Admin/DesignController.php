@@ -61,7 +61,7 @@ class DesignController extends Controller
         $design->code = $design->code ?: 'TMP-'.uniqid();
 
         if ($request->hasFile('preview_image')) {
-            $design->preview_image = $request->file('preview_image')->store('designs/previews', 'public');
+            $design->preview_image = $request->file('preview_image')->store('designs/previews', config('filesystems.uploads'));
         }
 
         $design->save();
@@ -102,9 +102,9 @@ class DesignController extends Controller
 
         if ($request->hasFile('preview_image')) {
             $old = $design->preview_image;
-            $design->preview_image = $request->file('preview_image')->store('designs/previews', 'public');
+            $design->preview_image = $request->file('preview_image')->store('designs/previews', config('filesystems.uploads'));
             if ($old) {
-                Storage::disk('public')->delete($old);
+                Storage::disk(config('filesystems.uploads'))->delete($old);
             }
         }
 
@@ -118,7 +118,7 @@ class DesignController extends Controller
         Gate::authorize('delete', $design);
 
         if ($design->preview_image) {
-            Storage::disk('public')->delete($design->preview_image);
+            Storage::disk(config('filesystems.uploads'))->delete($design->preview_image);
         }
 
         $design->delete();

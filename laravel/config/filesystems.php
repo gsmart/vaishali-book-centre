@@ -17,6 +17,19 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Uploads Disk
+    |--------------------------------------------------------------------------
+    |
+    | Publicly visible images uploaded in the admin panel (box photos, design
+    | previews). Local disk by default; a public bucket on hosts whose
+    | filesystem is wiped on deploy, such as Laravel Cloud.
+    |
+    */
+
+    'uploads' => env('UPLOADS_DISK', 'public'),
+
+    /*
+    |--------------------------------------------------------------------------
     | Filesystem Disks
     |--------------------------------------------------------------------------
     |

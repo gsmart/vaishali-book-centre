@@ -52,7 +52,7 @@ class BoxController extends Controller
         $box->code = $box->code ?: 'TMP-'.uniqid();
 
         if ($request->hasFile('image')) {
-            $box->image = $request->file('image')->store('boxes', 'public');
+            $box->image = $request->file('image')->store('boxes', config('filesystems.uploads'));
         }
 
         $box->save();
@@ -80,9 +80,9 @@ class BoxController extends Controller
 
         if ($request->hasFile('image')) {
             $old = $box->image;
-            $box->image = $request->file('image')->store('boxes', 'public');
+            $box->image = $request->file('image')->store('boxes', config('filesystems.uploads'));
             if ($old) {
-                Storage::disk('public')->delete($old);
+                Storage::disk(config('filesystems.uploads'))->delete($old);
             }
         }
 
@@ -96,7 +96,7 @@ class BoxController extends Controller
         Gate::authorize('delete', $box);
 
         if ($box->image) {
-            Storage::disk('public')->delete($box->image);
+            Storage::disk(config('filesystems.uploads'))->delete($box->image);
         }
 
         // Enquiries keep their box_code snapshot; box_id is set to null by the foreign key.
