@@ -1,0 +1,29 @@
+<?php
+
+namespace App\Http\Requests\Admin\Concerns;
+
+/** Fields that the design and catalogue forms share. */
+trait ProductRules
+{
+    /** @return array<string, array<int, mixed>> */
+    protected function productRules(): array
+    {
+        return [
+            'title' => ['required', 'string', 'max:160'],
+            'description' => ['nullable', 'string', 'max:5000'],
+            'specifications' => ['nullable', 'string', 'max:5000'],
+            'preview_image' => ['nullable', 'image', 'max:4096'],
+            'images' => ['nullable', 'array', 'max:10'],
+            'images.*' => ['image', 'max:4096'],
+            'remove_images' => ['nullable', 'array'],
+            'remove_images.*' => ['integer'],
+            'design_types' => ['nullable', 'array'],
+            'design_types.*' => ['integer', 'exists:design_types,id'],
+        ];
+    }
+
+    protected function priceInPaise(): int
+    {
+        return (int) round(((float) $this->input('price')) * 100);
+    }
+}

@@ -1,0 +1,12 @@
+@php
+    $colours = [
+        'draft' => 'bg-gray-100 text-gray-700',
+        'submitted' => 'bg-amber-100 text-amber-800',
+        'approved' => 'bg-green-100 text-green-800',
+        'rejected' => 'bg-red-100 text-red-800',
+        'new' => 'bg-amber-100 text-amber-800',
+        'contacted' => 'bg-blue-100 text-blue-800',
+        'closed' => 'bg-gray-100 text-gray-700',
+    ];
+@endphp
+<span class="inline-flex rounded-full px-2 py-0.5 text-xs font-medium {{ $colours[$status->value] ?? 'bg-gray-100 text-gray-700' }}">{{ $status->label() }}</span>

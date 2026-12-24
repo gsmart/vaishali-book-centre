@@ -1,0 +1,89 @@
+<?php
+
+use App\Http\Controllers\Admin;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\Site;
+use Illuminate\Support\Facades\Route;
+
+/*
+| Public site
+*/
+Route::get('/', [Site\PageController::class, 'home'])->name('home');
+Route::view('/about', 'site.about')->name('about');
+Route::view('/photography', 'site.photography')->name('photography');
+// Menu pages that have no content yet. Give each its own view when the content arrives.
+foreach (['archive' => 'Archive', 'social-media' => 'Social Media', 'ai' => 'AI', 'videography' => 'Videography', 'subscription' => 'Subscription'] as $slug => $title) {
+    Route::view("/{$slug}", 'site.coming-soon', ['title' => $title])->name($slug);
+}
+
+Route::view('/faq', 'site.faq')->name('faq');
+Route::get('/catalogue', [Site\CatalogueController::class, 'index'])->name('catalogue.index');
+Route::get('/catalogue/{slug}', [Site\CatalogueController::class, 'show'])->name('catalogue.show');
+
+Route::get('/contact', [Site\ContactController::class, 'show'])->name('contact');
+Route::post('/contact', [Site\ContactController::class, 'store'])->middleware('throttle:5,1')->name('contact.store');
+
+Route::get('/designs', [Site\DesignCatalogueController::class, 'index'])->name('designs.index');
+Route::get('/designs/{slug}', [Site\DesignCatalogueController::class, 'show'])->name('designs.show');
+
+Route::post('/reviews/{type}/{id}', [Site\ReviewController::class, 'store'])
+    ->whereIn('type', ['design', 'catalogue'])->whereNumber('id')
+    ->middleware(['auth', 'throttle:5,1'])
+    ->name('reviews.store');
+
+Route::get('/boxes', [Site\BoxCatalogueController::class, 'index'])->name('boxes.index');
+Route::get('/boxes/{box:slug}', [Site\BoxCatalogueController::class, 'show'])->name('boxes.show');
+Route::post('/boxes/{box:slug}/enquiry', [Site\EnquiryController::class, 'store'])
+    ->middleware('throttle:5,1')
+    ->name('boxes.enquiry');
+
+// Addresses of the static pages in ../html, so links written for them keep working.
+foreach ([
+    'index' => '/', 'index2' => '/', 'page-about' => '/about', 'page-contact' => '/contact', 'page-faq' => '/faq',
+    'photography' => '/photography', 'services' => '/photography', 'subscription' => '/subscription',
+    'jewellery-catalogue-publishing' => '/catalogue', 'catalogue-1' => '/catalogue/catalogue-1',
+    'jewellery-packaging-boxes' => '/boxes', 'fine-jewellery' => '/designs', 'shop-grid-left' => '/designs', 'shop-details' => '/designs',
+    'page-login' => '/login', 'page-forgot-password' => '/forgot-password', 'page-my-account' => '/dashboard',
+] as $page => $target) {
+    Route::redirect("/{$page}.html", $target);
+}
+
+/*
+| Signed-in area
+*/
+Route::get('/dashboard', fn () => view('dashboard'))
+    ->middleware(['auth', 'verified'])
+    ->name('dashboard');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+});
+
+/*
+| Admin panel. The role middleware guards each section; policies then check
+| every record (for example a designer may only touch their own designs).
+*/
+Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(function () {
+    Route::middleware('role:admin,box_manager')->group(function () {
+        Route::resource('categories', Admin\CategoryController::class)->except('show');
+        Route::resource('boxes', Admin\BoxController::class)->except('show');
+        Route::resource('enquiries', Admin\EnquiryController::class)->only(['index', 'show', 'update', 'destroy']);
+    });
+
+    Route::middleware('role:admin,designer')->group(function () {
+        Route::resource('designs', Admin\DesignController::class);
+        Route::post('designs/{design}/submit', [Admin\DesignReviewController::class, 'submit'])->name('designs.submit');
+    });
+
+    Route::middleware('role:admin')->group(function () {
+        Route::resource('catalogues', Admin\CatalogueController::class)->except('show');
+        Route::resource('design-types', Admin\DesignTypeController::class)->only(['index', 'store', 'update', 'destroy']);
+        Route::resource('reviews', Admin\ReviewController::class)->only(['index', 'update', 'destroy']);
+        Route::post('designs/{design}/approve', [Admin\DesignReviewController::class, 'approve'])->name('designs.approve');
+        Route::post('designs/{design}/reject', [Admin\DesignReviewController::class, 'reject'])->name('designs.reject');
+    });
+});
+
+require __DIR__.'/auth.php';
