@@ -6,7 +6,7 @@
 @section('banner', asset('theme/media/banner/vbc_about.jpg.jpeg'))
 
 @push('styles')
-    <link rel="stylesheet" href="{{ asset('css/pages/about.css') }}" type="text/css">
+    <link rel="stylesheet" href="{{ App\Support\Asset::url('css/pages/about.css') }}" type="text/css">
 @endpush
 
 @section('content')

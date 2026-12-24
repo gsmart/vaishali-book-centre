@@ -5,7 +5,7 @@
 @section('header_class', 'header-v2')
 
 @push('styles')
-    <link rel="stylesheet" href="{{ asset('css/pages/home.css') }}" type="text/css">
+    <link rel="stylesheet" href="{{ App\Support\Asset::url('css/pages/home.css') }}" type="text/css">
 @endpush
 
 @section('content')

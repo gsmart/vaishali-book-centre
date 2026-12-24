@@ -7,7 +7,7 @@
 		<title>@yield('title', 'Vaishali Book Centre')</title>
 		{{-- Theme files are copied from ../html by `php artisan theme:publish`. --}}
 		@include('partials.site.head-links')
-		<link rel="stylesheet" href="{{ asset('css/site.css') }}" type="text/css">
+		<link rel="stylesheet" href="{{ App\Support\Asset::url('css/site.css') }}" type="text/css">
 		@stack('styles')
 	</head>
 	<body class="@yield('body_class', 'page')">
@@ -45,7 +45,7 @@
 			<i class="arrow_carrot-up"></i>
 		</div>
 		@include('partials.site.scripts')
-		<script src="{{ asset('js/site.js') }}"></script>
+		<script src="{{ App\Support\Asset::url('js/site.js') }}"></script>
 		@stack('scripts')
 	</body>
 </html>

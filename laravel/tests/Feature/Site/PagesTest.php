@@ -46,6 +46,20 @@ class PagesTest extends TestCase
             ->assertDontSee('.html"', false)->assertDontSee('Mojuri')->assertDontSee('href="#"', false);
     }
 
+    public function test_every_stylesheet_and_script_address_changes_with_its_content(): void
+    {
+        foreach (['/', '/about', '/photography', '/catalogue', '/designs', '/boxes', '/nothing-here'] as $url) {
+            preg_match_all('#(?:href|src)="([^"]+\.(?:css|js)[^"]*)"#', $this->get($url)->getContent(), $links);
+            $this->assertNotEmpty($links[1]);
+            foreach ($links[1] as $link) {
+                $path = public_path(ltrim(parse_url($link, PHP_URL_PATH), '/'));
+                if (is_file($path)) { // public/theme is not committed, so it may be missing here
+                    $this->assertStringEndsWith('?v='.substr(md5_file($path), 0, 8), $link);
+                }
+            }
+        }
+    }
+
     public function test_menu_order(): void
     {
         $this->get('/')->assertSeeInOrder([
