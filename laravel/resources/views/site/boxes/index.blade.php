@@ -36,7 +36,7 @@
             @if ($boxes->isEmpty())
                 <p class="vbc-box-empty">No boxes match your search yet.</p>
             @else
-                <div class="vbc-packaging-product-grid">
+                <div class="vbc-packaging-product-grid" data-infinite>
                     @foreach ($boxes as $box)
                         <article class="vbc-packaging-product-card">
                             <a class="vbc-packaging-product-image" href="{{ route('boxes.show', $box) }}">
@@ -48,7 +48,7 @@
                     @endforeach
                 </div>
 
-                <div class="vbc-box-pagination">{{ $boxes->links('pagination::bootstrap-4') }}</div>
+                @include('site.products.load-more', ['items' => $boxes])
             @endif
         </div>
     </section>

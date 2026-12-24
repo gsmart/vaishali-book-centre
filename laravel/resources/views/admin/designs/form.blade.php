@@ -59,15 +59,8 @@
                     <x-input-error :messages="$errors->get('specifications')" class="mt-2" />
                 </div>
 
-                <div>
-                    <x-input-label for="preview_image" value="Preview image (watermarked, max 4 MB)" />
-                    @if ($design->preview_image)
-                        <img src="{{ Storage::disk(config('filesystems.uploads'))->url($design->preview_image) }}" alt="" class="mt-2 h-24 rounded">
-                    @endif
-                    <input id="preview_image" name="preview_image" type="file" accept="image/*" class="mt-2 block text-sm">
-                    <x-input-error :messages="$errors->get('preview_image')" class="mt-2" />
-                    {{-- TODO(downloads): original file upload to a private disk, plus extra viewing angles. --}}
-                </div>
+                @include('admin.partials.product-fields', ['product' => $design])
+                {{-- TODO(downloads): original file upload to a private disk. --}}
 
                 @if ($isAdmin)
                     <div class="grid sm:grid-cols-2 gap-4">
@@ -80,7 +73,12 @@
                             </select>
                             <x-input-error :messages="$errors->get('status')" class="mt-2" />
                         </div>
-                        <label class="flex items-center gap-2 mt-7">
+                        <div>
+                            <x-input-label for="sold_count" value="Number sold (best sellers show first)" />
+                            <x-text-input id="sold_count" name="sold_count" type="number" min="0" class="mt-1 block w-full" :value="old('sold_count', $design->sold_count)" />
+                            <x-input-error :messages="$errors->get('sold_count')" class="mt-2" />
+                        </div>
+                        <label class="flex items-center gap-2">
                             <input type="hidden" name="is_featured" value="0">
                             <input type="checkbox" name="is_featured" value="1" class="rounded border-gray-300" @checked(old('is_featured', $design->is_featured))>
                             <span class="text-sm text-gray-700">Featured</span>

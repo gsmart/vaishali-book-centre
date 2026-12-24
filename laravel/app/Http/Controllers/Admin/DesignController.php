@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Enums\CategoryType;
 use App\Enums\DesignStatus;
+use App\Http\Controllers\Admin\Concerns\SavesProducts;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\DesignRequest;
 use App\Models\Category;
@@ -11,11 +12,12 @@ use App\Models\Design;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
 class DesignController extends Controller
 {
+    use SavesProducts;
+
     public function index(Request $request): View
     {
         Gate::authorize('viewAny', Design::class);
@@ -45,6 +47,7 @@ class DesignController extends Controller
         return view('admin.designs.form', [
             'design' => new Design,
             'categories' => $this->categories(),
+            'designTypes' => $this->designTypeOptions(),
         ]);
     }
 
@@ -58,17 +61,8 @@ class DesignController extends Controller
         $design->status = $user->isAdmin()
             ? ($request->enum('status', DesignStatus::class) ?? DesignStatus::Approved)
             : DesignStatus::Draft;
-        $design->code = $design->code ?: 'TMP-'.uniqid();
 
-        if ($request->hasFile('preview_image')) {
-            $design->preview_image = $request->file('preview_image')->store('designs/previews', config('filesystems.uploads'));
-        }
-
-        $design->save();
-
-        if (str_starts_with($design->code, 'TMP-')) {
-            $design->forceFill(['code' => sprintf('VBC-D-%04d', $design->id)])->save();
-        }
+        $this->saveProduct($design, $request, 'designs/previews', 'VBC-D-%04d');
 
         return redirect()->route('admin.designs.show', $design)->with('status', 'Design saved.');
     }
@@ -77,7 +71,7 @@ class DesignController extends Controller
     {
         Gate::authorize('view', $design);
 
-        $design->load(['category', 'designer']);
+        $design->load(['category', 'designer', 'designTypes', 'images']);
 
         return view('admin.designs.show', compact('design'));
     }
@@ -89,6 +83,7 @@ class DesignController extends Controller
         return view('admin.designs.form', [
             'design' => $design,
             'categories' => $this->categories(),
+            'designTypes' => $this->designTypeOptions($design),
         ]);
     }
 
@@ -100,15 +95,7 @@ class DesignController extends Controller
             $design->status = $request->enum('status', DesignStatus::class);
         }
 
-        if ($request->hasFile('preview_image')) {
-            $old = $design->preview_image;
-            $design->preview_image = $request->file('preview_image')->store('designs/previews', config('filesystems.uploads'));
-            if ($old) {
-                Storage::disk(config('filesystems.uploads'))->delete($old);
-            }
-        }
-
-        $design->save();
+        $this->saveProduct($design, $request, 'designs/previews', 'VBC-D-%04d');
 
         return redirect()->route('admin.designs.show', $design)->with('status', 'Design updated.');
     }
@@ -116,10 +103,6 @@ class DesignController extends Controller
     public function destroy(Design $design): RedirectResponse
     {
         Gate::authorize('delete', $design);
-
-        if ($design->preview_image) {
-            Storage::disk(config('filesystems.uploads'))->delete($design->preview_image);
-        }
 
         $design->delete();
 

@@ -20,16 +20,31 @@
 
     <section class="section section-padding vbc-packaging-gallery">
         <div class="section-container">
-            <div class="vbc-packaging-product-grid">
-                @foreach ($covers as $cover)
-                    <article class="vbc-packaging-product-card">
-                        <a class="vbc-packaging-product-image" href="{{ route('catalogue.show', $loop->iteration) }}">
-                            <img src="{{ asset('theme/media/catalogue-downloads/'.$cover) }}" alt="Jewellery catalogue sample {{ $loop->iteration }}" loading="lazy">
-                        </a>
-                        <a class="vbc-packaging-view-button" href="{{ route('catalogue.show', $loop->iteration) }}">VIEW DETAILS</a>
-                    </article>
-                @endforeach
-            </div>
+            @if ($types->isNotEmpty())
+                <nav class="vbc-type-filter" aria-label="Filter by design type">
+                    <a href="{{ route('catalogue.index') }}" @class(['current' => ! $type])>All</a>
+                    @foreach ($types as $option)
+                        <a href="{{ route('catalogue.index', ['type' => $option->id]) }}" @class(['current' => $type?->id === $option->id])>{{ $option->name }}</a>
+                    @endforeach
+                </nav>
+            @endif
+
+            @if ($catalogues->isEmpty())
+                <p class="vbc-box-empty">Our catalogues are coming soon.</p>
+            @else
+                <div class="vbc-packaging-product-grid" data-infinite>
+                    @foreach ($catalogues as $catalogue)
+                        <article class="vbc-packaging-product-card">
+                            <a class="vbc-packaging-product-image" href="{{ $catalogue->url() }}">
+                                <img src="{{ $catalogue->previewUrl() }}" alt="{{ $catalogue->title }}" loading="lazy">
+                            </a>
+                            <div class="vbc-box-card-name">{{ $catalogue->title }}</div>
+                            <a class="vbc-packaging-view-button" href="{{ $catalogue->url() }}">VIEW DETAILS</a>
+                        </article>
+                    @endforeach
+                </div>
+                @include('site.products.load-more', ['items' => $catalogues])
+            @endif
         </div>
     </section>
 @endsection

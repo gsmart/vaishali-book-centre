@@ -24,11 +24,17 @@
                 @if ($design->preview_image)
                     <img src="{{ Storage::disk(config('filesystems.uploads'))->url($design->preview_image) }}" alt="{{ $design->title }}" class="max-h-80 rounded">
                 @endif
+                @if ($design->images->isNotEmpty())
+                    <div class="flex flex-wrap gap-3">
+                        @foreach ($design->images as $image)<img src="{{ $image->url() }}" alt="" class="h-24 rounded">@endforeach
+                    </div>
+                @endif
                 <dl class="grid grid-cols-2 gap-4 text-sm">
                     <div><dt class="text-gray-500">Category</dt><dd>{{ $design->category->fullName() }}</dd></div>
                     <div><dt class="text-gray-500">Price</dt><dd>{{ $design->formattedPrice() }}</dd></div>
                     <div><dt class="text-gray-500">Designer</dt><dd>{{ $design->designer->name }}</dd></div>
                     <div><dt class="text-gray-500">Status</dt><dd>@include('admin.partials.status-badge', ['status' => $design->status])</dd></div>
+                    <div><dt class="text-gray-500">Available formats</dt><dd>{{ $design->designTypes->pluck('name')->join(', ') ?: '-' }}</dd></div>
                 </dl>
                 @if ($design->description)
                     <div><h3 class="text-sm text-gray-500">Description</h3><p class="mt-1 whitespace-pre-line">{{ $design->description }}</p></div>

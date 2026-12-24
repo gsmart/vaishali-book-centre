@@ -44,15 +44,15 @@
                         <p class="vbc-box-empty">{{ $term || $category ? 'No designs match your search yet.' : 'Our jewellery designs are coming soon.' }}</p>
                     @else
                         <div class="products-list grid">
-                            <div class="row">
+                            <div class="row" data-infinite>
                                 @foreach ($designs as $design)
                                     <div class="col-xl-4 col-lg-4 col-md-4 col-sm-6">
-                                        @include('site.designs.card')
+                                        @include('site.products.card', ['product' => $design])
                                     </div>
                                 @endforeach
                             </div>
                         </div>
-                        <div class="vbc-box-pagination">{{ $designs->links('pagination::bootstrap-4') }}</div>
+                        @include('site.products.load-more', ['items' => $designs])
                     @endif
                 </div>
             </div>

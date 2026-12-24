@@ -27,8 +27,9 @@ class BoxCatalogueController extends Controller
                 $q->where(fn ($q) => $q->where('name', 'like', "%{$term}%")->orWhere('code', 'like', "%{$term}%"));
             })
             ->orderByDesc('is_featured')
-            ->latest()
-            ->paginate(24)
+            ->orderByDesc('created_at')
+            ->orderByDesc('id')
+            ->cursorPaginate(12)
             ->withQueryString();
 
         return view('site.boxes.index', compact('boxes', 'categories', 'category'));

@@ -8,6 +8,7 @@ use App\Enums\Role;
 use App\Models\Box;
 use App\Models\Category;
 use App\Models\Design;
+use App\Models\DesignType;
 use App\Models\Enquiry;
 use App\Models\User;
 use Illuminate\Database\Seeder;
@@ -56,6 +57,8 @@ class DatabaseSeeder extends Seeder
                 'review_note' => $status === DesignStatus::Rejected ? 'Please add a side view.' : null,
             ]);
         }
+
+        Design::all()->each(fn (Design $design) => $design->designTypes()->attach(DesignType::inRandomOrder()->take(2)->pluck('id')));
 
         foreach ($boxCategories as $category) {
             Box::factory()->count(4)->create(['category_id' => $category->id]);

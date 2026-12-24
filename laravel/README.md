@@ -39,12 +39,15 @@ Run the tests with `php artisan test` (uses in-memory SQLite, no MySQL needed).
 
 | Area | URL | Code |
 |---|---|---|
-| Home, catalogue samples (public) | `/`, `/catalogue`, `/catalogue/{number}` | `Site\PageController`, `config/vbc.php` |
+| Home (public) | `/` | `Site\PageController` |
+| Catalogue (public) | `/catalogue`, `/catalogue/{slug}` | `Site\CatalogueController` |
+| Reviews (logged in; shown once approved) | POST `/reviews/{design or catalogue}/{id}` | `Site\ReviewController` |
 | Jewellery designs (public, approved only) | `/designs`, `/designs/{slug}` | `Site\DesignCatalogueController` |
 | Contact form (public) | `/contact` | `Site\ContactController` (stored as an enquiry without a box) |
 | About, Photography, FAQ (public) | `/about`, `/photography`, `/faq` | `resources/views/site` |
 | Box catalogue (public) | `/boxes`, `/boxes/{slug}` | `app/Http/Controllers/Site` |
 | Box enquiry form (public) | POST `/boxes/{slug}/enquiry` | `Site\EnquiryController`, `App\Mail\EnquiryReceived` |
+| Admin: catalogue, design types (masters), reviews | `/admin/catalogues`, `/admin/design-types`, `/admin/reviews` | `Admin\CatalogueController`, `Admin\DesignTypeController`, `Admin\ReviewController` |
 | Admin: designs | `/admin/designs` | `Admin\DesignController`, `Admin\DesignReviewController` |
 | Admin: boxes | `/admin/boxes` | `Admin\BoxController` |
 | Admin: categories | `/admin/categories` | `Admin\CategoryController` |
@@ -52,6 +55,10 @@ Run the tests with `php artisan test` (uses in-memory SQLite, no MySQL needed).
 | Role rules | | `app/Policies`, `app/Http/Middleware/EnsureUserHasRole.php` |
 
 Roles live in `users.role` (`App\Enums\Role`). The `role:` middleware guards whole sections; the policies check every record, for example a designer can only see and edit their own designs, only while they are draft or rejected, and can never approve.
+
+Designs and catalogues share their images, design types, reviews, detail page (`site/products/detail`) and ranking through `App\Models\Concerns\IsProduct`. Lists show featured items first, then the best score from `App\Support\ProductRank` (most sold + most recent, nudged by reviews). There is no checkout yet, so the owner types the sold count in the admin panel. Lists load 12 items at a time as you scroll (`public/js/site.js`).
+
+The login and register popup is `partials/site/account-popup`, opened from the button at the top right; `/login` and `/register` still work on their own.
 
 Public pages share `layouts/site`, `partials/site` and `public/css/site.css`; styles for a single page are in `public/css/pages`. They come from these files in `../html`: `index2` (home), `page-about`, `jewellery-catalogue-publishing`, `catalogue-1`, `jewellery-packaging-boxes`, `photography`, `shop-grid-left` and `shop-details` (designs), `page-contact`, `page-faq`, `page-404`. Old `*.html` addresses redirect to the new ones (`routes/web.php`). When the frontend team changes one of these files, update the matching view and run `php artisan theme:publish` again.
 

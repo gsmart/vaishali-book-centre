@@ -378,3 +378,83 @@
   .header-desktop .site-navigation .menu > li.level-0 { padding-left: 7px !important; padding-right: 7px !important; margin-left: 0 !important; margin-right: 0 !important; }
   .header-desktop .site-navigation .menu > li.level-0 > a, .header-desktop .site-navigation .menu > li.level-0 > a .menu-item-text { font-size: 11px !important; letter-spacing: 0.4px !important; }
 }
+
+/* Account button at the top right of the header, and the login / register popup it opens.
+   The popup keeps the look of the theme's newsletter popup (html/index.html). */
+#site-header .header-desktop .header-wrapper { position: relative; }
+.vbc-account-button { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border: 1px solid rgba(185,120,94,.45); border-radius: 50%; color: #B9785E; background: rgba(255,255,255,.75); transition: background .25s, color .25s; }
+.vbc-account-button:hover, .vbc-account-button:focus, .vbc-account-open .vbc-account-button { background: #B9785E; color: #fff; }
+.vbc-account-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.header-desktop .vbc-account-button { position: absolute; right: 24px; top: 50%; margin-top: -20px; z-index: 5; }
+.header-mobile .vbc-account-button { float: right; }
+
+.vbc-account-shadow { position: fixed; inset: 0; z-index: 999999; background: rgba(32,32,32,.6); opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
+.vbc-account { position: fixed; top: 24px; right: 24px; z-index: 1000000; display: flex; width: 700px; max-width: calc(100vw - 32px); max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px); overflow: hidden; border-radius: 8px; background: #fff; outline: 0;
+  clip-path: circle(0 at calc(100% - 22px) 30px); visibility: hidden; transition: clip-path .5s ease-in-out, visibility .5s; }
+.vbc-account-open .vbc-account-shadow { opacity: 1; visibility: visible; }
+.vbc-account-open .vbc-account { clip-path: circle(150% at calc(100% - 22px) 30px); visibility: visible; }
+@media (prefers-reduced-motion: reduce) { .vbc-account, .vbc-account-shadow { transition: none; } }
+.vbc-account-img { flex: 0 0 45%; background-size: cover; background-position: center; }
+.vbc-account-body { flex: 1; min-width: 0; min-height: 440px; padding: 44px 34px 30px; overflow-y: auto; display: flex; flex-direction: column; justify-content: safe center; text-align: center; }
+.vbc-account-title { font-family: "Cormorant Garamond", serif; font-size: 35px; line-height: 40px; color: #000; margin-bottom: 6px; overflow-wrap: anywhere; }
+.vbc-account-sub { font-size: 16px; color: #767676; margin-bottom: 18px; }
+.vbc-account-body input[type=email], .vbc-account-body input[type=password], .vbc-account-body input[type=text] { display: block; width: 100%; height: 46px; margin-bottom: 10px; padding: 0 15px; border: 1px solid #e5e5e5; border-radius: 0; background: #fff; color: #333; font-size: 14px; }
+.vbc-account-body input:focus { border-color: #B9785E; outline: 0; }
+.vbc-account-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; margin: 2px 0 14px; font-size: 13px; }
+.vbc-account-row label, .vbc-account-roles label { margin: 0; }
+.vbc-account-roles { display: flex; gap: 10px; margin-bottom: 10px; }
+.vbc-account-roles label { flex: 1; position: relative; cursor: pointer; }
+.vbc-account-roles input { position: absolute; opacity: 0; }
+.vbc-account-roles span { display: block; padding: 9px; border: 1px solid #e5e5e5; font-size: 13px; }
+.vbc-account-roles input:checked + span { border-color: #B9785E; background: #F8EEE7; color: #A9654D; }
+.vbc-account-roles input:focus-visible + span { box-shadow: 0 0 0 2px #B9785E; }
+.vbc-account-submit { display: block; width: 100%; height: 48px; margin-bottom: 8px; border: 1px solid #000; background: #000; color: #fff; font-size: 11px; line-height: 46px; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
+.vbc-account-submit:hover, .vbc-account-submit:focus { background: #cb8161; border-color: #cb8161; color: #fff; }
+.vbc-account-submit.is-light { background: #fff; color: #000; }
+.vbc-account-submit[disabled] { opacity: .5; }
+.vbc-account-link { align-self: center; display: inline-block; margin-top: 10px; padding: 0; border: 0; border-bottom: 2px solid #cb8161; background: none; color: #a9654d; font-size: 13px; font-weight: 600; }
+.vbc-account-error { margin-bottom: 12px; padding: 9px 12px; background: #fcebeb; color: #8a1f1f; font-size: 13px; line-height: 1.5; text-align: left; }
+.vbc-account-close { position: absolute; top: 10px; right: 10px; z-index: 2; width: 36px; height: 36px; border: 0; border-radius: 50%; background: none; cursor: pointer; }
+.vbc-account-close:hover { background: #e5e5e5; }
+.vbc-account-close:before, .vbc-account-close:after { content: ""; position: absolute; top: 17px; left: 9px; width: 18px; height: 2px; background: #666; transform: rotate(45deg); }
+.vbc-account-close:after { transform: rotate(-45deg); }
+@media (max-width: 767px) {
+  .vbc-account { top: 12px; right: 12px; max-width: calc(100vw - 24px); max-height: calc(100dvh - 24px); }
+  .vbc-account-img { display: none; }
+  .vbc-account-body { min-height: 0; padding: 44px 24px 28px; }
+}
+
+/* Catalogue and design pages. */
+.vbc-type-filter { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 30px; }
+.vbc-type-filter a { padding: 8px 18px; border: 1px solid rgba(185,120,94,.4); color: #A9654D; font-size: 13px; }
+.vbc-type-filter a.current, .vbc-type-filter a:hover { background: #B9785E; border-color: #B9785E; color: #fff; }
+.vbc-load-more { text-align: center; margin: 30px 0; }
+.vbc-formats { margin: 18px 0 24px; }
+.vbc-formats-label { display: block; margin-bottom: 8px; color: #000; font-weight: 600; }
+.vbc-formats ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.vbc-formats li { padding: 6px 14px; border: 1px solid rgba(185,120,94,.4); background: #F8EEE7; color: #A9654D; font-size: 13px; }
+.vbc-review-initial { flex: 0 0 60px; display: flex; align-items: center; justify-content: center; width: 60px; height: 60px; border-radius: 50%; background: #F8EEE7; color: #A9654D; font: 500 28px "Cormorant Garamond", serif; }
+.vbc-review-form { max-width: 640px; }
+.vbc-review-form textarea { display: block; width: 100%; margin: 14px 0; padding: 14px; border: 1px solid #ddd; }
+.vbc-review-form button { border: 0; cursor: pointer; }
+/* Radios in reverse order, so a checked or hovered star can light up the ones before it. */
+.vbc-stars { display: flex; flex-direction: row-reverse; justify-content: flex-end; align-items: center; position: relative; margin: 0; padding: 0; border: 0; }
+.vbc-stars legend { float: left; order: 6; width: auto; margin: 0 16px 0 0; color: #000; font-size: 15px; font-weight: 500; }
+.vbc-stars input { position: absolute; opacity: 0; }
+.vbc-stars label { margin: 0; padding: 0 3px; cursor: pointer; }
+.vbc-stars label span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.vbc-stars label:before { content: "\f005"; font: 22px FontAwesome; color: #cecece; }
+.vbc-stars input:checked ~ label:before, .vbc-stars label:hover:before, .vbc-stars label:hover ~ label:before { color: #fcad02; }
+.vbc-stars input:focus-visible + label { box-shadow: 0 0 0 2px #B9785E; }
+/* Keep the split menu clear of the account button until there is room at the side. */
+@media (min-width: 992px) and (max-width: 1399px) {
+  .header-desktop .vbc-account-button { width: 34px; height: 34px; right: 12px; margin-top: -17px; }
+  #site-header .header-desktop .header-center { padding-left: 40px !important; padding-right: 40px !important; }
+}
+@media (min-width: 992px) and (max-width: 1199px) {
+  #site-header .header-desktop .site-navigation > nav > ul { gap: 4px !important; }
+}
+@media (min-width: 1200px) and (max-width: 1399px) {
+  #site-header .header-desktop .site-navigation > nav > ul { gap: 16px !important; }
+  .header-desktop .site-navigation .menu > li.level-0 > a, .header-desktop .site-navigation .menu > li.level-0 > a .menu-item-text { font-size: 12px !important; letter-spacing: 0.8px !important; }
+}

@@ -70,7 +70,7 @@
                     @if ($box->image)
                         <img src="{{ Storage::disk(config('filesystems.uploads'))->url($box->image) }}" alt="" class="mt-2 h-24 rounded">
                     @endif
-                    <input id="image" name="image" type="file" accept="image/*" class="mt-2 block text-sm">
+                    <input id="image" name="image" type="file" data-shrink accept="image/*" class="mt-2 block text-sm">
                     <x-input-error :messages="$errors->get('image')" class="mt-2" />
                 </div>
 

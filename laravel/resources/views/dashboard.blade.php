@@ -22,6 +22,18 @@
                     <div class="mt-1 text-sm text-amber-700">{{ (clone $designs)->where('status', 'submitted')->count() }} waiting for review</div>
                 </a>
             @endcan
+            @can('viewAny', App\Models\Catalogue::class)
+                <a href="{{ route('admin.catalogues.index') }}" class="block bg-white shadow-sm sm:rounded-lg p-6 hover:ring-2 hover:ring-indigo-200">
+                    <div class="text-sm text-gray-500">Catalogue</div>
+                    <div class="mt-1 text-3xl font-semibold">{{ App\Models\Catalogue::count() }}</div>
+                    <div class="mt-1 text-sm text-gray-500">{{ App\Models\Catalogue::published()->count() }} shown on the site</div>
+                </a>
+                <a href="{{ route('admin.reviews.index') }}" class="block bg-white shadow-sm sm:rounded-lg p-6 hover:ring-2 hover:ring-indigo-200">
+                    <div class="text-sm text-gray-500">Reviews waiting</div>
+                    <div class="mt-1 text-3xl font-semibold">{{ App\Models\Review::whereNull('approved_at')->count() }}</div>
+                    <div class="mt-1 text-sm text-gray-500">{{ App\Models\Review::count() }} in total</div>
+                </a>
+            @endcan
             @can('viewAny', App\Models\Box::class)
                 <a href="{{ route('admin.boxes.index') }}" class="block bg-white shadow-sm sm:rounded-lg p-6 hover:ring-2 hover:ring-indigo-200">
                     <div class="text-sm text-gray-500">Boxes</div>

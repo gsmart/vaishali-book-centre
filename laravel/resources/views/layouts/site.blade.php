@@ -40,10 +40,12 @@
 			@include('partials.site.footer')
 		</div>
 
+		@include('partials.site.account-popup')
 		<div class="back-top button-show">
 			<i class="arrow_carrot-up"></i>
 		</div>
 		@include('partials.site.scripts')
+		<script src="{{ asset('js/site.js') }}"></script>
 		@stack('scripts')
 	</body>
 </html>

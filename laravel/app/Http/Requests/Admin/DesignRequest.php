@@ -4,12 +4,15 @@ namespace App\Http\Requests\Admin;
 
 use App\Enums\CategoryType;
 use App\Enums\DesignStatus;
+use App\Http\Requests\Admin\Concerns\ProductRules;
 use App\Models\Design;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
 class DesignRequest extends FormRequest
 {
+    use ProductRules;
+
     public function authorize(): bool
     {
         $design = $this->route('design');
@@ -23,14 +26,11 @@ class DesignRequest extends FormRequest
     {
         $design = $this->route('design');
 
-        return [
+        return $this->productRules() + [
             'category_id' => ['required', 'integer', Rule::exists('categories', 'id')->where('type', CategoryType::Design->value)],
             'code' => ['nullable', 'string', 'max:40', 'alpha_dash', Rule::unique('designs', 'code')->ignore($design)],
-            'title' => ['required', 'string', 'max:160'],
-            'description' => ['nullable', 'string', 'max:5000'],
-            'specifications' => ['nullable', 'string', 'max:5000'],
             'price' => ['required', 'decimal:0,2', 'min:0', 'max:1000000'],
-            'preview_image' => ['nullable', 'image', 'max:4096'],
+            'sold_count' => ['nullable', 'integer', 'min:0', 'max:10000000'],
             'is_featured' => ['boolean'],
             // Only the owner may set a status directly; designers use "Submit for review".
             'status' => $this->user()->isAdmin()
@@ -43,10 +43,13 @@ class DesignRequest extends FormRequest
     public function designData(): array
     {
         $data = $this->safe()->only(['category_id', 'code', 'title', 'description', 'specifications']);
-        $data['price_paise'] = (int) round(((float) $this->input('price')) * 100);
+        $data['price_paise'] = $this->priceInPaise();
 
         if ($this->user()->isAdmin()) {
             $data['is_featured'] = $this->boolean('is_featured');
+            if ($this->has('sold_count')) {
+                $data['sold_count'] = $this->integer('sold_count');
+            }
         }
 
         return $data;

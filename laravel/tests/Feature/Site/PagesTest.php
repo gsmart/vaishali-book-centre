@@ -25,7 +25,7 @@ class PagesTest extends TestCase
             'home' => ['/', 'Creating Impressions That Last'],
             'about' => ['/about', 'The Journey Behind The Jewel Pitara'],
             'catalogue' => ['/catalogue', 'Explore Our Jewellery Catalogue'],
-            'catalogue detail' => ['/catalogue/9', 'Catalogue 9'],
+            'catalogue detail' => ['/catalogue/catalogue-9', 'Catalogue 9'],
             'photography' => ['/photography', 'Our Photography'],
             'designs' => ['/designs', 'coming soon'],
             'boxes' => ['/boxes', 'Packaging That Makes an Impression'],
@@ -57,8 +57,7 @@ class PagesTest extends TestCase
     public function test_unknown_pages_show_the_site_404(): void
     {
         $this->get('/nothing-here')->assertNotFound()->assertSee('Back to the homepage');
-        $this->get('/catalogue/10')->assertNotFound();
-        $this->get('/catalogue/0')->assertNotFound();
+        $this->get('/catalogue/unknown')->assertNotFound();
     }
 
     public function test_static_html_addresses_redirect(): void

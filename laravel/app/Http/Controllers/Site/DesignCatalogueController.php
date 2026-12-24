@@ -9,7 +9,7 @@ use App\Models\Design;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
-/** Public jewellery designs: approved ones only, shown by their watermarked preview. */
+/** Public jewellery designs: approved ones only, shown by their watermarked preview, best ranked first. */
 class DesignCatalogueController extends Controller
 {
     public function index(Request $request): View
@@ -27,9 +27,8 @@ class DesignCatalogueController extends Controller
             ->when($term !== '', fn ($q) => $q->where(fn ($q) => $q
                 ->where('title', 'like', "%{$term}%")
                 ->orWhere('code', 'like', "%{$term}%")))
-            ->orderByDesc('is_featured')
-            ->latest()
-            ->paginate(24)
+            ->ranked()
+            ->cursorPaginate(12)
             ->withQueryString();
 
         return view('site.designs.index', compact('designs', 'categories', 'category', 'term'));
@@ -42,7 +41,7 @@ class DesignCatalogueController extends Controller
         $related = Design::published()
             ->where('category_id', $design->category_id)
             ->whereKeyNot($design->id)
-            ->latest()
+            ->ranked()
             ->take(4)
             ->get();
 

@@ -17,14 +17,19 @@ foreach (['archive' => 'Archive', 'social-media' => 'Social Media', 'ai' => 'AI'
 }
 
 Route::view('/faq', 'site.faq')->name('faq');
-Route::get('/catalogue', [Site\PageController::class, 'catalogue'])->name('catalogue.index');
-Route::get('/catalogue/{number}', [Site\PageController::class, 'catalogueShow'])->whereNumber('number')->name('catalogue.show');
+Route::get('/catalogue', [Site\CatalogueController::class, 'index'])->name('catalogue.index');
+Route::get('/catalogue/{slug}', [Site\CatalogueController::class, 'show'])->name('catalogue.show');
 
 Route::get('/contact', [Site\ContactController::class, 'show'])->name('contact');
 Route::post('/contact', [Site\ContactController::class, 'store'])->middleware('throttle:5,1')->name('contact.store');
 
 Route::get('/designs', [Site\DesignCatalogueController::class, 'index'])->name('designs.index');
 Route::get('/designs/{slug}', [Site\DesignCatalogueController::class, 'show'])->name('designs.show');
+
+Route::post('/reviews/{type}/{id}', [Site\ReviewController::class, 'store'])
+    ->whereIn('type', ['design', 'catalogue'])->whereNumber('id')
+    ->middleware(['auth', 'throttle:5,1'])
+    ->name('reviews.store');
 
 Route::get('/boxes', [Site\BoxCatalogueController::class, 'index'])->name('boxes.index');
 Route::get('/boxes/{box:slug}', [Site\BoxCatalogueController::class, 'show'])->name('boxes.show');
@@ -36,7 +41,7 @@ Route::post('/boxes/{box:slug}/enquiry', [Site\EnquiryController::class, 'store'
 foreach ([
     'index' => '/', 'index2' => '/', 'page-about' => '/about', 'page-contact' => '/contact', 'page-faq' => '/faq',
     'photography' => '/photography', 'services' => '/photography', 'subscription' => '/subscription',
-    'jewellery-catalogue-publishing' => '/catalogue', 'catalogue-1' => '/catalogue/1',
+    'jewellery-catalogue-publishing' => '/catalogue', 'catalogue-1' => '/catalogue/catalogue-1',
     'jewellery-packaging-boxes' => '/boxes', 'fine-jewellery' => '/designs', 'shop-grid-left' => '/designs', 'shop-details' => '/designs',
     'page-login' => '/login', 'page-forgot-password' => '/forgot-password', 'page-my-account' => '/dashboard',
 ] as $page => $target) {
@@ -73,6 +78,9 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
     });
 
     Route::middleware('role:admin')->group(function () {
+        Route::resource('catalogues', Admin\CatalogueController::class)->except('show');
+        Route::resource('design-types', Admin\DesignTypeController::class)->only(['index', 'store', 'update', 'destroy']);
+        Route::resource('reviews', Admin\ReviewController::class)->only(['index', 'update', 'destroy']);
         Route::post('designs/{design}/approve', [Admin\DesignReviewController::class, 'approve'])->name('designs.approve');
         Route::post('designs/{design}/reject', [Admin\DesignReviewController::class, 'reject'])->name('designs.reject');
     });

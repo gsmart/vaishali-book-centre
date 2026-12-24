@@ -15,6 +15,7 @@
                             <a href="{{ route('home') }}"><img width="400" height="195" src="{{ asset('theme/media/logo.webp') }}" alt="Vaishali Book Centre"></a>
                         </div>
                     </div>
+                    <div class="col-xl-4 col-lg-4 col-md-4 col-sm-3 col-3">@include('partials.site.account-button')</div>
                 </div>
             </div>
         </div>
@@ -22,6 +23,7 @@
 
     <div class="header-desktop">
         <div class="header-wrapper">
+            @include('partials.site.account-button')
             <div class="section-padding">
                 <div class="section-container large p-l-r">
                     <div class="row">
