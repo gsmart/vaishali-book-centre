@@ -1,0 +1,1560 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<!-- Meta Data -->
+<meta charset="utf-8"/>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>VBC</title>
+<!-- Favicon -->
+<link href="media/favicon.png" rel="shortcut icon" type="image/x-icon"/>
+<!-- Dependency Styles -->
+<link href="libs/bootstrap/css/bootstrap.min.css" rel="stylesheet" type="text/css"/>
+<link href="libs/feather-font/css/iconfont.css" rel="stylesheet" type="text/css"/>
+<link href="libs/icomoon-font/css/icomoon.css" rel="stylesheet" type="text/css"/>
+<link href="libs/font-awesome/css/font-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="libs/wpbingofont/css/wpbingofont.css" rel="stylesheet" type="text/css"/>
+<link href="libs/elegant-icons/css/elegant.css" rel="stylesheet" type="text/css"/>
+<link href="libs/slick/css/slick.css" rel="stylesheet" type="text/css"/>
+<link href="libs/slick/css/slick-theme.css" rel="stylesheet" type="text/css"/>
+<link href="libs/mmenu/css/mmenu.min.css" rel="stylesheet" type="text/css"/>
+<!-- Site Stylesheet -->
+<link href="assets/css/app.css" rel="stylesheet" type="text/css"/>
+<link href="assets/css/responsive.css" rel="stylesheet" type="text/css"/>
+<!-- Google Web Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&amp;display=swap" rel="stylesheet"/>
+<style>
+/* index2.html: enlarge both desktop and mobile header logos */
+.site-header .site-logo img {
+    max-height: 65px !important;
+    height: 65px !important;
+    width: auto !important;
+    max-width: none !important;
+    object-fit: contain;
+}
+</style>
+<style id="custom-split-header-menu">
+/* Split header navigation: retain the theme's original menu typography. */
+@media (min-width: 992px) {
+  .header-desktop .site-navigation.left > nav > ul > li:nth-child(n+5) { display: none !important; }
+}
+@media (max-width: 991px) {
+  .site-mobile-navigation .site-navigation.left > nav > ul > li:nth-child(n+5) { display: block !important; }
+}
+</style>
+<style id="custom-header-alignment-and-cleanup">
+/* Desktop: one balanced row with navigation split around the centred logo. */
+@media (min-width: 992px) {
+  #site-header .header-desktop .header-wrapper .section-container > .row {
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+  }
+  #site-header .header-desktop .header-left,
+  #site-header .header-desktop .header-right {
+    display: none !important;
+  }
+  #site-header .header-desktop .header-center {
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: clamp(14px, 2vw, 36px) !important;
+  }
+  #site-header .header-desktop .site-navigation.left,
+  #site-header .header-desktop .site-navigation.right {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+  #site-header .header-desktop .site-navigation.left {
+    justify-content: flex-end !important;
+  }
+  #site-header .header-desktop .site-navigation.right {
+    justify-content: flex-start !important;
+  }
+  #site-header .header-desktop .site-logo {
+    flex: 0 0 auto !important;
+    margin: 0 clamp(12px, 1.8vw, 34px) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  #site-header .header-desktop .site-navigation > nav,
+  #site-header .header-desktop .site-navigation > nav > ul {
+    width: auto !important;
+  }
+  #site-header .header-desktop .site-navigation > nav > ul {
+    display: flex !important;
+    flex-flow: row nowrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: clamp(10px, 1.35vw, 25px) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    white-space: nowrap !important;
+  }
+  #site-header .header-desktop .site-navigation > nav > ul > li {
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    white-space: nowrap !important;
+  }
+  #site-header .header-desktop .site-navigation > nav > ul > li > a {
+    white-space: nowrap !important;
+  }
+}
+/* Hide search, account, wishlist and cart controls in the header on all sizes. */
+#site-header .search-box,
+#site-header .login-header,
+#site-header .my-account,
+#site-header .wishlist-box,
+#site-header .mojuri-topcart,
+#site-header .shop-page {
+  display: none !important;
+}
+@media (max-width: 991px) {
+  #site-header .header-mobile .header-right {
+    display: none !important;
+  }
+}
+</style>
+<style id="home-feature-banner-vertical-only">
+/* Keep the original theme layout and move banner copy vertically only. */
+.block-banners.layout-3 .section-column.right .block-widget-banner:first-child .banner-wrapper-infor {
+  top: 50% !important;
+  bottom: auto !important;
+  left: 0 !important;
+  transform: translateY(calc(-50% - 70px)) !important;
+}
+/* Slightly raise the left “Curated by color” banner content. */
+.block-banners.layout-3 .section-column.left .block-widget-banner:first-child .banner-wrapper-infor {
+  top: 50% !important;
+  bottom: auto !important;
+  left: 0 !important;
+  transform: translateY(calc(-50% - 10px)) !important;
+}
+
+/* Slightly raise only the “Soak up the savings” banner content. */
+.block-banners.layout-3 .section-column.right .block-widget-banner:last-child .banner-wrapper-infor {
+  top: 50% !important;
+  bottom: auto !important;
+  left: 0 !important;
+  transform: translateY(calc(-50% - 20px)) !important;
+}
+</style>
+<style id="vbc-reference-slider-style">
+/* Homepage hero: full-bleed editorial slider composition. */
+.vbc-reference-slider {
+  position: relative !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+}
+.vbc-reference-slider .item-content {
+  position: relative !important;
+  height: min(100vh, 760px) !important;
+  min-height: 620px !important;
+  overflow: hidden !important;
+}
+.vbc-reference-slider .content-image,
+.vbc-reference-slider .content-image img {
+  width: 100% !important;
+  height: 100% !important;
+}
+.vbc-reference-slider .content-image img {
+  min-height: 0 !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+  display: block !important;
+}
+.vbc-reference-slider .item-content .item-info {
+  position: absolute !important;
+  top: 50% !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  height: auto !important;
+  display: flex !important;
+  justify-content: flex-start !important;
+  align-items: center !important;
+  text-align: left !important;
+  padding: 0 9.1vw !important;
+  margin: 0 !important;
+  transform: translateY(-50%) !important;
+  box-sizing: border-box !important;
+}
+.vbc-reference-slider .item-info .content {
+  width: min(850px, 62vw) !important;
+  max-width: 850px !important;
+  text-align: left !important;
+}
+.vbc-reference-slider .item-info .subtitle-slider {
+  display: block !important;
+  color: #fff !important;
+  font-family: inherit !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  letter-spacing: 4px !important;
+  line-height: 1.4 !important;
+  text-transform: uppercase !important;
+  margin: 0 0 26px !important;
+}
+.vbc-reference-slider .item-info .title-slider {
+  color: #fff !important;
+  font-family: inherit !important;
+  font-size: clamp(48px, 4.25vw, 82px) !important;
+  font-weight: 400 !important;
+  line-height: 1.08 !important;
+  letter-spacing: -1px !important;
+  text-transform: none !important;
+  max-width: 850px !important;
+  margin: 0 0 38px !important;
+  text-align: left !important;
+}
+.vbc-reference-slider .item-info .title-slider:after {
+  content: "";
+  display: block;
+  width: 90px;
+  height: 1px;
+  background: rgba(255,255,255,.9);
+  margin-top: 38px;
+}
+.vbc-reference-slider .item-info .button-slider {
+  display: none !important;
+}
+/* Circular previous/next controls, positioned at the outer edges. */
+.vbc-reference-slider i.slick-arrow {
+  width: 60px !important;
+  height: 60px !important;
+  line-height: 58px !important;
+  top: 50% !important;
+  margin: 0 !important;
+  transform: translateY(-50%) !important;
+  border: 1px solid rgba(255,255,255,.9) !important;
+  border-radius: 50% !important;
+  color: #fff !important;
+  background: rgba(255,255,255,.08) !important;
+  z-index: 20 !important;
+}
+.vbc-reference-slider i.slick-arrow.fa-angle-left { left: 35px !important; }
+.vbc-reference-slider i.slick-arrow.fa-angle-right { right: 35px !important; }
+.vbc-reference-slider i.slick-arrow:hover {
+  background: rgba(255,255,255,.22) !important;
+  border-color: #fff !important;
+  color: #fff !important;
+}
+/* Progress-style slide indicators at bottom-left. */
+.vbc-reference-slider .slick-dots {
+  position: absolute !important;
+  left: 9.1vw !important;
+  right: auto !important;
+  bottom: 30px !important;
+  width: auto !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+  text-align: left !important;
+  z-index: 20 !important;
+}
+.vbc-reference-slider .slick-dots li {
+  width: 36px !important;
+  height: 4px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.vbc-reference-slider .slick-dots li button {
+  width: 36px !important;
+  height: 4px !important;
+  padding: 0 !important;
+  background: rgba(255,255,255,.45) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  font-size: 0 !important;
+}
+.vbc-reference-slider .slick-dots li.slick-active button {
+  width: 60px !important;
+  background: #fff !important;
+}
+.vbc-reference-slider:after {
+  content: "01  ━━━━━  04";
+  position: absolute;
+  right: 2.2vw;
+  bottom: 30px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  z-index: 20;
+  pointer-events: none;
+}
+@media (max-width: 991px) {
+  .vbc-reference-slider .item-content {
+    height: 72vh !important;
+    min-height: 540px !important;
+  }
+  .vbc-reference-slider .item-info {
+    padding: 0 9vw !important;
+  }
+  .vbc-reference-slider .item-info .content {
+    width: 78vw !important;
+  }
+  .vbc-reference-slider .item-info .subtitle-slider {
+    font-size: 11px !important;
+    letter-spacing: 3px !important;
+    margin-bottom: 18px !important;
+  }
+  .vbc-reference-slider .item-info .title-slider {
+    font-size: clamp(38px, 6vw, 58px) !important;
+    line-height: 1.1 !important;
+    margin-bottom: 24px !important;
+  }
+  .vbc-reference-slider .item-info .title-slider:after {
+    margin-top: 25px;
+  }
+  .vbc-reference-slider i.slick-arrow {
+    width: 46px !important;
+    height: 46px !important;
+    line-height: 44px !important;
+  }
+  .vbc-reference-slider i.slick-arrow.fa-angle-left { left: 16px !important; }
+  .vbc-reference-slider i.slick-arrow.fa-angle-right { right: 16px !important; }
+  .vbc-reference-slider .slick-dots { left: 9vw !important; bottom: 22px !important; gap: 8px !important; }
+  .vbc-reference-slider .slick-dots li,
+  .vbc-reference-slider .slick-dots li button { width: 25px !important; }
+  .vbc-reference-slider .slick-dots li.slick-active button { width: 42px !important; }
+  .vbc-reference-slider:after { bottom: 22px; font-size: 10px; }
+}
+@media (max-width: 575px) {
+  .vbc-reference-slider .item-content {
+    height: 68vh !important;
+    min-height: 500px !important;
+  }
+  .vbc-reference-slider .item-info { padding: 0 8vw !important; }
+  .vbc-reference-slider .item-info .content { width: 84vw !important; }
+  .vbc-reference-slider .item-info .subtitle-slider { font-size: 9px !important; letter-spacing: 2px !important; }
+  .vbc-reference-slider .item-info .title-slider { font-size: clamp(34px, 9vw, 46px) !important; }
+  .vbc-reference-slider i.slick-arrow { display: none !important; }
+  .vbc-reference-slider .slick-dots { left: 8vw !important; }
+  .vbc-reference-slider:after { right: 8vw; }
+}
+</style>
+<style id="vbc-testimonials-background-colour">
+/* Match testimonials section to the warm ivory intro background. */
+section.vbc-testimonials-bg {
+  background-color: #FEF9F3 !important;
+}
+</style>
+<style id="vbc-background-colour-force-fix">
+/* Keep warm ivory on testimonials only; the intro text section stays transparent. */
+section.vbc-testimonials-bg,
+section.vbc-testimonials-bg > .section-container,
+section.vbc-testimonials-bg .block-testimonial,
+section.vbc-testimonials-bg .block-widget-wrap,
+section.vbc-testimonials-bg .block-content {
+  background-color: #FEF9F3 !important;
+}
+</style>
+<style id="vbc-intro-background-removed">
+section.vbc-intro-bg,
+section.vbc-intro-bg > .section-container,
+section.vbc-intro-bg .block-intro,
+section.vbc-intro-bg .block-widget-wrap {
+  background-color: transparent !important;
+}
+</style>
+<style id="vbc-about-intro-background">
+/* Warm ivory background behind the Creating Impressions That Last section. */
+section.vbc-about-intro-bg,
+section.vbc-about-intro-bg > .section-container,
+section.vbc-about-intro-bg .block-intro,
+section.vbc-about-intro-bg .block-widget-wrap {
+  background-color: #FEF9F3 !important;
+}
+</style>
+<style id="vbc-testimonials-background-to-image">
+.vbc-testimonials-bg {
+    margin-bottom: 0 !important;
+    padding-bottom: 88px !important;
+}
+</style>
+<style id="vbc-about-intro-background-final">
+/* Remove the ivory fill from the Creating Impressions intro section only. */
+section.vbc-about-intro-bg,
+section.vbc-about-intro-bg > .section-container,
+section.vbc-about-intro-bg .block-intro,
+section.vbc-about-intro-bg .block-widget-wrap,
+section.vbc-about-intro-bg .row,
+section.vbc-about-intro-bg .section-column {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+</style>
+<style id="vbc-trending-products-champagne-background">
+/* Warm champagne ivory chosen to complement gold jewellery and neutral packaging. */
+#vbc-trending-products {
+    background-image: none !important;
+    background-color: #FBF7F2 !important;
+}
+</style>
+<style id="vbc-jewellery-packages-banner-style">
+/* Position the complete copy block across the image and the white page background. */
+.vbc-jewellery-packages-banner .banner-wrapper-infor {
+  top: 50% !important;
+  bottom: auto !important;
+  left: 56% !important;
+  right: 0 !important;
+  width: auto !important;
+  transform: translate(120px, -50%) !important;
+  justify-content: flex-start !important;
+  padding: 0 !important;
+}
+.vbc-jewellery-packages-banner .banner-wrapper-infor .content {
+  width: min(430px, 100%);
+  max-width: 430px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.vbc-jewellery-packages-banner .title-banner {
+  color: #cb8161 !important;
+  font-size: clamp(34px, 3.1vw, 48px) !important;
+  font-weight: 400 !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  line-height: 1.18 !important;
+  margin: 0 0 12px !important;
+}
+.vbc-jewellery-packages-banner .banner-image-description {
+  color: #777 !important;
+  font-size: 16px !important;
+  line-height: 1.65 !important;
+  margin: 0 0 22px !important;
+}
+.vbc-jewellery-packages-banner .button-outline {
+  display: inline-flex !important;
+  align-self: flex-start;
+  margin-left: 0;
+  align-items: center;
+  justify-content: center;
+  min-width: 170px;
+  min-height: 50px;
+  padding: 0 24px !important;
+  border: 1px solid #cb8161 !important;
+  background: transparent !important;
+  color: #cb8161 !important;
+  font-size: 12px !important;
+  letter-spacing: 3px !important;
+  text-transform: uppercase;
+}
+.vbc-jewellery-packages-banner .button-outline:hover {
+  background: #cb8161 !important;
+  color: #fff !important;
+}
+@media (max-width: 767px) {
+  .vbc-jewellery-packages-banner .banner-wrapper-infor {
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    transform: translateY(-50%) !important;
+    padding: 18px !important;
+    justify-content: center !important;
+  }
+  .vbc-jewellery-packages-banner .banner-wrapper-infor .content {
+    width: 100%;
+    max-width: 100%;
+    text-align: center;
+    align-items: center;
+  }
+  .vbc-jewellery-packages-banner .button-outline {
+    align-self: center;
+    margin-left: 0;
+  }
+  .vbc-jewellery-packages-banner .title-banner {
+    font-size: 30px !important;
+  }
+  .vbc-jewellery-packages-banner .banner-image-description {
+    font-size: 14px !important;
+  }
+}
+</style>
+<style id="vbc-jewellery-packages-hard-right-shift">
+/* Apply the horizontal movement to the actual content element, not its full-width wrapper. */
+@media (min-width: 768px) {
+  .block-widget-banner.vbc-jewellery-packages-banner .banner-wrapper-infor .info .content {
+    position: relative !important;
+    left: 390px !important;
+    transform: none !important;
+  }
+}
+@media (max-width: 767px) {
+  .block-widget-banner.vbc-jewellery-packages-banner .banner-wrapper-infor .info .content {
+    position: static !important;
+    left: auto !important;
+  }
+}
+</style>
+<style>
+/* VBC logo size increased by 10 percent on all pages */
+.site-logo img { transform: scale(1.1); transform-origin: center center; }
+</style>
+<style id="homepage-header-top-gap-fix">
+/* Match homepage header top spacing to the other pages. */
+.site-header.header-v2 .header-desktop { padding: 15px 0 30px !important; }
+</style>
+
+<style id="vbc-home-pitara-alignment-fix">
+/* Align the final Jewel Pitara feature as a balanced two-column row. */
+.vbc-home-pitara .section-container{width:100%;max-width:1200px;margin-left:auto!important;margin-right:auto!important;padding-left:24px!important;padding-right:24px!important;box-sizing:border-box}
+.vbc-home-pitara .vbc-home-pitara-inner{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:32px!important;align-items:center!important;width:100%;margin:0!important}
+.vbc-home-pitara .vbc-home-pitara-copy{min-width:0;padding:20px 12px!important;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left}
+.vbc-home-pitara .vbc-home-pitara-copy h2{margin:8px 0 12px!important;max-width:100%}
+.vbc-home-pitara .vbc-home-pitara-copy p{max-width:100%;margin:0 0 18px!important}
+.vbc-home-pitara .vbc-home-pitara-image{display:block;width:100%;min-width:0;overflow:hidden;margin:0!important}
+.vbc-home-pitara .vbc-home-pitara-image img{display:block;width:100%!important;height:auto!important;aspect-ratio:16/9;object-fit:cover;object-position:center;margin:0!important}
+@media(max-width:767px){.vbc-home-pitara .section-container{padding-left:18px!important;padding-right:18px!important}.vbc-home-pitara .vbc-home-pitara-inner{grid-template-columns:minmax(0,1fr)!important;gap:18px!important}.vbc-home-pitara .vbc-home-pitara-copy{padding:8px 0!important}.vbc-home-pitara .vbc-home-pitara-image img{aspect-ratio:16/9}}
+</style>
+<style id="vbc-home-reference-layout">
+.vbc-home-intro{padding:36px 0 54px!important;margin:0!important;background:#fff!important}
+.vbc-home-intro-inner{max-width:1100px;margin:0 auto;text-align:center}
+.vbc-home-intro h2{font-size:clamp(28px,3vw,40px);line-height:1.2;color:#b77c60;margin:0 0 12px;font-weight:500}
+.vbc-home-intro p{max-width:1050px;margin:0 auto;color:#555;font-size:15px;line-height:1.65}
+.vbc-home-highlights{padding:0 0 34px!important;margin:0!important;background:#fff}
+.vbc-home-feature{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;margin:0 0 18px}
+.vbc-home-feature-copy{padding:24px 34px}
+.vbc-home-feature-copy h2{color:#b77c60;font-size:clamp(26px,2.4vw,34px);line-height:1.2;margin:0 0 7px;font-weight:500}
+.vbc-home-feature-copy p{font-size:16px;color:#444;margin:0 0 18px;line-height:1.5}
+.vbc-home-feature-copy .button,.vbc-home-pitara-copy .button{border-color:#c58a70;color:#b77c60;background:transparent;letter-spacing:2px;font-size:11px;padding:10px 18px}
+.vbc-home-feature-image{display:block;overflow:hidden}
+.vbc-home-feature-image img{display:block;width:100%;height:300px;object-fit:cover}
+.vbc-home-trending{background:#fbf7f2!important;padding:28px 0 34px!important;margin:0!important}
+.vbc-home-trending-title{text-align:center;color:#b77c60;font-size:22px;font-weight:500;margin:0 0 20px}
+.vbc-home-trending-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.vbc-home-trending-grid a{display:block;background:#fff;border:1px solid #eee;text-align:center;color:#222}
+.vbc-home-trending-grid img{width:100%;height:170px;object-fit:contain;display:block;padding:8px}
+.vbc-home-trending-grid span{display:block;font-size:11px;font-weight:600;letter-spacing:.5px;padding:12px 5px}
+.vbc-home-pitara{background:#fff!important;padding:34px 0 46px!important;margin:0!important}
+.vbc-home-pitara-inner{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.vbc-home-pitara-copy{padding:16px 12px}
+.vbc-home-pitara-copy>span{font-size:12px;letter-spacing:1px;color:#b77c60}
+.vbc-home-pitara-copy h2{font-size:clamp(26px,2.3vw,34px);line-height:1.18;color:#b77c60;margin:8px 0 10px;font-weight:500}
+.vbc-home-pitara-copy p{font-size:15px;line-height:1.55;color:#444;margin:0 0 16px}
+.vbc-home-pitara-image img{width:100%;height:280px;object-fit:cover;display:block}
+/* Homepage feature rows: square imagery and stronger readable typography */
+.vbc-home-feature{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center;margin:0 0 28px}
+.vbc-home-feature-copy{padding:28px 34px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.vbc-home-feature-copy h2{font-size:clamp(32px,3vw,42px);line-height:1.18;margin:0 0 12px}
+.vbc-home-feature-copy p{font-size:18px;line-height:1.6;margin:0 0 22px}
+.vbc-home-feature-copy .button{font-size:13px;line-height:1.4;padding:13px 20px;letter-spacing:1.8px}
+.vbc-home-feature-image{width:100%;aspect-ratio:1/1;display:block;overflow:hidden}
+.vbc-home-feature-image img{width:100%;height:100%;aspect-ratio:1/1;object-fit:cover;display:block}
+@media(max-width:767px){.vbc-home-intro{padding:28px 0 34px!important}.vbc-home-feature,.vbc-home-pitara-inner{grid-template-columns:1fr;gap:12px;margin-bottom:24px}.vbc-home-feature.reverse .vbc-home-feature-image{order:0}.vbc-home-feature.reverse .vbc-home-feature-copy{order:1}.vbc-home-feature-copy{padding:12px 4px}.vbc-home-feature-image img{height:230px}.vbc-home-trending-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.vbc-home-trending-grid img{height:145px}.vbc-home-pitara-image img{height:220px}}
+
+@media(max-width:767px){
+ .vbc-home-feature{grid-template-columns:1fr;gap:10px;margin-bottom:30px}
+ .vbc-home-feature-copy{padding:14px 8px;align-items:flex-start}
+ .vbc-home-feature-copy h2{font-size:30px;line-height:1.2}
+ .vbc-home-feature-copy p{font-size:17px;line-height:1.55}
+ .vbc-home-feature-copy .button{font-size:12px;padding:12px 16px}
+ .vbc-home-feature-image{aspect-ratio:1/1;width:100%}
+ .vbc-home-feature-image img{height:100%;aspect-ratio:1/1}
+}
+</style>
+
+<style id="vbc-trending-reference-layout">
+/* Trending Products: larger image tiles and clear caption strips */
+.vbc-home-trending{background:#fbf7f2!important;padding:34px 0 38px!important;}
+.vbc-home-trending .section-container{max-width:1320px;margin-left:auto;margin-right:auto;}
+.vbc-home-trending-title{font-size:30px!important;line-height:1.2!important;font-weight:500!important;letter-spacing:.3px;margin:0 0 26px!important;color:#b77c60!important;text-align:center!important;}
+.vbc-home-trending-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:22px!important;align-items:stretch;}
+.vbc-home-trending-grid a{display:flex!important;flex-direction:column!important;min-width:0;background:#fff!important;border:0!important;box-shadow:none!important;text-align:center!important;color:#222!important;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease;}
+.vbc-home-trending-grid a:hover{transform:translateY(-4px);box-shadow:0 8px 22px rgba(105,72,55,.10)!important;}
+.vbc-home-trending-grid img{display:block!important;width:100%!important;height:auto!important;aspect-ratio:1/1!important;object-fit:contain!important;padding:0!important;background:#fff!important;}
+.vbc-home-trending-grid span{display:flex!important;align-items:center;justify-content:center;min-height:58px;padding:12px 8px!important;background:#fff!important;color:#222!important;font-size:14px!important;line-height:1.25!important;font-weight:700!important;letter-spacing:.45px!important;}
+@media(max-width:767px){
+ .vbc-home-trending{padding:26px 0 30px!important;}
+ .vbc-home-trending-title{font-size:24px!important;margin-bottom:18px!important;}
+ .vbc-home-trending-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;}
+ .vbc-home-trending-grid img{aspect-ratio:1/1!important;height:auto!important;}
+ .vbc-home-trending-grid span{min-height:48px;font-size:11px!important;padding:9px 5px!important;}
+}
+</style>
+
+
+<style id="vbc-feature-images-quality-height-fix">
+/* Keep feature imagery at a restrained height; avoid enlarging the smaller Jewel Pitara source. */
+.vbc-home-feature-image{height:260px;aspect-ratio:auto;display:flex;align-items:center;justify-content:center;overflow:hidden;background:transparent;}
+.vbc-home-feature-image img{display:block;width:auto;max-width:100%;height:auto;max-height:260px;aspect-ratio:auto;object-fit:contain;margin:0 auto;}
+@media(max-width:767px){.vbc-home-feature-image{height:220px;width:100%;}.vbc-home-feature-image img{max-height:220px;max-width:100%;width:auto;height:auto;}}
+</style>
+
+</head>
+<body class="home home-2 title-2">
+<div class="hfeed page-wrapper" id="page">
+<header class="site-header header-v2" id="site-header">
+<div class="header-mobile">
+<div class="section-padding">
+<div class="section-container large">
+<div class="row">
+<div class="col-xl-4 col-lg-4 col-md-4 col-sm-3 col-3 header-left">
+<div class="navbar-header">
+<button class="navbar-toggle" id="show-megamenu" type="button"></button>
+</div>
+</div>
+<div class="col-xl-4 col-lg-4 col-md-4 col-sm-6 col-6 header-center">
+<div class="site-logo">
+<a href="index2.html">
+<img alt="" height="195" src="media/logo.webp" width="400"/>
+</a>
+</div>
+</div>
+<div class="col-xl-4 col-lg-4 col-md-4 col-sm-3 col-3 header-right">
+<div class="mojuri-topcart dropdown">
+<div class="dropdown mini-cart top-cart">
+<div class="remove-cart-shadow"></div>
+<a aria-expanded="false" aria-haspopup="true" class="dropdown-toggle cart-icon" data-toggle="dropdown" href="#" role="button">
+<div class="icons-cart"><i class="icon-large-paper-bag"></i><span class="cart-count">2</span></div>
+</a>
+<div class="dropdown-menu cart-popup">
+<div class="cart-empty-wrap">
+<ul class="cart-list">
+<li class="empty">
+<span>No products in the cart.</span>
+<a class="go-shop" href="shop-grid-left.html">GO TO SHOP<i aria-hidden="true" class="arrow_right"></i></a>
+</li>
+</ul>
+</div>
+<div class="cart-list-wrap">
+<ul class="cart-list">
+<li class="mini-cart-item">
+<a class="remove" href="#" title="Remove this item"><i class="icon_close"></i></a>
+<a class="product-image" href="shop-details.html"><img alt="" height="600" src="media/product/3.jpg" width="600"/></a>
+<a class="product-name" href="shop-details.html">Twin Hoops</a>
+<div class="quantity">Qty: 1</div>
+<div class="price">$150.00</div>
+</li>
+<li class="mini-cart-item">
+<a class="remove" href="#" title="Remove this item"><i class="icon_close"></i></a>
+<a class="product-image" href="shop-details.html"><img alt="" height="600" src="media/product/1.jpg" width="600"/></a>
+<a class="product-name" href="shop-details.html">Medium Flat Hoops</a>
+<div class="quantity">Qty: 1</div>
+<div class="price">$100.00</div>
+</li>
+</ul>
+<div class="total-cart">
+<div class="title-total">Total: </div>
+<div class="total-price"><span>$250.00</span></div>
+</div>
+<div class="free-ship">
+<div class="title-ship">Buy <strong>$400</strong> more to enjoy <strong>FREE Shipping</strong></div>
+<div class="total-percent"><div class="percent" style="width:20%"></div></div>
+</div>
+<div class="buttons">
+<a class="button btn view-cart btn-primary" href="shop-cart.html">View cart</a>
+<a class="button btn checkout btn-default" href="shop-checkout.html">Check out</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="header-mobile-fixed">
+<!-- Shop -->
+<div class="shop-page">
+<a href="shop-grid-left.html"><i class="wpb-icon-shop"></i></a>
+</div>
+<!-- Login -->
+<div class="my-account">
+<div class="login-header">
+<a href="page-my-account.html"><i class="wpb-icon-user"></i></a>
+</div>
+</div>
+<!-- Search -->
+<div class="search-box">
+<div class="search-toggle"><i class="wpb-icon-magnifying-glass"></i></div>
+</div>
+<!-- Wishlist -->
+<div class="wishlist-box">
+<a href="shop-wishlist.html"><i class="wpb-icon-heart"></i></a>
+</div>
+</div>
+</div>
+<div class="header-desktop">
+<div class="header-wrapper">
+<div class="section-padding">
+<div class="section-container large p-l-r">
+<div class="row">
+<div class="col-xl-2 col-lg-2 col-md-12 col-sm-12 col-12 header-left">
+<div class="header-page-link">
+<!-- Search -->
+<div class="search-box">
+<div class="search-toggle"><i class="icon-search"></i></div>
+</div>
+</div>
+</div>
+<div class="col-xl-8 col-lg-8 col-md-12 col-sm-12 col-12 header-center">
+<div class="site-navigation left">
+<nav id="main-navigation"><ul class="menu" id="menu-main-menu">
+<li class="level-0 menu-item"><a href="https://vaishali-book-centre-feature-admin-crud-rulxqx.laravel.cloud/"><span class="menu-item-text">Home</span></a></li>
+<li class="level-0 menu-item"><a href="https://vaishali-book-centre-feature-admin-crud-rulxqx.laravel.cloud/about"><span class="menu-item-text">About Us</span></a></li>
+<li class="level-0 menu-item menu-item-has-children"><a href="https://vaishali-book-centre-feature-admin-crud-rulxqx.laravel.cloud/catalogue"><span class="menu-item-text">VBC OG</span></a><ul class="sub-menu"><li class="level-1 menu-item"><a href="https://vaishali-book-centre-feature-admin-crud-rulxqx.laravel.cloud/catalogue"><span class="menu-item-text">Catalogue</span></a></li><li class="level-1 menu-item"><a href="https://vaishali-book-centre-feature-admin-crud-rulxqx.laravel.cloud/archive"><span class="menu-item-text">Archive</span></a></li></ul></li>
+<li class="level-0 menu-item"><a href="https://vaishali-book-centre-feature-admin-crud-rulxqx.laravel.cloud/boxes"><span class="menu-item-text">Jewel Pitara</span></a></li>
+</ul></nav>
+</div>
+<div class="site-logo">
+<a href="index2.html">
+<img alt="" height="195" src="media/logo.webp" width="400">
+</img></a>
+</div>
+<div class="site-navigation right">
+<nav id="main-navigation"><ul class="menu" id="menu-main-menu">
+<li class="level-0 menu-item"><a href="https://vaishali-book-centre-feature-admin-crud-rulxqx.laravel.cloud/designs"><span class="menu-item-text">Jewel Designs</span></a></li>
+<li class="level-0 menu-item menu-item-has-children"><a href="https://vaishali-book-centre-feature-admin-crud-rulxqx.laravel.cloud/photography"><span class="menu-item-text">Services</span></a><ul class="sub-menu">
+<li class="level-1 menu-item"><a href="https://vaishali-book-centre-feature-admin-crud-rulxqx.laravel.cloud/boxes"><span class="menu-item-text">Jewel Pitara</span></a></li><li class="level-1 menu-item"><a href="https://vaishali-book-centre-feature-admin-crud-rulxqx.laravel.cloud/designs"><span class="menu-item-text">Designs</span></a></li><li class="level-1 menu-item"><a href="https://vaishali-book-centre-feature-admin-crud-rulxqx.laravel.cloud/social-media"><span class="menu-item-text">Social Media</span></a></li><li class="level-1 menu-item"><a href="https://vaishali-book-centre-feature-admin-crud-rulxqx.laravel.cloud/ai"><span class="menu-item-text">AI</span></a></li><li class="level-1 menu-item"><a href="https://vaishali-book-centre-feature-admin-crud-rulxqx.laravel.cloud/photography"><span class="menu-item-text">Photography</span></a></li><li class="level-1 menu-item"><a href="https://vaishali-book-centre-feature-admin-crud-rulxqx.laravel.cloud/videography"><span class="menu-item-text">Videography</span></a></li>
+</ul></li>
+<li class="level-0 menu-item"><a href="https://vaishali-book-centre-feature-admin-crud-rulxqx.laravel.cloud/subscription"><span class="menu-item-text">Subscription</span></a></li><li class="level-0 menu-item"><a href="https://vaishali-book-centre-feature-admin-crud-rulxqx.laravel.cloud/contact"><span class="menu-item-text">Contact Us</span></a></li>
+</ul></nav>
+</div>
+</div>
+<div class="col-xl-2 col-lg-2 col-md-12 col-sm-12 col-12 header-right">
+<div class="header-page-link">
+<!-- Login -->
+<div class="login-header icon">
+<a class="active-login" href="#"><i class="icon-user"></i></a>
+<div class="form-login-register">
+<div class="box-form-login">
+<div class="active-login"></div>
+<div class="box-content">
+<div class="form-login active">
+<form class="login" id="login_ajax" method="post">
+<h2>Sign in</h2>
+<p class="status"></p>
+<div class="content">
+<div class="username">
+<input class="input-text" id="username" name="username" placeholder="Your name" required="required" type="text"/>
+</div>
+<div class="password">
+<input class="input-text" id="password" name="password" placeholder="Password" required="required" type="password"/>
+</div>
+<div class="rememberme-lost">
+<div class="rememberme">
+<input id="rememberme" name="rememberme" type="checkbox" value="forever"/>
+<label class="inline" for="rememberme">Remember me</label>
+</div>
+<div class="lost_password">
+<a href="forgot-password.html">Lost your password?</a>
+</div>
+</div>
+<div class="button-login">
+<input class="button" name="login" type="submit" value="Login"/>
+</div>
+<div class="button-next-reregister">Create An Account</div>
+</div>
+</form>
+</div>
+<div class="form-register">
+<form class="register" method="post">
+<h2>REGISTER</h2>
+<div class="content">
+<div class="email">
+<input class="input-text" id="reg_email" name="email" placeholder="Email" type="email" value=""/>
+</div>
+<div class="password">
+<input class="input-text" id="reg_password" name="password" placeholder="Password" type="password"/>
+</div>
+<div class="button-register">
+<input class="button" name="register" type="submit" value="Register"/>
+</div>
+<div class="button-next-login">Already has an account</div>
+</div>
+</form>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Wishlist -->
+<div class="wishlist-box">
+<a href="shop-wishlist.html"><i class="icon-heart"></i></a>
+<span class="count-wishlist">1</span>
+</div>
+<!-- Cart -->
+<div class="mojuri-topcart dropdown light">
+<div class="dropdown mini-cart top-cart">
+<div class="remove-cart-shadow"></div>
+<a aria-expanded="false" aria-haspopup="true" class="dropdown-toggle cart-icon" data-toggle="dropdown" href="#" role="button">
+<div class="icons-cart"><i class="icon-large-paper-bag"></i><span class="cart-count">2</span></div>
+</a>
+<div class="dropdown-menu cart-popup">
+<div class="cart-empty-wrap">
+<ul class="cart-list">
+<li class="empty">
+<span>No products in the cart.</span>
+<a class="go-shop" href="shop-grid-left.html">GO TO SHOP<i aria-hidden="true" class="arrow_right"></i></a>
+</li>
+</ul>
+</div>
+<div class="cart-list-wrap">
+<ul class="cart-list">
+<li class="mini-cart-item">
+<a class="remove" href="#" title="Remove this item"><i class="icon_close"></i></a>
+<a class="product-image" href="shop-details.html"><img alt="" height="600" src="media/product/3.jpg" width="600"/></a>
+<a class="product-name" href="shop-details.html">Twin Hoops</a>
+<div class="quantity">Qty: 1</div>
+<div class="price">$150.00</div>
+</li>
+<li class="mini-cart-item">
+<a class="remove" href="#" title="Remove this item"><i class="icon_close"></i></a>
+<a class="product-image" href="shop-details.html"><img alt="" height="600" src="media/product/1.jpg" width="600"/></a>
+<a class="product-name" href="shop-details.html">Medium Flat Hoops</a>
+<div class="quantity">Qty: 1</div>
+<div class="price">$100.00</div>
+</li>
+</ul>
+<div class="total-cart">
+<div class="title-total">Total: </div>
+<div class="total-price"><span>$250.00</span></div>
+</div>
+<div class="free-ship">
+<div class="title-ship">Buy <strong>$400</strong> more to enjoy <strong>FREE Shipping</strong></div>
+<div class="total-percent"><div class="percent" style="width:20%"></div></div>
+</div>
+<div class="buttons">
+<a class="button btn view-cart btn-primary" href="shop-cart.html">View cart</a>
+<a class="button btn checkout btn-default" href="shop-checkout.html">Check out</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</header>
+<div class="site-main" id="site-main">
+<div class="main-content" id="main-content">
+<div class="content-area" id="primary">
+<div class="site-content" id="content" role="main">
+<section class="section">
+<!-- Block Sliders (Layout 2) -->
+<div class="block block-sliders layout-2 auto-height nav-left color-white vbc-reference-slider">
+<div class="slick-sliders" data-autoplay="true" data-columns="1" data-columns1="1" data-columns1440="1" data-columns2="1" data-columns3="1" data-columns4="1" data-dots="true" data-nav="true">
+<div class="item slick-slide">
+<div class="item-content">
+<div class="content-image">
+<img alt="Image Slider" height="1080" src="media/slider/vbc_banner_1.webp" width="1920"/>
+</div>
+<div class="item-info horizontal-start vertical-middle text-left">
+<div class="content">
+<div class="subtitle-slider">VAISHALI BOOK CENTRE</div>
+<h2 class="title-slider">Packaging That Makes an Impression</h2>
+<a class="button button-slider button-black" href="shop-grid-left.html">SHOP NOW</a>
+</div>
+</div>
+</div>
+</div>
+<div class="item slick-slide">
+<div class="item-content">
+<div class="content-image">
+<img alt="Image Slider" height="1080" src="media/trending/01_jewellery_catalogue.jpg.webp" width="1920"/>
+</div>
+<div class="item-info horizontal-start vertical-middle text-left">
+<div class="content">
+<div class="subtitle-slider">VAISHALI BOOK CENTRE</div>
+<h2 class="title-slider">A World of Jewellery Inspiration</h2>
+<a class="button button-slider button-black" href="shop-grid-left.html">SHOP NOW</a>
+</div>
+</div>
+</div>
+</div>
+<div class="item slick-slide">
+<div class="item-content">
+<div class="content-image">
+<img alt="Image Slider" height="1080" src="media/slider/vbc_banner_3.webp" width="1920"/>
+</div>
+<div class="item-info horizontal-start vertical-middle text-left">
+<div class="content">
+<div class="subtitle-slider">VAISHALI BOOK CENTRE</div>
+<h2 class="title-slider">Elegance in Every Detail</h2>
+<a class="button button-slider button-black" href="shop-grid-left.html">SHOP NOW</a>
+</div>
+</div>
+</div>
+</div>
+<div class="item slick-slide">
+<div class="item-content">
+<div class="content-image">
+<img alt="Image Slider" height="1080" src="media/slider/vbc_banner_4.webp" width="1920"/>
+</div>
+<div class="item-info horizontal-start vertical-middle text-left">
+<div class="content">
+<div class="subtitle-slider">VAISHALI BOOK CENTRE</div>
+<h2 class="title-slider">Every Design, Beautifully Presented</h2>
+<a class="button button-slider button-black" href="shop-grid-left.html">SHOP NOW</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<section class="vbc-home-intro section section-padding">
+<div class="section-container">
+<div class="vbc-home-intro-inner">
+<h2>Where Jewellery Heritage Meets Digital Possibility.</h2>
+<p>Since 1987, Vaishali Book Centre has connected jewellers with design inspiration. Today, VBC 2.0 brings design discovery, digital solutions, packaging and fine jewellery together in one connected ecosystem.</p>
+</div>
+</div>
+</section>
+<section class="vbc-home-highlights section">
+<div class="section-container">
+<div class="vbc-home-feature">
+<div class="vbc-home-feature-copy"><h2>The Jewel Pitara</h2><p>Luxury begins before the reveal.</p><a class="button button-outline" href="jewellery-packaging-boxes.html">EXPLORE PACKAGING &amp; DISPLAY</a></div>
+<a class="vbc-home-feature-image" href="jewellery-packaging-boxes.html"><img alt="Luxury jewellery packaging and boxes" src="media/banner/vbc_packaging.jpg.webp"/></a>
+</div>
+<div class="vbc-home-feature reverse">
+<a class="vbc-home-feature-image" href="jewellery-catalogue-publishing.html"><img alt="Jewellery catalogues" src="media/trending/vbc_books_catalogue.webp"/></a>
+<div class="vbc-home-feature-copy"><h2>Vaishali Book Centre</h2><p>Decades of inspiration. A new era of discovery.</p><a class="button button-outline" href="jewellery-catalogue-publishing.html">EXPLORE CATALOGUES</a></div>
+</div>
+<div class="vbc-home-feature">
+<div class="vbc-home-feature-copy"><h2>Aman Shah Fine Jewellery</h2><p>Where imagination becomes timeless.</p><a class="button button-outline" href="fine-jewellery.html">EXPLORE FINE JEWELLERY</a></div>
+<a class="vbc-home-feature-image" href="fine-jewellery.html"><img alt="Fine jewellery collection" src="media/trending/03_fine_jewellery_display.jpg.webp"/></a>
+</div>
+</div>
+</section>
+<section class="vbc-home-trending section section-padding" id="vbc-trending-products">
+<div class="section-container"><h2 class="vbc-home-trending-title">TRENDING PRODUCTS</h2>
+<div class="vbc-home-trending-grid">
+<a href="shop-details.html"><img alt="Diamond ring" src="media/trending/02_ring.webp"/><span>DIAMOND RING</span></a>
+<a href="shop-details.html"><img alt="Floral earrings" src="media/trending/01_earrings.webp"/><span>FLORAL EARRINGS</span></a>
+<a href="shop-details.html"><img alt="Jewellery boxes" src="media/trending/05_gift_box.webp"/><span>JEWELLERY BOXES</span></a>
+<a href="shop-details.html"><img alt="Jewellery catalogues" src="media/trending/09_catalogue_stack.webp"/><span>JEWELLERY CATALOGUES</span></a>
+</div>
+</div>
+</section>
+<section class="vbc-home-pitara section section-padding">
+<div class="section-container"><div class="vbc-home-pitara-inner">
+<div class="vbc-home-pitara-copy"><span>THE JEWEL PITARA</span><h2>The First Impression<br/>Happens Before the Reveal.</h2><p>Thoughtfully designed jewellery boxes, displays and packaging that elevate your collections and make every unboxing memorable.</p><a class="button button-outline" href="jewellery-packaging-boxes.html">EXPLORE THE JEWEL PITARA</a></div>
+<a class="vbc-home-pitara-image" href="jewellery-packaging-boxes.html"><img alt="The Jewel Pitara jewellery display and packaging" src="media/trending/02_jewellery_packaging_boxes.jpg.webp"/></a>
+</div></div>
+</section>
+</section>
+
+
+
+
+
+
+<!-- <section class="section section-padding top-border p-t-70 m-b-70">
+								<!-- <div class="section-container">
+									<!-- Block Newsletter (Layout 2) -->
+<!-- <div class="block block-newsletter layout-2 one-col">
+										<div class="block-widget-wrap">
+											<div class="newsletter-title-wrap">
+												<h2 class="newsletter-title">Latest From MoJuri!</h2>
+												<div class="newsletter-text">Sign-up to receive 10% off your next purchase. Plus hear about new arrivals and offers.</div>
+											</div>
+											<form action="" method="post" class="newsletter-form">
+												<input type="email" name="your-email" value="" size="40" placeholder="Email address">
+												<span class="btn-submit">
+													<input type="submit" value="SUBSCRIBE">
+												</span>
+											</form>
+										</div>
+									</div>
+								</div>
+							</section> -->
+<!--Instagram SECTION-->
+</div><!-- #content -->
+</div><!-- #primary -->
+</div><!-- #main-content -->
+</div>
+<footer class="site-footer background" id="site-footer">
+<div class="footer">
+<div class="section-padding">
+<div class="section-container">
+<div class="block-widget-wrap">
+<div class="row">
+<div class="col-lg-3 col-md-6">
+<div class="block block-menu m-b-20">
+<h2 class="block-title">Contact Us</h2>
+<div class="block-content">
+<ul>
+<li>
+<span class="contact-us">Head Office:</span> 260 Wyle Cop, Shrewsbury,<br/> Shropshire, SY1 1XD
+													</li>
+<li>
+<span class="contact-us">Tel:</span> 01743 234500 
+													</li>
+<li>
+<span class="contact-us">Email:</span> support&amp;mojury.com
+													</li>
+</ul>
+</div>
+</div>
+<div class="block block-social">
+<ul class="social-link">
+<li><a href="#"><i class="fa fa-twitter"></i></a></li>
+<li><a href="#"><i class="fa fa-instagram"></i></a></li>
+<li><a href="#"><i class="fa fa-dribbble"></i></a></li>
+<li><a href="#"><i class="fa fa-behance"></i></a></li>
+</ul>
+</div>
+</div>
+<div class="col-lg-3 col-md-6">
+<div class="block block-menu">
+<h2 class="block-title">Customer Services</h2>
+<div class="block-content">
+<ul>
+<li>
+<a href="#">Contact Us</a>
+</li>
+<li>
+<a href="#">Track Your Order</a>
+</li>
+<li>
+<a href="#">Product Care &amp; Repair</a>
+</li>
+<li>
+<a href="#">Book an Appointment</a>
+</li>
+<li>
+<a href="#">Frequently Asked Questions</a>
+</li>
+<li>
+<a href="#">Shipping &amp; Returns</a>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="col-lg-3 col-md-6">
+<div class="block block-menu">
+<h2 class="block-title">About Us</h2>
+<div class="block-content">
+<ul>
+<li>
+<a href="#">About Us</a>
+</li>
+<li>
+<a href="#">FAQ</a>
+</li>
+<li>
+<a href="#">Our Producers</a>
+</li>
+<li>
+<a href="#">Sitemap</a>
+</li>
+<li>
+<a href="#">Terms &amp; Conditions</a>
+</li>
+<li>
+<a href="#">Privacy Policy</a>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="col-lg-3 col-md-6">
+<div class="block block-menu">
+<h2 class="block-title">Catalog</h2>
+<div class="block-content">
+<ul>
+<li>
+<a href="#">Earrings</a>
+</li>
+<li>
+<a href="#">Necklaces</a>
+</li>
+<li>
+<a href="#">Bracelets</a>
+</li>
+<li>
+<a href="#">Rings</a>
+</li>
+<li>
+<a href="#">Jewelry Box</a>
+</li>
+<li>
+<a href="#">Studs</a>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="footer-bottom">
+<div class="section-padding">
+<div class="section-container">
+<div class="block-widget-wrap">
+<div class="row">
+<div class="col-md-6">
+<div class="footer-left">
+<p class="copyright">Copyright © 2026. All Right Reserved</p>
+</div>
+</div>
+<div class="col-md-6">
+<div class="footer-right">
+<div class="block block-image">
+<!-- <img width="309" height="32" src="" alt=""> -->
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</footer>
+</div>
+<!-- Back Top button -->
+<div class="back-top button-show">
+<i class="arrow_carrot-up"></i>
+</div>
+<!-- Search -->
+<div class="search-overlay">
+<div class="close-search"></div>
+<div class="wrapper-search">
+<form action="" class="search-from ajax-search" method="get" role="search">
+<a class="search-close" href="#"></a>
+<div class="search-box">
+<button class="btn" id="searchsubmit" type="submit">
+<i class="icon-search"></i>
+</button>
+<input autocomplete="off" class="input-search s" name="s" placeholder="Search..." type="text" value=""/>
+<div class="content-menu_search">
+<label>Suggested</label>
+<ul class="menu" id="menu_search">
+<li><a href="#">Earrings</a></li>
+<li><a href="#">Necklaces</a></li>
+<li><a href="#">Bracelets</a></li>
+<li><a href="#">Jewelry Box</a></li>
+</ul>
+</div>
+</div>
+</form>
+</div>
+</div>
+<!-- Wishlist -->
+<div class="wishlist-popup">
+<div class="wishlist-popup-inner">
+<div class="wishlist-popup-content">
+<div class="wishlist-popup-content-top">
+<span class="wishlist-name">Wishlist</span>
+<span class="wishlist-count-wrapper"><span class="wishlist-count">2</span></span>
+<span class="wishlist-popup-close"></span>
+</div>
+<div class="wishlist-popup-content-mid">
+<table class="wishlist-items">
+<tbody>
+<tr class="wishlist-item">
+<td class="wishlist-item-remove"><span></span></td>
+<td class="wishlist-item-image">
+<a href="shop-details.html">
+<img alt="" height="600" src="media/product/3.jpg" width="600"/>
+</a>
+</td>
+<td class="wishlist-item-info">
+<div class="wishlist-item-name">
+<a href="shop-details.html">Twin Hoops</a>
+</div>
+<div class="wishlist-item-price">
+<span>$150.00</span>
+</div>
+<div class="wishlist-item-time">June 4, 2022</div>
+</td>
+<td class="wishlist-item-actions">
+<div class="wishlist-item-stock">
+											In stock 
+										</div>
+<div class="wishlist-item-add">
+<div data-title="Add to cart">
+<a href="#" rel="nofollow">Add to cart</a>
+</div>
+</div>
+</td>
+</tr>
+<tr class="wishlist-item">
+<td class="wishlist-item-remove"><span></span></td>
+<td class="wishlist-item-image">
+<a href="shop-details.html">
+<img alt="" height="600" src="media/product/4.jpg" width="600"/>
+</a>
+</td>
+<td class="wishlist-item-info">
+<div class="wishlist-item-name">
+<a href="shop-details.html">Yilver And Turquoise Earrings</a>
+</div>
+<div class="wishlist-item-price">
+<del aria-hidden="true"><span>$150.00</span></del>
+<ins><span>$100.00</span></ins>
+</div>
+<div class="wishlist-item-time">June 4, 2022</div>
+</td>
+<td class="wishlist-item-actions">
+<div class="wishlist-item-stock">
+											In stock 
+										</div>
+<div class="wishlist-item-add">
+<div data-title="Add to cart">
+<a href="#" rel="nofollow">Add to cart</a>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="wishlist-popup-content-bot">
+<div class="wishlist-popup-content-bot-inner">
+<a class="wishlist-page" href="shop-wishlist.html">
+								Open wishlist page                                    
+							</a>
+<span class="wishlist-continue" data-url="">
+                                Continue shopping                                        
+                            </span>
+</div>
+<div class="wishlist-notice wishlist-notice-show">Added to the wishlist!</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Compare -->
+<div class="compare-popup">
+<div class="compare-popup-inner">
+<div class="compare-table">
+<div class="compare-table-inner">
+<a class="compare-table-close" href="#" id="compare-table-close">
+<span class="compare-table-close-icon"></span>
+</a>
+<div class="compare-table-items">
+<table class="product-table" id="product-table">
+<thead>
+<tr>
+<th>
+<a class="compare-table-settings" href="#">Settings</a>
+</th>
+<th>
+<a href="shop-details.html">Twin Hoops</a> <span class="remove">remove</span>
+</th>
+<th>
+<a href="shop-details.html">Medium Flat Hoops</a> <span class="remove">remove</span>
+</th>
+<th>
+<a href="shop-details.html">Bold Pearl Hoop Earrings</a> <span class="remove">remove</span>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr class="tr-image">
+<td class="td-label">Image</td>
+<td>
+<a href="shop-details.html">
+<img alt="" height="600" src="media/product/3.jpg" width="600"/>
+</a>
+</td>
+<td>
+<a href="shop-details.html">
+<img alt="" height="600" src="media/product/1.jpg" width="600"/>
+</a>
+</td>
+<td>
+<a href="shop-details.html">
+<img alt="" height="600" src="media/product/2.jpg" width="600"/>
+</a>
+</td>
+</tr>
+<tr class="tr-sku">
+<td class="td-label">SKU</td>
+<td>VN00189</td>
+<td></td>
+<td>D1116</td>
+</tr>
+<tr class="tr-rating">
+<td class="td-label">Rating</td>
+<td>
+<div class="star-rating">
+<span style="width:80%"></span>
+</div>
+</td>
+<td>
+<div class="star-rating">
+<span style="width:100%"></span>
+</div>
+</td>
+<td></td>
+</tr>
+<tr class="tr-price">
+<td class="td-label">Price</td>
+<td><span class="amount">$150.00</span></td>
+<td><del><span class="amount">$150.00</span></del> <ins><span class="amount">$100.00</span></ins></td>
+<td><span class="amount">$200.00</span></td>
+</tr>
+<tr class="tr-add-to-cart">
+<td class="td-label">Add to cart</td>
+<td>
+<div data-title="Add to cart">
+<a class="button" href="#">Add to cart</a>
+</div>
+</td>
+<td>
+<div data-title="Add to cart">
+<a class="button" href="#">Add to cart</a>
+</div>
+</td>
+<td>
+<div data-title="Add to cart">
+<a class="button" href="#">Add to cart</a>
+</div>
+</td>
+</tr>
+<tr class="tr-description">
+<td class="td-label">Description</td>
+<td>Phasellus sed volutpat orci. Fusce eget lore mauris vehicula elementum gravida nec dui. Aenean aliquam varius ipsum, non ultricies tellus sodales eu. Donec dignissim viverra nunc, ut aliquet magna posuere eget.</td>
+<td>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</td>
+<td>The EcoSmart Fleece Hoodie full-zip hooded jacket provides medium weight fleece comfort all year around. Feel better in this sweatshirt because Hanes keeps plastic bottles of landfills by using recycled polyester.7.8 ounce fleece sweatshirt made with up to 5 percent polyester created from recycled plastic.</td>
+</tr>
+<tr class="tr-content">
+<td class="td-label">Content</td>
+<td>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.</td>
+<td>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.</td>
+<td>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.</td>
+</tr>
+<tr class="tr-dimensions">
+<td class="td-label">Dimensions</td>
+<td>N/A</td>
+<td>N/A</td>
+<td>N/A</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Quickview -->
+<div class="quickview-popup">
+<div id="quickview-container">
+<div class="quickview-container">
+<a class="quickview-close" href="#"></a>
+<div class="quickview-notices-wrapper"></div>
+<div class="product single-product product-type-simple">
+<div class="product-detail">
+<div class="row">
+<div class="img-quickview">
+<div class="product-images-slider">
+<div id="quickview-slick-carousel">
+<div class="images">
+<div class="scroll-image">
+<div class="slick-wrap">
+<div class="slick-sliders image-additional" data-columns="1" data-columns1="1" data-columns2="1" data-columns3="1" data-columns4="1" data-dots="true" data-nav="true">
+<div class="img-thumbnail slick-slide">
+<a class="image-scroll" href="media/product/3.jpg" title="">
+<img alt="" height="900" src="media/product/3.jpg" width="900"/>
+</a>
+</div>
+<div class="img-thumbnail slick-slide">
+<a class="image-scroll" href="media/product/3-2.jpg" title="">
+<img alt="" height="900" src="media/product/3-2.jpg" width="900"/>
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="quickview-single-info">
+<div class="product-content-detail entry-summary">
+<h1 class="product-title entry-title">Twin Hoops</h1>
+<div class="price-single">
+<div class="price">
+<del><span>$150.00</span></del>
+<span>$100.00</span>
+</div>
+</div>
+<div class="product-rating">
+<div aria-label="Rated 4.00 out of 5" class="star-rating" role="img">
+<span style="width:80%">Rated <strong class="rating">4.00</strong> out of 5 based on <span class="rating">1</span> customer rating</span>
+</div>
+<a class="review-link" href="#">(<span class="count">1</span> customer review)</a>
+</div>
+<div class="description">
+<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis…</p>
+</div>
+<form class="cart" enctype="multipart/form-data" method="post">
+<div class="quantity-button">
+<div class="quantity">
+<button class="plus" type="button">+</button>
+<input autocomplete="off" class="input-text qty text" inputmode="numeric" max="" min="1" name="quantity" placeholder="" size="4" step="1" title="Qty" type="number" value="1"/>
+<button class="minus" type="button">-</button>
+</div>
+<button class="single-add-to-cart-button button alt" type="submit">Add to cart</button>
+</div>
+<button class="button quick-buy">Buy It Now</button>
+</form>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="clearfix"></div>
+</div>
+</div>
+</div>
+<!-- Newsletter Popup -->
+<!-- <div class="popup-shadow"></div>
+		<div class="newsletter-popup">
+			<a href="#" class="newsletter-close"></a>
+			<div class="newsletter-container"> 
+				<div class="newsletter-img">
+					<img src="media/banner/newsletter-popup.jpg" alt="">
+				</div> 
+				<div class="newsletter-form">
+					<form action="" method="post">
+						<div class="newsletter-title">
+							<div class="title">Get<br> free shipping</div>
+							<div class="sub-title">on your first order. Offer ends soon.</div>
+						</div>
+						<div class="newsletter-input clearfix">
+							<input type="email" name="your-email" size="40" class="form-control" placeholder="Enter Your Email ...">
+							<input type="submit" value="Subscribe" class="form-control">
+			     		</div>
+			     		<div class="newsletter-no">no thanks !</div>
+					</form>
+				</div> 
+			</div>
+		</div> -->
+<!-- Page Loader -->
+<div class="page-preloader">
+<div class="loader">
+<div></div>
+<div></div>
+</div>
+</div>
+<!-- Dependency Scripts -->
+<script src="libs/popper/js/popper.min.js"></script>
+<script src="libs/jquery/js/jquery.min.js"></script>
+<script src="libs/bootstrap/js/bootstrap.min.js"></script>
+<script src="libs/slick/js/slick.min.js"></script>
+<script src="libs/mmenu/js/jquery.mmenu.all.min.js"></script>
+<!-- Site Scripts -->
+<script src="assets/js/app.js"></script>
+
+<style id="vbc-home-feature-shorter-images-centered-text">
+/* Slightly reduce feature image height and centre the accompanying copy. */
+.vbc-home-feature-copy{align-items:center!important;text-align:center!important;}
+.vbc-home-feature-copy h2,.vbc-home-feature-copy p{width:100%;text-align:center!important;}
+.vbc-home-feature-copy .button{align-self:center!important;}
+.vbc-home-feature-image{aspect-ratio:4/3!important;width:100%!important;}
+.vbc-home-feature-image img{width:100%!important;height:100%!important;aspect-ratio:4/3!important;object-fit:cover!important;}
+.vbc-home-pitara .vbc-home-pitara-copy{align-items:center!important;text-align:center!important;}
+.vbc-home-pitara .vbc-home-pitara-copy h2,.vbc-home-pitara .vbc-home-pitara-copy p{text-align:center!important;}
+.vbc-home-pitara .vbc-home-pitara-copy .button{align-self:center!important;}
+.vbc-home-pitara .vbc-home-pitara-image img{aspect-ratio:4/3!important;height:auto!important;object-fit:cover!important;}
+@media(max-width:767px){
+ .vbc-home-feature-image{aspect-ratio:4/3!important;}
+ .vbc-home-feature-image img{height:100%!important;aspect-ratio:4/3!important;}
+ .vbc-home-feature-copy{align-items:center!important;text-align:center!important;}
+ .vbc-home-pitara .vbc-home-pitara-image img{aspect-ratio:4/3!important;}
+}
+</style>
+
+
+<style id="vbc-homepage-button-hover-effects">
+/* Subtle bronze hover treatment for homepage feature and Jewel Pitara buttons. */
+.vbc-home-feature-copy .button,
+.vbc-home-pitara .vbc-home-pitara-copy .button {
+  transition: background-color .28s ease, color .28s ease, border-color .28s ease,
+              box-shadow .28s ease, transform .28s ease !important;
+  transform: translateY(0);
+}
+.vbc-home-feature-copy .button:hover,
+.vbc-home-feature-copy .button:focus-visible,
+.vbc-home-pitara .vbc-home-pitara-copy .button:hover,
+.vbc-home-pitara .vbc-home-pitara-copy .button:focus-visible {
+  background-color: #b77c60 !important;
+  border-color: #b77c60 !important;
+  color: #fff !important;
+  box-shadow: 0 7px 18px rgba(142, 91, 67, .20) !important;
+  transform: translateY(-3px);
+  outline: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .vbc-home-feature-copy .button,
+  .vbc-home-pitara .vbc-home-pitara-copy .button { transition: none !important; }
+}
+</style>
+
+
+
+<style id="vbc-home-feature-images-square-600">
+/* Display the three homepage feature images in square 600 x 600 image areas. */
+.vbc-home-feature-image{
+  width:100%!important;
+  max-width:600px!important;
+  height:600px!important;
+  aspect-ratio:1/1!important;
+  overflow:hidden!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  background:transparent!important;
+  margin-inline:auto!important;
+}
+.vbc-home-feature-image img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  aspect-ratio:1/1!important;
+  object-fit:contain!important;
+  object-position:center!important;
+}
+@media(max-width:767px){
+  .vbc-home-feature-image{width:100%!important;max-width:600px!important;height:auto!important;aspect-ratio:1/1!important;}
+  .vbc-home-feature-image img{width:100%!important;height:100%!important;object-fit:contain!important;}
+}
+</style>
+
+<style id="vbc-home-feature-spacing-and-book-image">
+/* Book-focused image and compact, consistently spaced homepage feature rows. */
+.vbc-home-highlights{padding:0 0 12px!important;margin:0!important;}
+.vbc-home-highlights > .section-container{padding-top:0!important;padding-bottom:0!important;}
+.vbc-home-feature{margin:0!important;padding:0!important;gap:18px!important;min-height:0!important;align-items:center!important;}
+.vbc-home-feature + .vbc-home-feature{margin-top:8px!important;}
+.vbc-home-feature-copy{padding:8px 22px!important;margin:0!important;}
+.vbc-home-feature-image{width:100%!important;max-width:600px!important;height:600px!important;aspect-ratio:1/1!important;margin:0 auto!important;}
+.vbc-home-feature-image img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;}
+@media(max-width:767px){
+ .vbc-home-highlights{padding-bottom:8px!important;}
+ .vbc-home-feature{gap:4px!important;margin:0!important;}
+ .vbc-home-feature + .vbc-home-feature{margin-top:12px!important;}
+ .vbc-home-feature-copy{padding:6px 8px!important;}
+ .vbc-home-feature-image{width:100%!important;max-width:600px!important;height:auto!important;aspect-ratio:1/1!important;}
+ .vbc-home-feature-image img{width:100%!important;height:100%!important;object-fit:contain!important;}
+}
+</style>
+</body>
+</html>
