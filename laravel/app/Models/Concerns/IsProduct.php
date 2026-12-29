@@ -6,15 +6,17 @@ use App\Models\DesignType;
 use App\Models\ProductImage;
 use App\Models\Review;
 use App\Support\ProductRank;
+use App\Support\Uploads;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 /** What designs and catalogues share: images, design types, reviews, price and ranking. */
 trait IsProduct
 {
+    use CanTrend, Searchable;
+
     protected static function bootIsProduct(): void
     {
         static::saving(function (self $product) {
@@ -30,7 +32,7 @@ trait IsProduct
             $product->designTypes()->detach();
         });
 
-        static::deleted(fn (self $product) => self::deleteUpload($product->preview_image));
+        static::deleted(fn (self $product) => Uploads::delete($product->preview_image));
     }
 
     public function designTypes(): MorphToMany
@@ -68,7 +70,7 @@ trait IsProduct
 
     public function previewUrl(): string
     {
-        return $this->preview_image ? self::uploadUrl($this->preview_image) : asset('theme/media/product/jewellery01.webp');
+        return Uploads::url($this->preview_image);
     }
 
     /** @return array<int, string> cover first, then the extra images */
@@ -100,18 +102,5 @@ trait IsProduct
     public function formattedPrice(): string
     {
         return '₹'.number_format($this->price_paise / 100, 2);
-    }
-
-    /** Paths under theme/ ship with the site; everything else is on the uploads disk. */
-    public static function uploadUrl(string $path): string
-    {
-        return str_starts_with($path, 'theme/') ? asset($path) : Storage::disk(config('filesystems.uploads'))->url($path);
-    }
-
-    public static function deleteUpload(?string $path): void
-    {
-        if ($path && ! str_starts_with($path, 'theme/')) {
-            Storage::disk(config('filesystems.uploads'))->delete($path);
-        }
     }
 }

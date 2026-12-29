@@ -2,10 +2,11 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Http\Controllers\Admin\Concerns\SavesProducts;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\CatalogueRequest;
 use App\Models\Catalogue;
+use App\Models\DesignType;
+use App\Services\ProductSaver;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -13,7 +14,7 @@ use Illuminate\View\View;
 
 class CatalogueController extends Controller
 {
-    use SavesProducts;
+    public function __construct(private readonly ProductSaver $products) {}
 
     public function index(Request $request): View
     {
@@ -21,9 +22,7 @@ class CatalogueController extends Controller
 
         $catalogues = Catalogue::query()
             ->with('designTypes')
-            ->when($request->query('q'), function ($q, $term) {
-                $q->where(fn ($q) => $q->where('title', 'like', "%{$term}%")->orWhere('code', 'like', "%{$term}%"));
-            })
+            ->search($request->query('q'))
             ->ranked()
             ->paginate(20)
             ->withQueryString();
@@ -35,7 +34,7 @@ class CatalogueController extends Controller
     {
         Gate::authorize('create', Catalogue::class);
 
-        return view('admin.catalogues.form', ['catalogue' => new Catalogue, 'designTypes' => $this->designTypeOptions()]);
+        return view('admin.catalogues.form', ['catalogue' => new Catalogue, 'designTypes' => DesignType::optionsFor()]);
     }
 
     public function store(CatalogueRequest $request): RedirectResponse
@@ -47,7 +46,7 @@ class CatalogueController extends Controller
     {
         Gate::authorize('update', $catalogue);
 
-        return view('admin.catalogues.form', ['catalogue' => $catalogue, 'designTypes' => $this->designTypeOptions($catalogue)]);
+        return view('admin.catalogues.form', ['catalogue' => $catalogue, 'designTypes' => DesignType::optionsFor($catalogue)]);
     }
 
     public function update(CatalogueRequest $request, Catalogue $catalogue): RedirectResponse
@@ -66,7 +65,7 @@ class CatalogueController extends Controller
 
     private function save(Catalogue $catalogue, CatalogueRequest $request, string $done): RedirectResponse
     {
-        $this->saveProduct($catalogue->fill($request->catalogueData()), $request, 'catalogues', 'VBC-C-%04d');
+        $this->products->save($catalogue->fill($request->catalogueData()), ...$request->productFiles());
 
         return redirect()->route('admin.catalogues.index')->with('status', "\"{$catalogue->title}\" {$done}.");
     }

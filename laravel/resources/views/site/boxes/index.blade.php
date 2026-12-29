@@ -40,7 +40,7 @@
                     @foreach ($boxes as $box)
                         <article class="vbc-packaging-product-card">
                             <a class="vbc-packaging-product-image" href="{{ route('boxes.show', $box) }}">
-                                <img src="{{ $box->imageUrl() }}" alt="{{ $box->name }}" loading="lazy">
+                                <img src="{{ $box->previewUrl() }}" alt="{{ $box->name }}" loading="lazy">
                             </a>
                             <div class="vbc-box-card-name">{{ $box->name }}</div>
                             <a class="vbc-packaging-view-button" href="{{ route('boxes.show', $box) }}">VIEW DETAILS</a>

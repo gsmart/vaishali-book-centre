@@ -48,6 +48,7 @@ Run the tests with `php artisan test` (uses in-memory SQLite, no MySQL needed).
 | Box catalogue (public) | `/boxes`, `/boxes/{slug}` | `app/Http/Controllers/Site` |
 | Box enquiry form (public) | POST `/boxes/{slug}/enquiry` | `Site\EnquiryController`, `App\Mail\EnquiryReceived` |
 | Admin: catalogue, design types (masters), reviews | `/admin/catalogues`, `/admin/design-types`, `/admin/reviews` | `Admin\CatalogueController`, `Admin\DesignTypeController`, `Admin\ReviewController` |
+| Admin: trending products on the home page | `/admin/trending` | `Admin\TrendingController` |
 | Admin: designs | `/admin/designs` | `Admin\DesignController`, `Admin\DesignReviewController` |
 | Admin: boxes | `/admin/boxes` | `Admin\BoxController` |
 | Admin: categories | `/admin/categories` | `Admin\CategoryController` |
@@ -55,6 +56,10 @@ Run the tests with `php artisan test` (uses in-memory SQLite, no MySQL needed).
 | Role rules | | `app/Policies`, `app/Http/Middleware/EnsureUserHasRole.php` |
 
 Roles live in `users.role` (`App\Enums\Role`). The `role:` middleware guards whole sections; the policies check every record, for example a designer can only see and edit their own designs, only while they are draft or rejected, and can never approve.
+
+Where code goes: controllers only pass the request on and return a page. Validation is in `app/Http/Requests`, work that changes several things in `app/Services` (`ProductSaver`, `TrendingProducts`), queries shared by pages in model scopes (`app/Models/Concerns`), and small helpers in `app/Support` (`Uploads`, `ProductRank`, `Asset`). `App\Enums\ProductType` lists the kinds of product.
+
+The owner picks up to 8 Trending Products for the home page. While none are picked, or all picks are hidden, the home page chooses four by itself.
 
 Designs and catalogues share their images, design types, reviews, detail page (`site/products/detail`) and ranking through `App\Models\Concerns\IsProduct`. Lists show featured items first, then the best score from `App\Support\ProductRank` (most sold + most recent, nudged by reviews). There is no checkout yet, so the owner types the sold count in the admin panel. Lists load 12 items at a time as you scroll (`public/js/site.js`).
 

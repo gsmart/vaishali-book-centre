@@ -2,7 +2,9 @@
 
 namespace App\Models;
 
+use App\Contracts\Product;
 use App\Enums\DesignStatus;
+use App\Models\Concerns\HasCategory;
 use App\Models\Concerns\IsProduct;
 use Database\Factories\DesignFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -17,10 +19,10 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * post their way into someone else's design or into "approved".
  */
 #[Fillable(['category_id', 'code', 'title', 'slug', 'description', 'specifications', 'price_paise', 'preview_image', 'is_featured', 'sold_count'])]
-class Design extends Model
+class Design extends Model implements Product
 {
     /** @use HasFactory<DesignFactory> */
-    use HasFactory, IsProduct;
+    use HasCategory, HasFactory, IsProduct;
 
     protected $attributes = [
         'status' => 'draft',
@@ -42,11 +44,6 @@ class Design extends Model
     public function designer(): BelongsTo
     {
         return $this->belongsTo(User::class, 'designer_id');
-    }
-
-    public function category(): BelongsTo
-    {
-        return $this->belongsTo(Category::class);
     }
 
     public function scopeApproved(Builder $query): void

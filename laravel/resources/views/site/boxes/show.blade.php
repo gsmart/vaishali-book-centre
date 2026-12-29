@@ -12,7 +12,7 @@
         <div class="section-container p-l-r">
             <div class="row vbc-box-detail">
                 <div class="col-lg-6 col-md-12">
-                    <img class="vbc-box-detail-image" src="{{ $box->imageUrl() }}" alt="{{ $box->name }}">
+                    <img class="vbc-box-detail-image" src="{{ $box->previewUrl() }}" alt="{{ $box->name }}">
                 </div>
                 <div class="col-lg-6 col-md-12">
                     <p class="vbc-box-code">Product code: {{ $box->code }}</p>
@@ -82,7 +82,7 @@
                     @foreach ($related as $item)
                         <article class="vbc-packaging-product-card">
                             <a class="vbc-packaging-product-image" href="{{ route('boxes.show', $item) }}">
-                                <img src="{{ $item->imageUrl() }}" alt="{{ $item->name }}" loading="lazy">
+                                <img src="{{ $item->previewUrl() }}" alt="{{ $item->name }}" loading="lazy">
                             </a>
                             <a class="vbc-packaging-view-button" href="{{ route('boxes.show', $item) }}">VIEW DETAILS</a>
                         </article>

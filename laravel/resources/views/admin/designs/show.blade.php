@@ -22,7 +22,7 @@
         <div class="max-w-5xl mx-auto sm:px-6 lg:px-8 grid gap-6 md:grid-cols-3">
             <div class="md:col-span-2 bg-white shadow-sm sm:rounded-lg p-6 space-y-4">
                 @if ($design->preview_image)
-                    <img src="{{ Storage::disk(config('filesystems.uploads'))->url($design->preview_image) }}" alt="{{ $design->title }}" class="max-h-80 rounded">
+                    <img src="{{ $design->previewUrl() }}" alt="{{ $design->title }}" class="max-h-80 rounded">
                 @endif
                 @if ($design->images->isNotEmpty())
                     <div class="flex flex-wrap gap-3">

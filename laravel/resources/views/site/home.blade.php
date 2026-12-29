@@ -103,8 +103,8 @@
 	<div class="section-container">
 		<h2>Trending Products</h2>
 		<div class="vbc-home-trending-grid">
-		@foreach ($trending as $item)
-			<a href="{{ $item['url'] }}"><img width="600" height="600" loading="lazy" src="{{ $item['image'] }}" alt=""><span>{{ $item['name'] }}</span></a>
+		@foreach ($trending as $product)
+			<a href="{{ $product->url() }}"><img width="600" height="600" loading="lazy" src="{{ $product->previewUrl() }}" alt=""><span>{{ $product->displayName() }}</span></a>
 		@endforeach
 		</div>
 	</div>

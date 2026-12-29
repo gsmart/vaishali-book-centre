@@ -81,6 +81,7 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
     Route::middleware('role:admin')->group(function () {
         Route::resource('catalogues', Admin\CatalogueController::class)->except('show');
         Route::resource('design-types', Admin\DesignTypeController::class)->only(['index', 'store', 'update', 'destroy']);
+        Route::resource('trending', Admin\TrendingController::class)->only(['index', 'store', 'update', 'destroy']);
         Route::resource('reviews', Admin\ReviewController::class)->only(['index', 'update', 'destroy']);
         Route::post('designs/{design}/approve', [Admin\DesignReviewController::class, 'approve'])->name('designs.approve');
         Route::post('designs/{design}/reject', [Admin\DesignReviewController::class, 'reject'])->name('designs.reject');

@@ -39,6 +39,7 @@ class BoxCrudTest extends TestCase
 
         $box = Box::firstWhere('name', 'Velvet ring box');
         $this->assertSame(sprintf('VBC-B-%04d', $box->id), $box->code);
+        $this->assertSame('velvet-ring-box-'.strtolower($box->code), $box->slug);
         $this->assertTrue($box->is_active);
         $this->assertSame(['Small', 'Large'], $box->sizeList());
         Storage::disk('public')->assertExists($box->image);
@@ -59,6 +60,7 @@ class BoxCrudTest extends TestCase
 
         $this->actingAs($manager)->delete("/admin/boxes/{$box->id}")->assertRedirect('/admin/boxes');
         $this->assertModelMissing($box);
+        Storage::disk('public')->assertMissing($box->image);
     }
 
     public function test_owner_can_manage_boxes_too(): void

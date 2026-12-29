@@ -17,18 +17,10 @@ class BoxCatalogueController extends Controller
         $categories = Category::ofType(CategoryType::Box)->active()->ordered()->get();
         $category = $categories->firstWhere('slug', $request->query('category'));
 
-        $boxes = Box::query()
-            ->active()
-            ->whereHas('category', fn ($q) => $q->where('is_active', true))
-            ->when($category, fn ($q) => $q->where(fn ($q) => $q
-                ->where('category_id', $category->id)
-                ->orWhereIn('category_id', $category->children()->pluck('id'))))
-            ->when($request->query('q'), function ($q, $term) {
-                $q->where(fn ($q) => $q->where('name', 'like', "%{$term}%")->orWhere('code', 'like', "%{$term}%"));
-            })
-            ->orderByDesc('is_featured')
-            ->orderByDesc('created_at')
-            ->orderByDesc('id')
+        $boxes = Box::published()
+            ->when($category, fn ($q) => $q->inCategory($category))
+            ->search($request->query('q'))
+            ->ranked()
             ->cursorPaginate(12)
             ->withQueryString();
 

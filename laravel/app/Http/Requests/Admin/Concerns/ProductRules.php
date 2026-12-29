@@ -22,6 +22,17 @@ trait ProductRules
         ];
     }
 
+    /** @return array<string, mixed> named arguments for App\Services\ProductSaver::save() */
+    public function productFiles(): array
+    {
+        return [
+            'cover' => $this->file('preview_image'),
+            'images' => $this->file('images', []),
+            'removeImages' => $this->validated('remove_images') ?? [],
+            'designTypes' => $this->validated('design_types') ?? [],
+        ];
+    }
+
     protected function priceInPaise(): int
     {
         return (int) round(((float) $this->input('price')) * 100);

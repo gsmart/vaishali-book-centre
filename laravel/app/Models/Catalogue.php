@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Contracts\Product;
 use App\Models\Concerns\IsProduct;
 use Database\Factories\CatalogueFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -11,7 +12,7 @@ use Illuminate\Database\Eloquent\Model;
 
 /** A catalogue shown under VBC OG > Catalogue. */
 #[Fillable(['code', 'title', 'slug', 'description', 'specifications', 'price_paise', 'sold_count', 'is_featured', 'is_active'])]
-class Catalogue extends Model
+class Catalogue extends Model implements Product
 {
     /** @use HasFactory<CatalogueFactory> */
     use HasFactory, IsProduct;

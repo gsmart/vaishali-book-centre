@@ -3,10 +3,9 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\DesignTypeRequest;
 use App\Models\DesignType;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 /** Masters > Design types. Owner only (see the role middleware in routes/web.php). */
@@ -19,16 +18,16 @@ class DesignTypeController extends Controller
         ]);
     }
 
-    public function store(Request $request): RedirectResponse
+    public function store(DesignTypeRequest $request): RedirectResponse
     {
-        DesignType::create($this->validated($request) + ['sort_order' => DesignType::max('sort_order') + 1]);
+        DesignType::create($request->validated() + ['sort_order' => DesignType::max('sort_order') + 1]);
 
         return back()->with('status', 'Design type added.');
     }
 
-    public function update(Request $request, DesignType $designType): RedirectResponse
+    public function update(DesignTypeRequest $request, DesignType $designType): RedirectResponse
     {
-        $designType->update($this->validated($request, $designType) + ['is_active' => $request->boolean('is_active')]);
+        $designType->update($request->validated() + ['is_active' => $request->boolean('is_active')]);
 
         return back()->with('status', 'Design type updated.');
     }
@@ -42,13 +41,5 @@ class DesignTypeController extends Controller
         $designType->delete();
 
         return back()->with('status', 'Design type deleted.');
-    }
-
-    private function validated(Request $request, ?DesignType $type = null): array
-    {
-        return $request->validate([
-            'name' => ['required', 'string', 'max:60', Rule::unique('design_types')->ignore($type)],
-            'sort_order' => ['sometimes', 'required', 'integer', 'min:0', 'max:9999'],
-        ]);
     }
 }

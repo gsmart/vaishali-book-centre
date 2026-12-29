@@ -21,12 +21,8 @@ class DesignCatalogueController extends Controller
         $term = $request->string('q')->trim()->toString();
 
         $designs = Design::published()
-            ->when($category, fn ($q) => $q->where(fn ($q) => $q
-                ->where('category_id', $category->id)
-                ->orWhereIn('category_id', $category->children()->pluck('id'))))
-            ->when($term !== '', fn ($q) => $q->where(fn ($q) => $q
-                ->where('title', 'like', "%{$term}%")
-                ->orWhere('code', 'like', "%{$term}%")))
+            ->when($category, fn ($q) => $q->inCategory($category))
+            ->search($term)
             ->ranked()
             ->cursorPaginate(12)
             ->withQueryString();

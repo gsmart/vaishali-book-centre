@@ -4,11 +4,11 @@ namespace App\Http\Controllers\Admin;
 
 use App\Enums\EnquiryStatus;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\UpdateEnquiryRequest;
 use App\Models\Enquiry;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
-use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 /** TODO(exports): CSV export of enquiries for the owner and box manager. */
@@ -39,15 +39,9 @@ class EnquiryController extends Controller
         return view('admin.enquiries.show', compact('enquiry'));
     }
 
-    public function update(Request $request, Enquiry $enquiry): RedirectResponse
+    public function update(UpdateEnquiryRequest $request, Enquiry $enquiry): RedirectResponse
     {
-        Gate::authorize('update', $enquiry);
-
-        $validated = $request->validate([
-            'status' => ['required', Rule::enum(EnquiryStatus::class)],
-        ]);
-
-        $enquiry->forceFill(['status' => $validated['status']])->save();
+        $enquiry->forceFill($request->validated())->save();
 
         return back()->with('status', 'Enquiry marked as '.$enquiry->status->label().'.');
     }

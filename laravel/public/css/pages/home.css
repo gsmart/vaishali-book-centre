@@ -224,8 +224,8 @@
 /* Trending products */
 .vbc-home-trending { padding-top: 34px; padding-bottom: 38px; background: #fbf7f2; }
 .vbc-home-trending h2 { margin: 0 0 26px; font-size: 30px; font-weight: 500; line-height: 1.2; letter-spacing: .3px; text-align: center; text-transform: uppercase; color: #b77c60; }
-.vbc-home-trending-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
-.vbc-home-trending-grid a { display: flex; flex-direction: column; overflow: hidden; background: #fff; color: #222; transition: transform .25s, box-shadow .25s; }
+.vbc-home-trending-grid { --columns: 4; --gap: 22px; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); }
+.vbc-home-trending-grid a { width: calc((100% - (var(--columns) - 1) * var(--gap)) / var(--columns)); display: flex; flex-direction: column; overflow: hidden; background: #fff; color: #222; transition: transform .25s, box-shadow .25s; }
 .vbc-home-trending-grid a:hover { box-shadow: 0 8px 22px rgba(105, 72, 55, .1); transform: translateY(-4px); }
 .vbc-home-trending-grid img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
 .vbc-home-trending-grid span { display: flex; flex: 1; align-items: center; justify-content: center; min-height: 58px; padding: 12px 8px; font-size: 14px; font-weight: 700; line-height: 1.25; letter-spacing: .45px; text-align: center; text-transform: uppercase; }
@@ -248,7 +248,7 @@
   .vbc-home-copy p { margin-bottom: 14px; font-size: 17px; }
   .vbc-home-copy .button { padding: 10px 14px; font-size: 11px; }
   .vbc-home-trending h2 { margin-bottom: 18px; font-size: 24px; }
-  .vbc-home-trending-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .vbc-home-trending-grid { --columns: 2; --gap: 12px; }
   .vbc-home-trending-grid span { min-height: 48px; font-size: 11px; }
 }
 @media (prefers-reduced-motion: reduce) {

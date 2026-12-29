@@ -4,11 +4,12 @@ namespace App\Http\Controllers\Admin;
 
 use App\Enums\CategoryType;
 use App\Enums\DesignStatus;
-use App\Http\Controllers\Admin\Concerns\SavesProducts;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\DesignRequest;
 use App\Models\Category;
 use App\Models\Design;
+use App\Models\DesignType;
+use App\Services\ProductSaver;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -16,7 +17,7 @@ use Illuminate\View\View;
 
 class DesignController extends Controller
 {
-    use SavesProducts;
+    public function __construct(private readonly ProductSaver $products) {}
 
     public function index(Request $request): View
     {
@@ -30,9 +31,7 @@ class DesignController extends Controller
             // Designers only ever see their own designs.
             ->when(! $user->isAdmin(), fn ($q) => $q->ownedBy($user))
             ->when($status, fn ($q) => $q->where('status', $status))
-            ->when($request->query('q'), function ($q, $term) {
-                $q->where(fn ($q) => $q->where('title', 'like', "%{$term}%")->orWhere('code', 'like', "%{$term}%"));
-            })
+            ->search($request->query('q'))
             ->latest()
             ->paginate(20)
             ->withQueryString();
@@ -47,7 +46,7 @@ class DesignController extends Controller
         return view('admin.designs.form', [
             'design' => new Design,
             'categories' => $this->categories(),
-            'designTypes' => $this->designTypeOptions(),
+            'designTypes' => DesignType::optionsFor(),
         ]);
     }
 
@@ -62,7 +61,7 @@ class DesignController extends Controller
             ? ($request->enum('status', DesignStatus::class) ?? DesignStatus::Approved)
             : DesignStatus::Draft;
 
-        $this->saveProduct($design, $request, 'designs/previews', 'VBC-D-%04d');
+        $this->products->save($design, ...$request->productFiles());
 
         return redirect()->route('admin.designs.show', $design)->with('status', 'Design saved.');
     }
@@ -83,7 +82,7 @@ class DesignController extends Controller
         return view('admin.designs.form', [
             'design' => $design,
             'categories' => $this->categories(),
-            'designTypes' => $this->designTypeOptions($design),
+            'designTypes' => DesignType::optionsFor($design),
         ]);
     }
 
@@ -95,7 +94,7 @@ class DesignController extends Controller
             $design->status = $request->enum('status', DesignStatus::class);
         }
 
-        $this->saveProduct($design, $request, 'designs/previews', 'VBC-D-%04d');
+        $this->products->save($design, ...$request->productFiles());
 
         return redirect()->route('admin.designs.show', $design)->with('status', 'Design updated.');
     }

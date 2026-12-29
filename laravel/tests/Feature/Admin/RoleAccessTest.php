@@ -20,6 +20,7 @@ class RoleAccessTest extends TestCase
             'boxes' => ['/admin/boxes', ['admin', 'box_manager']],
             'new box' => ['/admin/boxes/create', ['admin', 'box_manager']],
             'categories' => ['/admin/categories', ['admin', 'box_manager']],
+            'trending' => ['/admin/trending', ['admin']],
             'enquiries' => ['/admin/enquiries', ['admin', 'box_manager']],
         ];
     }

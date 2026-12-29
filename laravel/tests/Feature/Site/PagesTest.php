@@ -100,7 +100,7 @@ class PagesTest extends TestCase
         Design::factory()->approved()->count(6)->create(['category_id' => $category->id]);
         Box::factory()->count(6)->create();
 
-        $trending = $this->get('/')->viewData('trending')->pluck('url');
+        $trending = $this->get('/')->viewData('trending')->map->url();
         $this->assertCount(4, $trending);
         foreach (['/designs/', '/boxes/', '/catalogue/'] as $type) {
             $this->assertTrue($trending->contains(fn (string $url) => str_contains($url, $type)), $type);

@@ -7,14 +7,16 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\BoxRequest;
 use App\Models\Box;
 use App\Models\Category;
+use App\Services\ProductSaver;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
 class BoxController extends Controller
 {
+    public function __construct(private readonly ProductSaver $products) {}
+
     public function index(Request $request): View
     {
         Gate::authorize('viewAny', Box::class);
@@ -23,9 +25,7 @@ class BoxController extends Controller
             ->with('category')
             ->withCount('enquiries')
             ->when($request->query('category'), fn ($q, $id) => $q->where('category_id', $id))
-            ->when($request->query('q'), function ($q, $term) {
-                $q->where(fn ($q) => $q->where('name', 'like', "%{$term}%")->orWhere('code', 'like', "%{$term}%"));
-            })
+            ->search($request->query('q'))
             ->latest()
             ->paginate(20)
             ->withQueryString();
@@ -49,17 +49,7 @@ class BoxController extends Controller
     public function store(BoxRequest $request): RedirectResponse
     {
         $box = new Box($request->boxData());
-        $box->code = $box->code ?: 'TMP-'.uniqid();
-
-        if ($request->hasFile('image')) {
-            $box->image = $request->file('image')->store('boxes', config('filesystems.uploads'));
-        }
-
-        $box->save();
-
-        if (str_starts_with($box->code, 'TMP-')) {
-            $box->forceFill(['code' => sprintf('VBC-B-%04d', $box->id)])->save();
-        }
+        $this->products->save($box, $request->file('image'));
 
         return redirect()->route('admin.boxes.index')->with('status', "Box \"{$box->name}\" created.");
     }
@@ -76,17 +66,7 @@ class BoxController extends Controller
 
     public function update(BoxRequest $request, Box $box): RedirectResponse
     {
-        $box->fill($request->boxData());
-
-        if ($request->hasFile('image')) {
-            $old = $box->image;
-            $box->image = $request->file('image')->store('boxes', config('filesystems.uploads'));
-            if ($old) {
-                Storage::disk(config('filesystems.uploads'))->delete($old);
-            }
-        }
-
-        $box->save();
+        $this->products->save($box->fill($request->boxData()), $request->file('image'));
 
         return redirect()->route('admin.boxes.index')->with('status', "Box \"{$box->name}\" updated.");
     }
@@ -94,10 +74,6 @@ class BoxController extends Controller
     public function destroy(Box $box): RedirectResponse
     {
         Gate::authorize('delete', $box);
-
-        if ($box->image) {
-            Storage::disk(config('filesystems.uploads'))->delete($box->image);
-        }
 
         // Enquiries keep their box_code snapshot; box_id is set to null by the foreign key.
         $box->delete();

@@ -4,9 +4,9 @@ namespace App\Http\Controllers\Admin;
 
 use App\Enums\DesignStatus;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\RejectDesignRequest;
 use App\Models\Design;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 
 /**
@@ -40,17 +40,11 @@ class DesignReviewController extends Controller
         return back()->with('status', 'Design approved.');
     }
 
-    public function reject(Request $request, Design $design): RedirectResponse
+    public function reject(RejectDesignRequest $request, Design $design): RedirectResponse
     {
-        Gate::authorize('review', $design);
-
-        $validated = $request->validate([
-            'review_note' => ['required', 'string', 'max:2000'],
-        ]);
-
         $design->forceFill([
             'status' => DesignStatus::Rejected,
-            'review_note' => $validated['review_note'],
+            'review_note' => $request->validated('review_note'),
             'reviewed_at' => now(),
         ])->save();
 

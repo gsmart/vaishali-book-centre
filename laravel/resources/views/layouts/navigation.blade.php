@@ -11,7 +11,7 @@
                 </div>
 
                 <!-- Navigation Links -->
-                <div class="hidden space-x-5 xl:space-x-8 lg:-my-px lg:ms-10 lg:flex">
+                <div class="hidden space-x-4 xl:space-x-7 whitespace-nowrap lg:-my-px lg:ms-8 lg:flex">
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
@@ -35,6 +35,7 @@
                     @endcan
                     @if (auth()->user()->isAdmin())
                         <x-nav-link :href="route('admin.design-types.index')" :active="request()->routeIs('admin.design-types.*')">{{ __('Design types') }}</x-nav-link>
+                        <x-nav-link :href="route('admin.trending.index')" :active="request()->routeIs('admin.trending.*')">{{ __('Trending') }}</x-nav-link>
                         <x-nav-link :href="route('admin.reviews.index')" :active="request()->routeIs('admin.reviews.*')">{{ __('Reviews') }}</x-nav-link>
                     @endif
                     @can('viewAny', App\Models\Enquiry::class)
@@ -111,7 +112,8 @@
             @endcan
             @if (auth()->user()->isAdmin())
                 <x-responsive-nav-link :href="route('admin.design-types.index')" :active="request()->routeIs('admin.design-types.*')">{{ __('Design types') }}</x-responsive-nav-link>
-                <x-responsive-nav-link :href="route('admin.reviews.index')" :active="request()->routeIs('admin.reviews.*')">{{ __('Reviews') }}</x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('admin.trending.index')" :active="request()->routeIs('admin.trending.*')">{{ __('Trending') }}</x-responsive-nav-link>
+                        <x-responsive-nav-link :href="route('admin.reviews.index')" :active="request()->routeIs('admin.reviews.*')">{{ __('Reviews') }}</x-responsive-nav-link>
             @endif
             @can('viewAny', App\Models\Enquiry::class)
                 <x-responsive-nav-link :href="route('admin.enquiries.index')" :active="request()->routeIs('admin.enquiries.*')">{{ __('Enquiries') }}</x-responsive-nav-link>
