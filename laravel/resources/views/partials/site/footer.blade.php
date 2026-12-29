@@ -44,7 +44,8 @@
                                             <li><a href="{{ route('dashboard') }}">My Account</a></li>
                                         @else
                                             <li><a href="{{ route('login') }}">Login</a></li>
-                                            @if (App\Enums\Role::selfRegistrable())<li><a href="{{ route('register') }}">Register</a></li>@endif
+                                            @if (App\Enums\LoginArea::Customer->isOpenForRegistration())<li><a href="{{ route('register') }}">Register</a></li>@endif
+                                            <li><a href="{{ route('designer.login') }}">Designer login</a></li>
                                         @endauth
                                     </ul>
                                 </div>

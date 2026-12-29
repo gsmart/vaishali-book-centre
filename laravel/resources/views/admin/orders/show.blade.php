@@ -6,10 +6,10 @@
 
     <div class="py-8">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid gap-6 lg:grid-cols-3">
-            <div class="lg:col-span-2 space-y-6">
+            <div class="lg:col-span-2 min-w-0 space-y-6">
                 <div class="bg-white shadow-sm rounded-lg p-6">
                     <x-input-error :messages="$errors->all()" class="mb-4" />
-                    <dl class="grid gap-x-6 gap-y-3 text-sm sm:grid-cols-[10rem_1fr]">
+                    <dl class="grid gap-x-6 gap-y-3 text-sm sm:grid-cols-[10rem_1fr] break-words">
                         <dt class="text-gray-500">Status</dt><dd>@include('admin.partials.status-badge', ['status' => $order->status])</dd>
                         <dt class="text-gray-500">For</dt><dd>{{ $order->item_name }}, {{ $order->period() }}</dd>
                         <dt class="text-gray-500">Amount</dt><dd>{{ $order->amount_paise ? Money::format($order->amount_paise) : 'Free' }}</dd>

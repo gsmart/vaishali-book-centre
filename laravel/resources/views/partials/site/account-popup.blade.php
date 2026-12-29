@@ -15,11 +15,11 @@
                 <button type="submit" class="vbc-account-link">Log out</button>
             </form>
         @else
-            @php $registrable = App\Enums\Role::selfRegistrable(); @endphp
+            @php $canRegister = App\Enums\LoginArea::Customer->isOpenForRegistration(); @endphp
             <form method="POST" action="{{ route('login') }}" data-account-panel="login">
                 @csrf
                 <div class="vbc-account-title">Welcome<br>back</div>
-                <p class="vbc-account-sub">Log in to your account.</p>
+                <p class="vbc-account-sub">Customer login</p>
                 <p class="vbc-account-error" role="alert" hidden></p>
                 <input type="email" name="email" placeholder="Email" aria-label="Email" autocomplete="username" required>
                 <input type="password" name="password" placeholder="Password" aria-label="Password" autocomplete="current-password" required>
@@ -28,21 +28,20 @@
                     <a href="{{ route('password.request') }}">Forgot password?</a>
                 </div>
                 <button type="submit" class="vbc-account-submit">Log in</button>
-                @if ($registrable)<a class="vbc-account-link" href="{{ route('register') }}" data-account-open="register">New here? Register</a>@endif
+                @if ($canRegister)<a class="vbc-account-link" href="{{ route('register') }}" data-account-open="register">New here? Register</a>@endif
+                <p class="vbc-account-others">
+                    <a href="{{ route('designer.login') }}">Designer login</a>
+                    <a href="{{ route('team.login') }}">VBC team login</a>
+                </p>
             </form>
 
-            @if ($registrable)
+            @if ($canRegister)
             <form method="POST" action="{{ route('register') }}" data-account-panel="register" hidden>
                 @csrf
                 <div class="vbc-account-title">Create an account</div>
                 <p class="vbc-account-error" role="alert" hidden></p>
                 <input type="text" name="name" placeholder="Name" aria-label="Name" autocomplete="name" maxlength="255" required>
                 <input type="email" name="email" placeholder="Email" aria-label="Email" autocomplete="username" required>
-                <div class="vbc-account-roles">
-                    @foreach ($registrable as $option)
-                        <label><input type="radio" name="role" value="{{ $option->value }}" @checked($loop->first)><span>{{ $option->label() }}</span></label>
-                    @endforeach
-                </div>
                 <input type="password" name="password" placeholder="Password (8 or more characters)" aria-label="Password" autocomplete="new-password" minlength="8" required>
                 <input type="password" name="password_confirmation" placeholder="Repeat password" aria-label="Repeat password" autocomplete="new-password" minlength="8" required>
                 <button type="submit" class="vbc-account-submit">Register</button>

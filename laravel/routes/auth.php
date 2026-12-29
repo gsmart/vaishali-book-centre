@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\LoginArea;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\ConfirmablePasswordController;
 use App\Http\Controllers\Auth\EmailVerificationNotificationController;
@@ -12,15 +13,21 @@ use App\Http\Controllers\Auth\VerifyEmailController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->group(function () {
-    Route::get('register', [RegisteredUserController::class, 'create'])
-        ->name('register');
+    // A login page for each kind of user: /login (customers), /designer/login and /team/login.
+    foreach (LoginArea::cases() as $area) {
+        Route::get($area->path('login'), [AuthenticatedSessionController::class, 'create'])
+            ->defaults('area', $area->value)->name($area->routeName());
+
+        Route::post($area->path('login'), [AuthenticatedSessionController::class, 'store'])
+            ->defaults('area', $area->value);
+
+        if ($area->registers()) {
+            Route::get($area->path('register'), [RegisteredUserController::class, 'create'])
+                ->defaults('area', $area->value)->name($area->routeName('register'));
+        }
+    }
 
     Route::post('register', [RegisteredUserController::class, 'store']);
-
-    Route::get('login', [AuthenticatedSessionController::class, 'create'])
-        ->name('login');
-
-    Route::post('login', [AuthenticatedSessionController::class, 'store']);
 
     Route::get('forgot-password', [PasswordResetLinkController::class, 'create'])
         ->name('password.request');

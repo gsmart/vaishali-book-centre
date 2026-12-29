@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Auth;
 
+use App\Enums\LoginArea;
 use App\Enums\Role;
 use App\Http\Controllers\Controller;
 use App\Models\User;
@@ -23,13 +24,13 @@ class RegisteredUserController extends Controller
     /**
      * Display the registration view.
      */
-    public function create(): View|RedirectResponse
+    public function create(LoginArea $area): View|RedirectResponse
     {
-        if (! Role::selfRegistrable()) {
-            return redirect()->route('login')->with('status', 'Registration is closed right now. Please call '.config('vbc.phone').'.');
+        if (! $area->isOpenForRegistration()) {
+            return redirect()->route($area->routeName())->with('status', 'Registration is closed right now. Please call '.config('vbc.phone').'.');
         }
 
-        return view('auth.register');
+        return view('auth.register', ['area' => $area]);
     }
 
     /**

@@ -7,7 +7,7 @@
 
 @section('content')
 <section class="section-padding vbc-library">
-    <div class="section-container small">
+    <div class="section-container p-l-r vbc-narrow">
         <h2>Pretend payment of {{ App\Support\Money::format($order->amount_paise) }}</h2>
         <p>{{ $order->code() }}, {{ $order->item_name }}. No money moves here. Choose what the payment company should answer.</p>
         <form method="post" action="{{ route('account.orders.simulate', $order) }}" class="vbc-simulator">

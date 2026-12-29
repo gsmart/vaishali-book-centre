@@ -3,6 +3,8 @@
 namespace App\Http\Requests\Auth;
 
 use App\Enums\AccountStatus;
+use App\Enums\LoginArea;
+use App\Models\User;
 use Illuminate\Auth\Events\Lockout;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
@@ -40,15 +42,26 @@ class LoginRequest extends FormRequest
     }
 
     /**
-     * Attempt to authenticate the request's credentials.
+     * Attempt to authenticate the request's credentials for one of the login pages.
      *
      * @throws ValidationException
      */
-    public function authenticate(): void
+    public function authenticate(LoginArea $area): void
     {
         $this->ensureIsNotRateLimited();
 
-        if (! Auth::attempt($this->only('email', 'password'), $this->boolean('remember'))) {
+        // Runs only when the password is right, so it tells strangers nothing about an account.
+        $isRightPage = function (User $user) use ($area): bool {
+            $own = LoginArea::for($user->role);
+
+            if ($own !== $area) {
+                throw ValidationException::withMessages(['email' => $own->wrongPageMessage()]);
+            }
+
+            return true;
+        };
+
+        if (! Auth::attemptWhen($this->only('email', 'password'), $isRightPage, $this->boolean('remember'))) {
             RateLimiter::hit($this->throttleKey());
 
             throw ValidationException::withMessages([

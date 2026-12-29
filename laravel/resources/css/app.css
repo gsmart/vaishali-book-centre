@@ -3,3 +3,11 @@
 @tailwind utilities;
 
 [x-cloak] { display: none !important; }
+
+@media (max-width: 767px) {
+    /* iPhones zoom into the page when a field has smaller letters. */
+    input:not([type=checkbox]):not([type=radio]):not([type=file]), select, textarea { font-size: 16px !important; }
+
+    /* Text buttons in lists, large enough for a finger. */
+    main button.hover\:underline { padding-block: 0.5rem; }
+}

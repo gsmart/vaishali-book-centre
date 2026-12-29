@@ -40,9 +40,9 @@ class AccountsTest extends TestCase
 
         // A team link is not valid as a "forgot password" link, works once, and then the login works.
         $this->post('/reset-password', $reset)->assertSessionHasErrors('email');
-        $this->post('/reset-password', $reset + ['invite' => 1])->assertSessionHasNoErrors()->assertRedirect('/login');
+        $this->post('/reset-password', $reset + ['invite' => 1])->assertSessionHasNoErrors()->assertRedirect('/designer/login');
         $this->post('/reset-password', $reset + ['invite' => 1])->assertSessionHasErrors('email');
-        $this->post('/login', ['email' => $user->email, 'password' => 'new-password'])->assertRedirect('/dashboard');
+        $this->post('/designer/login', ['email' => $user->email, 'password' => 'new-password'])->assertRedirect('/dashboard');
         $this->assertNotNull($user->fresh()->last_login_at);
     }
 

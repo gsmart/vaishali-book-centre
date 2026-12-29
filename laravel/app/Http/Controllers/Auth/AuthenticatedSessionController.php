@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Auth;
 
+use App\Enums\LoginArea;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
 use Illuminate\Http\JsonResponse;
@@ -17,17 +18,17 @@ class AuthenticatedSessionController extends Controller
     /**
      * Display the login view.
      */
-    public function create(): View
+    public function create(LoginArea $area): View
     {
-        return view('auth.login');
+        return view('auth.login', ['area' => $area]);
     }
 
     /**
      * Handle an incoming authentication request.
      */
-    public function store(LoginRequest $request): RedirectResponse|JsonResponse
+    public function store(LoginRequest $request, LoginArea $area): RedirectResponse|JsonResponse
     {
-        $request->authenticate();
+        $request->authenticate($area);
 
         $request->session()->regenerate();
 

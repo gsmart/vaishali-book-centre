@@ -5,6 +5,9 @@ return [
     // Where new enquiries are emailed. Leave empty to only store them.
     'enquiry_notify_email' => env('ENQUIRY_NOTIFY_EMAIL'),
 
+    // Password of the accounts made by TestUsersSeeder. Empty = none are made (except on a local machine).
+    'test_users_password' => env('TEST_USERS_PASSWORD'),
+
     // Dates are stored in UTC and shown in this time zone (->local() on any date).
     'timezone' => 'Asia/Kolkata',
 

@@ -97,7 +97,7 @@ The owner picks up to 8 Trending Products for the home page. While none are pick
 
 Designs and catalogues share their images, design types, reviews, detail page (`site/products/detail`) and ranking through `App\Models\Concerns\IsProduct`. Lists show featured items first, then the best score from `App\Support\ProductRank` (most sold + most recent, nudged by reviews). There is no checkout yet, so the owner types the sold count in the admin panel. Lists load 12 items at a time as you scroll (`public/js/site.js`).
 
-The login and register popup is `partials/site/account-popup`, opened from the button at the top right; `/login` and `/register` still work on their own.
+The login and register popup is `partials/site/account-popup`, opened from the button at the top right and is for customers. Each kind of user has a login page (`App\Enums\LoginArea`): `/login` for customers, `/designer/login` for designers and `/team/login` for the owner and staff. A page lets in only its own accounts and names the right page to anyone else.
 
 Public pages share `layouts/site`, `partials/site` and `public/css/site.css`; styles for a single page are in `public/css/pages`. They come from these files in `../html`: `index2` (home), `page-about`, `jewellery-catalogue-publishing`, `catalogue-1`, `jewellery-packaging-boxes`, `photography`, `ai-brand-videos`, `shop-grid-left` and `shop-details` (designs), `page-contact`, `page-faq`, `page-404`. Old `*.html` addresses redirect to the new ones (`routes/web.php`). When the frontend team changes one of these files, update the matching view and run `php artisan theme:publish` again.
 

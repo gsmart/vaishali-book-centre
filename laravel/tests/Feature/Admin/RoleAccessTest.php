@@ -39,7 +39,7 @@ class RoleAccessTest extends TestCase
     #[DataProvider('sections')]
     public function test_guests_are_sent_to_login(string $url, array $allowed): void
     {
-        $this->get($url)->assertRedirect('/login');
+        $this->get($url)->assertRedirect('/team/login');
     }
 
     #[DataProvider('sections')]

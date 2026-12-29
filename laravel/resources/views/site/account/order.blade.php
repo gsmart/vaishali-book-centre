@@ -10,7 +10,7 @@
 
 @section('content')
 <section class="section-padding vbc-library">
-    <div class="section-container small">
+    <div class="section-container p-l-r vbc-narrow">
         @if (session('account_status'))<div class="alert alert-success" role="status">{{ session('account_status') }}</div>@endif
         @if ($errors->any())<div class="alert alert-danger" role="alert">{{ $errors->first() }}</div>@endif
 

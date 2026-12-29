@@ -1,8 +1,11 @@
 <x-guest-layout>
+    <h1 class="text-lg font-semibold text-gray-800">{{ $area->label() }}</h1>
+    <p class="mt-1 mb-4 text-sm text-gray-600">{{ $area->intro() }}</p>
+
     <!-- Session Status -->
     <x-auth-session-status class="mb-4" :status="session('status')" />
 
-    <form method="POST" action="{{ route('login') }}">
+    <form method="POST" action="{{ route($area->routeName()) }}">
         @csrf
 
         <!-- Email Address -->
@@ -44,4 +47,10 @@
             </x-primary-button>
         </div>
     </form>
+
+    @if ($area->isOpenForRegistration())
+        <p class="mt-4 text-sm text-gray-600 text-center">New here? <a class="underline hover:text-gray-900 inline-block py-1" href="{{ route($area->routeName('register')) }}">{{ $area === App\Enums\LoginArea::Designer ? 'Register as a designer' : 'Create an account' }}</a></p>
+    @endif
+
+    @include('auth.partials.other-logins')
 </x-guest-layout>
