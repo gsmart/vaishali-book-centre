@@ -595,6 +595,29 @@ section.vbc-about-intro-bg .section-column {
 @media(max-width:767px){.vbc-home-feature-image{height:220px;width:100%;}.vbc-home-feature-image img{max-height:220px;max-width:100%;width:auto;height:auto;}}
 </style>
 
+
+<style id="vbc-home-mobile-feature-buttons-visible">
+@media (max-width: 767px) {
+  .vbc-home-highlights .vbc-home-feature-copy {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+  }
+  .vbc-home-highlights .vbc-home-feature-copy .button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: auto !important;
+    max-width: max-content !important;
+    margin: 14px auto 0 !important;
+    font-size: 11px !important;
+    line-height: 1.35 !important;
+    padding: 11px 16px !important;
+    text-align: center !important;
+  }
+}
+</style>
 </head>
 <body class="home home-2 title-2">
 <div class="hfeed page-wrapper" id="page">
@@ -1624,6 +1647,40 @@ section.vbc-about-intro-bg .section-column {
     aspect-ratio: 1 / 1 !important;
     object-fit: cover !important;
     object-position: center !important;
+  }
+}
+</style>
+
+
+<style id="vbc-mobile-feature-buttons-final-override">
+@media screen and (max-width: 767px) {
+  .vbc-home-highlights .vbc-home-feature .vbc-home-feature-copy a.button,
+  .vbc-home-highlights .vbc-home-feature .vbc-home-feature-copy a.button.button-outline {
+    display: inline-flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: relative !important;
+    width: auto !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    align-items: center !important;
+    justify-content: center !important;
+    align-self: center !important;
+    margin: 14px auto 0 !important;
+    padding: 10px 14px !important;
+    font-size: 10px !important;
+    line-height: 1.35 !important;
+    text-align: center !important;
+    white-space: normal !important;
+    clip: auto !important;
+    overflow: visible !important;
+  }
+  .vbc-home-highlights .vbc-home-feature .vbc-home-feature-copy {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
   }
 }
 </style>
