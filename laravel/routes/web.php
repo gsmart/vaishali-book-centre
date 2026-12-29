@@ -3,8 +3,10 @@
 use App\Http\Controllers\Admin;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Site;
+use App\Http\Middleware\KeepLinkPrivate;
 use App\Models\Design;
 use App\Models\DesignerProfile;
+use App\Models\DesignRequest;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -29,6 +31,19 @@ Route::post('/contact', [Site\ContactController::class, 'store'])->middleware('t
 Route::middleware('feature:designers_gallery')->group(function () {
     Route::get('/designers', [Site\DesignerController::class, 'index'])->name('designers.index');
     Route::get('/designers/{slug}', [Site\DesignerController::class, 'show'])->name('designers.show');
+});
+
+Route::middleware('feature:design_studio')->group(function () {
+    Route::get('/design-studio', [Site\DesignStudioController::class, 'create'])->name('design-studio');
+    Route::post('/design-studio', [Site\DesignStudioController::class, 'store'])->middleware('throttle:5,1')->name('design-studio.store');
+});
+
+// A customer's own page, opened with a secret link. Works even while the form above is switched off.
+Route::prefix('requests/{designRequest:token}')->name('requests.')->middleware([KeepLinkPrivate::class, 'throttle:60,1'])->group(function () {
+    Route::get('/', [Site\RequestTrackingController::class, 'show'])->name('show');
+    Route::post('/', [Site\RequestTrackingController::class, 'update'])->middleware('throttle:10,1')->name('update');
+    Route::get('/files/{file}', [Site\RequestTrackingController::class, 'file'])->name('file');
+    Route::post('/claim', [Site\RequestTrackingController::class, 'claim'])->middleware('auth')->name('claim');
 });
 
 Route::get('/designs', [Site\DesignCatalogueController::class, 'index'])->name('designs.index');
@@ -104,6 +119,20 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
         Route::post('designers/{designer}/unpublish', [Admin\DesignerReviewController::class, 'unpublish'])->name('designers.unpublish');
     });
 
+    // The team and the assigned designer; App\Policies\DesignRequestPolicy decides who may do what.
+    Route::middleware('can:viewAny,'.DesignRequest::class)->scopeBindings()->group(function () {
+        Route::resource('requests', Admin\DesignRequestController::class)->parameters(['requests' => 'designRequest'])->only(['index', 'create', 'store', 'show', 'destroy']);
+        Route::prefix('requests/{designRequest}')->name('requests.')->group(function () {
+            Route::put('assign', [Admin\RequestStepController::class, 'assign'])->name('assign');
+            Route::put('quote', [Admin\RequestStepController::class, 'quote'])->name('quote');
+            Route::post('share', [Admin\RequestStepController::class, 'share'])->name('share');
+            Route::post('steps/{step}', [Admin\RequestStepController::class, 'step'])->name('step');
+            Route::post('messages', Admin\RequestMessageController::class)->name('messages');
+            Route::resource('files', Admin\RequestFileController::class)->only(['store', 'show', 'destroy']);
+            Route::resource('payments', Admin\RequestPaymentController::class)->only(['store', 'destroy']);
+        });
+    });
+
     Route::middleware('permission:catalogues')->group(function () {
         Route::resource('catalogues', Admin\CatalogueController::class)->except('show');
         Route::resource('design-types', Admin\DesignTypeController::class)->only(['index', 'store', 'update', 'destroy']);
@@ -123,6 +152,8 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
     Route::middleware('role:admin')->group(function () {
         Route::get('features', [Admin\FeatureController::class, 'edit'])->name('features.edit');
         Route::put('features', [Admin\FeatureController::class, 'update'])->name('features.update');
+        Route::get('quote-defaults', [Admin\QuoteDefaultsController::class, 'edit'])->name('quote-defaults.edit');
+        Route::put('quote-defaults', [Admin\QuoteDefaultsController::class, 'update'])->name('quote-defaults.update');
         Route::resource('outbox', Admin\OutboxController::class)->only(['index', 'show', 'store', 'update'])->parameters(['outbox' => 'message']);
         Route::get('activity', Admin\ActivityController::class)->name('activity');
     });

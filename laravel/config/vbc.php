@@ -15,6 +15,9 @@ return [
         'contemporary' => 'Contemporary', 'minimal' => 'Minimal', 'antique' => 'Antique',
     ],
 
+    // First values of Admin > Quote defaults. Each quote can still be changed.
+    'quote' => ['advance_percent' => 50, 'commission_percent' => 10, 'days' => 10, 'revisions' => 2, 'valid_days' => 7, 'terms' => null],
+
     // Shown on the contact page and in the footer.
     'phone' => '074001 34035',
     'address' => 'Shop No. 5, Bullion House, 115/121, Mumbadevi Road, next to Sharda Restaurant, Mumbadevi Area, Pydhonie, Bhuleshwar, Mumbai, Maharashtra 400003',

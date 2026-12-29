@@ -13,6 +13,7 @@
                             <label for="feature-{{ $feature->value }}" class="font-medium text-gray-900">{{ $feature->label() }}</label>
                             <p class="text-sm text-gray-600">{{ $feature->description() }}</p>
                             @if ($feature->isForcedOff())<p class="text-sm text-red-700">Forced off on the server (FEATURES_OFF).</p>@endif
+                            @if ($feature === App\Enums\Feature::DesignStudio && App\Support\PrivateFiles::mayBeLost())<p class="text-sm text-red-700">Do not switch this on yet: no private storage is connected, so customer files would be lost at the next update of the site.</p>@endif
                             @if ($feature === App\Enums\Feature::Email && ! $emailIsSetUp)<p class="text-sm text-amber-800">No mail account is connected yet, so emails wait in the <a class="underline" href="{{ route('admin.outbox.index') }}">Outbox</a>.</p>@endif
                         </div>
                         <select id="feature-{{ $feature->value }}" name="features[{{ $feature->value }}]" class="w-44 border-gray-300 rounded-md shadow-sm text-sm disabled:bg-gray-100" @disabled($feature->isForcedOff())>

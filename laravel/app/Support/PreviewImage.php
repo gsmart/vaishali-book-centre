@@ -17,23 +17,40 @@ class PreviewImage
     private const MAX_PIXELS = 30_000_000;
 
     /** @return string the preview as WebP */
-    public static function make(UploadedFile $file): string
+    public static function make(UploadedFile $file, string $field = 'preview_image'): string
+    {
+        $image = self::read($file, $field, self::MAX_SIDE);
+        self::mark($image);
+
+        return self::webp($image);
+    }
+
+    /** Without the mark, for photos a customer sends us. Making a new file drops hidden details such as the place it was taken. */
+    public static function clean(UploadedFile $file, string $field): string
+    {
+        return self::webp(self::read($file, $field, 1600));
+    }
+
+    /** Drawn upright on a new canvas, no side longer than $side. */
+    private static function read(UploadedFile $file, string $field, int $side): GdImage
     {
         [$width, $height] = @getimagesize($file->getRealPath()) ?: [0, 0];
 
         if ($width * $height > self::MAX_PIXELS) {
-            throw ValidationException::withMessages(['preview_image' => 'This photo is too large. Please use one under 30 megapixels.']);
+            throw ValidationException::withMessages([$field => 'This photo is too large. Please use one under 30 megapixels.']);
         }
 
         $image = $width ? @imagecreatefromstring($file->getContent()) : false;
 
         if (! $image) {
-            throw ValidationException::withMessages(['preview_image' => 'This photo could not be read. Please save it as JPG or PNG and try again.']);
+            throw ValidationException::withMessages([$field => 'This photo could not be read. Please save it as JPG or PNG and try again.']);
         }
 
-        $image = self::shrink(self::upright($image, $file));
-        self::mark($image);
+        return self::shrink(self::upright($image, $file), $side);
+    }
 
+    private static function webp(GdImage $image): string
+    {
         ob_start();
         imagewebp($image, null, 80);
 
@@ -49,9 +66,9 @@ class PreviewImage
         return $angle ? imagerotate($image, $angle, 0) : $image;
     }
 
-    private static function shrink(GdImage $image): GdImage
+    private static function shrink(GdImage $image, int $side): GdImage
     {
-        $scale = min(1, self::MAX_SIDE / max(imagesx($image), imagesy($image)));
+        $scale = min(1, $side / max(imagesx($image), imagesy($image)));
         $width = max(1, (int) round(imagesx($image) * $scale));
         $height = max(1, (int) round(imagesy($image) * $scale));
 

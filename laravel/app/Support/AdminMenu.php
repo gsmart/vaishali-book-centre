@@ -17,11 +17,13 @@ class AdminMenu
     {
         return [
             'Requests' => [
+                ['Design requests', 'admin.requests.index', Permission::Requests],
                 ['Enquiries', 'admin.enquiries.index', Permission::Enquiries],
             ],
             'Designers' => [
                 ['My profile', 'admin.designers.index', Role::Designer],
                 ['Profiles', 'admin.designers.index', Permission::Designs],
+                ['My jobs', 'admin.requests.index', Role::Designer],
                 ['My designs', 'admin.designs.index', Role::Designer],
                 ['Designs', 'admin.designs.index', Permission::Designs],
             ],
@@ -42,6 +44,7 @@ class AdminMenu
             ],
             'Settings' => [
                 ['Features', 'admin.features.edit', Role::Admin],
+                ['Quote defaults', 'admin.quote-defaults.edit', Role::Admin],
                 ['Outbox', 'admin.outbox.index', Role::Admin],
                 ['Activity log', 'admin.activity', Role::Admin],
             ],

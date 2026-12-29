@@ -18,14 +18,14 @@ class Activity extends Model
         return $this->morphTo();
     }
 
-    /** The name is copied so the record still reads well after an account is deleted. */
-    public static function record(string $description, ?Model $subject = null, ?string $note = null): self
+    /** The name is copied so the record still reads well after an account is deleted. $visitor: who it was when nobody is logged in. */
+    public static function record(string $description, ?Model $subject = null, ?string $note = null, string $visitor = 'System'): self
     {
         $user = auth()->user();
 
         return self::create([
             'user_id' => $user?->id,
-            'user_name' => $user?->name ?? 'System',
+            'user_name' => $user?->name ?? $visitor,
             'subject_type' => $subject?->getMorphClass(),
             'subject_id' => $subject?->getKey(),
             'description' => Str::limit($description, 490),

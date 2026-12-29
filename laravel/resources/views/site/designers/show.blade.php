@@ -28,7 +28,7 @@
                     @if ($profile->is_demo)<p><span class="vbc-demo">Demo profile, visible to the VBC team only</span></p>@endif
                     <p class="vbc-designer-about">{{ $profile->about }}</p>
                     <dl>@foreach ($facts as $label => $value)<div><dt>{{ $label }}</dt><dd>{{ $value }}</dd></div>@endforeach</dl>
-                    <a class="button vbc-solid-button" href="{{ route('contact', ['about' => "a design by {$profile->code()}"]) }}#contact-form">Request a design</a>
+                    <a class="button vbc-solid-button" href="{{ App\Enums\Feature::DesignStudio->isOpen() ? route('design-studio', ['designer' => $profile->slug()]).'#studio-form' : route('contact', ['about' => "a design by {$profile->code()}"]).'#contact-form' }}">Request a design</a>
                 </aside>
                 <div class="vbc-designer-portfolio">
                     @foreach ($profile->photoUrls() as $url)

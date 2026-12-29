@@ -12,6 +12,12 @@
         'waiting' => 'bg-amber-100 text-amber-800',
         'sent' => 'bg-green-100 text-green-800',
         'failed' => 'bg-red-100 text-red-800',
+        'quoted' => 'bg-blue-100 text-blue-800',
+        'accepted' => 'bg-amber-100 text-amber-800',
+        'designing' => 'bg-indigo-100 text-indigo-800',
+        'review' => 'bg-blue-100 text-blue-800',
+        'delivered' => 'bg-green-100 text-green-800',
+        'cancelled' => 'bg-gray-100 text-gray-700',
         'closed' => 'bg-gray-100 text-gray-700',
     ];
 @endphp

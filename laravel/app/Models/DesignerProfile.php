@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Str;
 
 /**
@@ -62,6 +63,12 @@ class DesignerProfile extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    /** Design requests given to this designer. */
+    public function jobs(): HasMany
+    {
+        return $this->hasMany(DesignRequest::class, 'designer_id');
     }
 
     /** On the site for whoever is looking. Demo designers are only ever shown to the team. */

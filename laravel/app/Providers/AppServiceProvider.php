@@ -6,6 +6,7 @@ use App\Enums\CategoryType;
 use App\Enums\ProductType;
 use App\Mail\Transport\OutboxTransport;
 use App\Models\Category;
+use App\Models\DesignRequest;
 use App\Models\User;
 use App\Services\Outbox;
 use App\Support\Settings;
@@ -34,7 +35,7 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         // Short names stored for images, design types, reviews and trending (also used in the review URL).
-        Relation::morphMap(ProductType::morphMap() + ['user' => User::class]);
+        Relation::morphMap(ProductType::morphMap() + ['user' => User::class, 'design_request' => DesignRequest::class]);
 
         Carbon::macro('local', fn (string $format = 'd M Y, H:i') => $this->copy()->setTimezone(config('vbc.timezone'))->format($format));
 

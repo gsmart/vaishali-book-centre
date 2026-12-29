@@ -1,6 +1,7 @@
 {{-- $only: 'right' prints just the items to the right of the logo. The left list holds
      every item because the theme builds the mobile menu from it; CSS hides the extras. --}}
 @php
+    $studio = App\Enums\Feature::DesignStudio->isListed() ? [['Custom Design Studio', route('design-studio')]] : [];
     $items = [
         ['Home', route('home'), ['home']],
         ['About Us', route('about'), ['about']],
@@ -10,14 +11,16 @@
         ]],
         ['Jewel Pitara', route('boxes.index'), ['boxes.*']],
         App\Enums\Feature::DesignersGallery->isListed()
-            ? ["Designers' Gallery", route('designers.index'), ['designers.*', 'designs.*'], [
+            ? ["Designers' Gallery", route('designers.index'), ['designers.*', 'designs.*', 'design-studio'], [
                 ['Design Showcase', route('designers.index')],
                 ['Design Vault', route('designs.index')],
+                ...$studio,
             ]]
             : ['Jewel Designs', route('designs.index'), ['designs.*']],
         ['Services', route('photography'), ['photography', 'social-media', 'ai', 'videography'], [
             ['Jewel Pitara', route('boxes.index')],
             ['Designs', route('designs.index')],
+            ...(App\Enums\Feature::DesignersGallery->isListed() ? [] : $studio),
             ['Social Media', route('social-media')],
             ...(App\Enums\Feature::AiVideos->isListed() ? [['AI', route('ai')]] : []),
             ['Photography', route('photography')],

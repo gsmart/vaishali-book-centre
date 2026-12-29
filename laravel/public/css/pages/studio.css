@@ -1,0 +1,70 @@
+/* Custom Design Studio: the form and the customer's private page. */
+.vbc-studio { padding-top: 10px; padding-bottom: 80px; }
+.vbc-studio-intro { max-width: 680px; margin: 0 auto 34px; text-align: center; }
+.vbc-studio-intro h2, .vbc-request-status h2 { margin: 0 0 14px; color: #B9785E; font-size: clamp(26px, 3vw, 40px); font-weight: 400; line-height: 1.25; }
+.vbc-studio-intro p { margin: 0; line-height: 1.8; }
+.vbc-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; margin: 0 0 44px; padding: 0; list-style: none; counter-reset: step; }
+.vbc-steps li { counter-increment: step; padding-top: 12px; border-top: 2px solid rgba(185,120,94,.35); line-height: 1.5; }
+.vbc-steps li::before { content: counter(step); display: block; color: #B9785E; font-size: 22px; line-height: 1.2; }
+.vbc-steps strong, .vbc-steps span { display: block; }
+.vbc-steps strong { color: #000; font-weight: 500; }
+.vbc-steps span { font-size: 14px; }
+.vbc-steps.is-progress li { opacity: .55; }
+.vbc-steps.is-progress .done, .vbc-steps.is-progress .now { opacity: 1; border-color: #B9785E; }
+.vbc-steps.is-progress .now { border-top-width: 5px; padding-top: 9px; }
+.vbc-steps.is-progress .done::before { content: "\2713"; }
+.vbc-studio-form { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 22px 20px; padding: 40px; background: #FEF9F3; }
+.vbc-studio-form > .alert, .vbc-studio-designer { grid-column: 1 / -1; margin: 0 !important; }
+.vbc-field { grid-column: span 3; }
+.vbc-field.third { grid-column: span 2; }
+.vbc-field.wide { grid-column: 1 / -1; }
+.vbc-field label { display: block; margin: 0 0 6px; color: #000; font-weight: 500; }
+.vbc-field small { color: #716b67; font-weight: 400; }
+.vbc-studio .vbc-field input:not([type=file]), .vbc-studio .vbc-field select, .vbc-studio .vbc-field textarea { width: 100%; margin: 0; border: 1px solid #b9b0aa; border-radius: 0; background-color: #fff; color: #000; font-size: 16px; }
+.vbc-studio .vbc-field input:not([type=file]), .vbc-studio .vbc-field select { height: 48px; padding: 0 14px; }
+.vbc-studio .vbc-field textarea { height: auto; padding: 12px 14px; line-height: 1.6; }
+.vbc-studio :is(input, select, textarea, button, a):focus-visible { outline: 2px solid #B9785E; outline-offset: 2px; }
+.vbc-studio-designer { display: flex; gap: 14px; align-items: center; line-height: 1.6; }
+.vbc-studio-designer img { width: 64px; height: 64px; object-fit: cover; }
+.vbc-studio-designer a, .vbc-request-part p a { text-decoration: underline; }
+.vbc-note { margin: 14px 0 0; color: #716b67; font-size: 14px; }
+.vbc-studio button.button { border: 0; cursor: pointer; }
+.vbc-studio button.vbc-line-button { padding: 12px 26px; border: 1px solid #B9785E; background: transparent; color: #8f553d; }
+.vbc-studio button.vbc-line-button:hover { background: #B9785E; color: #fff; }
+.vbc-field .vbc-line-button { margin-top: 12px; }
+.vbc-request-status { margin-bottom: 34px; }
+.vbc-request-code { margin: 0 0 6px; color: #716b67; }
+.vbc-request-part { margin-top: 40px; padding-top: 28px; border-top: 1px solid rgba(185,120,94,.28); }
+.vbc-request-part h3 { margin: 0 0 16px; font-size: 26px; }
+.keep-lines, .vbc-message p { white-space: pre-line; overflow-wrap: anywhere; }
+.vbc-facts { margin: 0 0 24px; }
+.vbc-facts div { display: grid; grid-template-columns: 150px 1fr; gap: 16px; padding: 10px 0; border-bottom: 1px solid rgba(185,120,94,.18); }
+.vbc-facts dt { color: #000; font-weight: 500; }
+.vbc-facts dd { margin: 0; overflow-wrap: anywhere; }
+.vbc-check { display: flex; gap: 10px; align-items: flex-start; margin: 16px 0; color: #000; }
+.vbc-check input { flex: none; margin-top: 6px; }
+.vbc-accept .vbc-field { max-width: 360px; }
+.vbc-request-designs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 16px; margin-bottom: 24px; }
+.vbc-request-designs figure { margin: 0; }
+.vbc-request-designs img { display: block; width: 100%; height: auto; background: #F8F0E9; }
+.vbc-request-designs figcaption { padding-top: 6px; color: #716b67; font-size: 14px; }
+.vbc-request-actions > * + * { margin-top: 26px; }
+.vbc-file-list { margin: 0 0 14px; padding: 0; list-style: none; }
+.vbc-file-list li { margin-bottom: 10px; }
+.vbc-message { max-width: 80%; margin: 0 0 14px auto; padding: 12px 16px; background: #f4f1ee; }
+.vbc-message.from-vbc { margin-left: 0; background: #F8E9DF; }
+.vbc-message p { margin: 0; }
+.vbc-message small { color: #5f5955; }
+.vbc-studio .vbc-demo { display: inline-block; padding: 1px 9px; background: #ede4fb; color: #5b2a9d; font: 500 13px/1.7 sans-serif; }
+@media (max-width: 767px) {
+  .vbc-steps { grid-template-columns: 1fr; gap: 10px; }
+  .vbc-steps li { display: grid; grid-template-columns: 34px 1fr; }
+  .vbc-steps li::before { grid-row: span 2; }
+  .vbc-steps.is-progress { grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .vbc-steps.is-progress li { display: block; }
+  .vbc-steps.is-progress li:not(.now) strong { display: none; }
+  .vbc-steps.is-progress .now strong { white-space: nowrap; }
+  .vbc-studio-form { padding: 24px 16px; margin: 0 -5px; }
+  .vbc-field, .vbc-field.third { grid-column: 1 / -1; }
+  .vbc-facts div { grid-template-columns: 1fr; gap: 0; }
+}

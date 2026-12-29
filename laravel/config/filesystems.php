@@ -28,6 +28,10 @@ return [
 
     'uploads' => env('UPLOADS_DISK', 'public'),
 
+    // Files only some people may open, such as customer references and finished designs. On hosts whose
+    // filesystem is wiped on deploy this must be a private bucket.
+    'private' => env('PRIVATE_DISK', 'local'),
+
     /*
     |--------------------------------------------------------------------------
     | Filesystem Disks

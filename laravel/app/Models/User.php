@@ -96,6 +96,11 @@ class User extends Authenticatable
         return $this->hasOne(DesignerProfile::class);
     }
 
+    public function designRequests(): HasMany
+    {
+        return $this->hasMany(DesignRequest::class);
+    }
+
     public function designs(): HasMany
     {
         return $this->hasMany(Design::class, 'designer_id');

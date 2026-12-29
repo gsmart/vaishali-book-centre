@@ -68,6 +68,7 @@ class Accounts
         return match (true) {
             $user->isAdmin() && User::active()->where('role', Role::Admin)->count() <= 1 => 'You are the only owner. Make someone else an owner first.',
             $user->designs()->exists() => 'Your account has designs, so it cannot be deleted here. Please contact us.',
+            $user->designerProfile?->jobs()->exists() => 'Your account has design jobs, so it cannot be deleted here. Please contact us.',
             default => null,
         };
     }

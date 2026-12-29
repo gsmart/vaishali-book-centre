@@ -15,6 +15,7 @@ enum Feature: string
     case Reviews = 'reviews';
     case AiVideos = 'ai_videos';
     case DesignersGallery = 'designers_gallery';
+    case DesignStudio = 'design_studio';
     case Email = 'email';
 
     public function label(): string
@@ -25,6 +26,7 @@ enum Feature: string
             self::Reviews => 'Reviews',
             self::AiVideos => 'AI Brand Videos',
             self::DesignersGallery => "Designers' Gallery",
+            self::DesignStudio => 'Custom Design Studio',
             self::Email => 'Email sending',
         };
     }
@@ -37,6 +39,7 @@ enum Feature: string
             self::Reviews => 'Reviews are shown on product pages and customers can write them.',
             self::AiVideos => 'The AI page under Services.',
             self::DesignersGallery => 'Designer profiles. When off, the menu shows Jewel Designs as before.',
+            self::DesignStudio => 'The form to ask for a custom design. When off, requests already made can still be followed.',
             self::Email => 'When off, emails wait in the Outbox instead of being sent.',
         };
     }
@@ -49,7 +52,7 @@ enum Feature: string
     public function modes(): array
     {
         return match ($this) {
-            self::AiVideos, self::DesignersGallery => FeatureMode::cases(),
+            self::AiVideos, self::DesignersGallery, self::DesignStudio => FeatureMode::cases(),
             default => [FeatureMode::Off, FeatureMode::Live],
         };
     }
@@ -58,7 +61,7 @@ enum Feature: string
     public function defaultMode(): FeatureMode
     {
         return match ($this) {
-            self::DesignersGallery => FeatureMode::Off,
+            self::DesignersGallery, self::DesignStudio => FeatureMode::Off,
             default => FeatureMode::Live,
         };
     }

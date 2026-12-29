@@ -31,6 +31,19 @@
                     <div class="mt-1 text-3xl font-semibold">{{ App\Models\DesignerProfile::where('status', 'waiting')->count() }}</div>
                 </a>
             @endif
+            @if ($user->can('create', App\Models\DesignRequest::class))
+                <a href="{{ route('admin.requests.index', ['unseen' => 1]) }}" class="block bg-white shadow-sm sm:rounded-lg p-6 hover:ring-2 hover:ring-indigo-200">
+                    <div class="text-sm text-gray-500">Design requests with new activity</div>
+                    <div class="mt-1 text-3xl font-semibold">{{ App\Models\DesignRequest::unseen()->count() }}</div>
+                    <div class="mt-1 text-sm text-gray-500">{{ App\Models\DesignRequest::whereNotIn('status', ['delivered', 'cancelled'])->count() }} open</div>
+                </a>
+            @elseif ($profile)
+                <a href="{{ route('admin.requests.index') }}" class="block bg-white shadow-sm sm:rounded-lg p-6 hover:ring-2 hover:ring-indigo-200">
+                    <div class="text-sm text-gray-500">My jobs to work on</div>
+                    <div class="mt-1 text-3xl font-semibold">{{ $profile->jobs()->whereIn('status', ['designing', 'approved'])->count() }}</div>
+                    <div class="mt-1 text-sm text-gray-500">{{ $profile->jobs()->count() }} in total</div>
+                </a>
+            @endif
             @can('viewAny', App\Models\Design::class)
                 @php
                     $designs = App\Models\Design::query()->when(! $user->hasPermission(App\Enums\Permission::Designs), fn ($q) => $q->ownedBy($user));
@@ -87,6 +100,9 @@
                 <div class="sm:col-span-2 lg:col-span-4 bg-white shadow-sm sm:rounded-lg p-6 text-gray-700">
                     <p>Welcome, {{ $user->name }}. Your purchases, downloads and membership will appear here.</p>
                     {{-- TODO(commerce): purchases, download history and membership for jewellers. --}}
+                    @foreach ($user->designRequests()->latest('id')->get() as $designRequest)
+                        <p class="mt-3 flex flex-wrap items-center gap-3"><a class="text-indigo-600 underline" href="{{ $designRequest->trackingUrl() }}">Design request {{ $designRequest->code() }}</a> @include('admin.partials.status-badge', ['status' => $designRequest->status])</p>
+                    @endforeach
                     <p class="mt-3"><a class="text-indigo-600 underline" href="{{ route('boxes.index') }}">Browse jewellery boxes</a></p>
                 </div>
             @endif

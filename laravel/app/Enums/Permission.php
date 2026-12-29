@@ -6,6 +6,7 @@ namespace App\Enums;
 enum Permission: string
 {
     case Enquiries = 'enquiries';
+    case Requests = 'requests';
     case Designs = 'designs';
     case Catalogues = 'catalogues';
     case Boxes = 'boxes';
@@ -16,6 +17,7 @@ enum Permission: string
     {
         return match ($this) {
             self::Enquiries => 'Enquiries',
+            self::Requests => 'Design requests: customers, quotes, payments and delivery',
             self::Designs => 'Designers and designs: edit, approve and reject',
             self::Catalogues => 'Catalogue and design types',
             self::Boxes => 'Boxes and box categories',

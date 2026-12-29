@@ -43,6 +43,8 @@ Run the tests with `php artisan test` (uses in-memory SQLite, no MySQL needed).
 | Catalogue (public) | `/catalogue`, `/catalogue/{slug}` | `Site\CatalogueController` |
 | Reviews (logged in; shown once approved) | POST `/reviews/{design or catalogue}/{id}` | `Site\ReviewController` |
 | Designers' Gallery (public, behind a feature switch) | `/designers`, `/designers/{slug}` | `Site\DesignerController` |
+| Custom Design Studio (public, behind a feature switch) | `/design-studio` | `Site\DesignStudioController` |
+| A customer's design request (secret link) | `/requests/{token}` | `Site\RequestTrackingController` |
 | Jewellery designs (public, approved only) | `/designs`, `/designs/{slug}` | `Site\DesignCatalogueController` |
 | Contact form (public) | `/contact` | `Site\ContactController` (stored as an enquiry without a box) |
 | About, Photography, FAQ (public) | `/about`, `/photography`, `/faq` | `resources/views/site` |
@@ -51,6 +53,7 @@ Run the tests with `php artisan test` (uses in-memory SQLite, no MySQL needed).
 | Admin: catalogue, design types (masters), reviews | `/admin/catalogues`, `/admin/design-types`, `/admin/reviews` | `Admin\CatalogueController`, `Admin\DesignTypeController`, `Admin\ReviewController` |
 | Admin: trending products on the home page | `/admin/trending` | `Admin\TrendingController` |
 | Admin: designer profiles | `/admin/designers` | `Admin\DesignerProfileController`, `Admin\DesignerReviewController` |
+| Admin: design requests, and "My jobs" for designers | `/admin/requests` | `Admin\DesignRequestController`, `Admin\RequestStepController`, `Admin\Request*Controller` |
 | Admin: designs | `/admin/designs` | `Admin\DesignController`, `Admin\DesignReviewController` |
 | Admin: boxes | `/admin/boxes` | `Admin\BoxController` |
 | Admin: categories | `/admin/categories` | `Admin\CategoryController` |
@@ -66,6 +69,10 @@ People: `App\Services\Accounts` creates, changes and suspends accounts and makes
 Designers: every designer account has a profile (`App\Models\DesignerProfile`). Its columns are the working copy and `published` is the approved copy, the only one the public pages read. `App\Services\DesignerProfiles` holds the steps: send, take back, approve, ask for changes, reject, take off the site. A designer's designs are public only while their profile is. Demo designers (`php artisan db:seed --class=DemoDesignersSeeder`) are shown to the team only.
 
 Design and portfolio photos are stored only as small watermarked copies (`App\Support\PreviewImage`). The original is not kept.
+
+Design requests: `App\Services\DesignRequests` holds every step (quote, accept, start, show, changes, approve, release, settle) and checks the current status on a locked row. The customer needs no account: the secret link is their key. Customer and designer never see each other's name, contact details, files or messages; `admin/requests/job.blade.php` is the designer's view. `App\Services\Payments` only writes down money received elsewhere.
+
+Private files (references, designs, final files) are on the disk named in `PRIVATE_DISK` and are only served by controllers. **On Laravel Cloud, connect a private bucket and set `PRIVATE_DISK` before switching the Custom Design Studio on**, because the server's own disk is emptied at every deploy.
 
 Adding a feature: add a case to `App\Enums\Feature`, put `feature:<name>` on its routes and one line in `App\Support\AdminMenu`. The owner then sets it to Off, Coming soon, Test (team only) or Live in Admin > Features. `FEATURES_OFF` on the server always wins. Other settings are read and written with `App\Support\Settings`. Use `App\Models\Activity::record()` for anything the owner may want to look up later.
 
@@ -85,6 +92,7 @@ Public pages share `layouts/site`, `partials/site` and `public/css/site.css`; st
 
 | .env key | Purpose |
 |---|---|
+| `PRIVATE_DISK` | Disk for private files. `local` on a normal server, a private bucket on Laravel Cloud. |
 | `ENQUIRY_NOTIFY_EMAIL` | Where new box enquiries are emailed. Empty = only stored. |
 | `MAIL_*` | Mail account. `MAIL_MAILER=log` sends nothing: emails wait in the Outbox |
 | `FEATURES_OFF` | Kill switch, e.g. `reviews,email` |
