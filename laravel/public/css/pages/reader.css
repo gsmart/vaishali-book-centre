@@ -1,0 +1,25 @@
+/* The online reader fills the screen and has no other site styles. */
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { display: flex; flex-direction: column; height: 100dvh; background: #2b2522; color: #fff; font: 16px/1.5 Lato, system-ui, sans-serif; }
+header, footer { display: flex; flex: none; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 16px; background: #1d1917; }
+h1 { flex: 1; min-width: 0; margin: 0; overflow: hidden; font-size: 17px; font-weight: 500; text-align: center; text-overflow: ellipsis; white-space: nowrap; }
+button, .back, .button { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 16px; border: 1px solid #8d7a70; border-radius: 0; background: transparent; color: #fff; font: inherit; text-decoration: none; cursor: pointer; }
+button:hover:not(:disabled), .back:hover { background: #B9785E; border-color: #B9785E; }
+button:disabled { opacity: .35; cursor: default; }
+:focus-visible { outline: 2px solid #f0c2ad; outline-offset: 2px; }
+.zoom { display: flex; gap: 6px; }
+main { flex: 1; min-height: 0; overflow: auto; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; padding: 12px; outline-offset: -4px; user-select: none; -webkit-user-select: none; }
+main[aria-busy] img { opacity: .5; }
+img { --zoom: 1; display: block; max-width: 100%; max-height: 100%; background: #fff; -webkit-touch-callout: none; }
+main.zoomed { display: block; }
+main.zoomed img { width: calc(100% * var(--zoom)); max-width: none; max-height: none; }
+@media (min-width: 900px) { main.zoomed img { width: calc(50% * var(--zoom)); margin: 0 auto; } }
+#message { max-width: 420px; padding: 24px; text-align: center; }
+[hidden] { display: none !important; }
+input { width: 72px; height: 44px; border: 1px solid #8d7a70; background: #fff; color: #000; font: inherit; text-align: center; }
+#end { position: fixed; inset: auto 0 62px; margin: 0 auto; width: min(440px, calc(100% - 32px)); padding: 24px; background: #FEF9F3; color: #333; text-align: center; }
+#end h2 { margin: 0 0 6px; font-weight: 500; }
+.button { background: #B9785E; border-color: #B9785E; }
+@media (max-width: 480px) { header, footer { padding: 8px 10px; } button, .back { padding: 0 12px; } }
+@media print { body { display: none; } }

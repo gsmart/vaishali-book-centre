@@ -1,0 +1,67 @@
+/* Ported from the inline styles of html/photography.html. */
+/* Match the original Mojuri theme typography: Lato body + Cormorant Garamond headings. */
+.page .vbc-catalogue-intro,
+.page .vbc-catalogue-download-gallery {
+  font-family: Lato, sans-serif;
+}
+.page .vbc-catalogue-intro h1,
+.page .vbc-catalogue-intro h2,
+.page .vbc-catalogue-intro h3,
+.page .vbc-catalogue-download-gallery h1,
+.page .vbc-catalogue-download-gallery h2,
+.page .vbc-catalogue-download-gallery h3 {
+  font-family: "Cormorant Garamond", serif !important;
+  font-weight: 500;
+}
+.page .vbc-catalogue-intro p,
+.page .vbc-catalogue-download-gallery p,
+.page .vbc-catalogue-download-button {
+  font-family: Lato, sans-serif !important;
+}
+
+/* Catalogue intro: simplify mobile layout and center the copy. */
+@media (max-width: 767px) {
+  .vbc-catalogue-intro {
+    padding-top: 48px !important;
+    padding-bottom: 48px !important;
+  }
+  .vbc-catalogue-intro-grid {
+    display: block !important;
+    text-align: center !important;
+  }
+  .vbc-catalogue-intro-copy {
+    width: 100% !important;
+    max-width: 640px !important;
+    margin: 0 auto !important;
+    text-align: center !important;
+  }
+  .vbc-catalogue-intro-copy .vbc-catalogue-kicker,
+  .vbc-catalogue-intro-copy h2,
+  .vbc-catalogue-intro-copy p {
+    text-align: center !important;
+  }
+  .vbc-catalogue-intro-image {
+    display: none !important;
+  }
+}
+
+/* Remove the white card frames and inner padding around catalogue product images. */
+.vbc-catalogue-download-card {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+.vbc-catalogue-image-link {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+}
+.vbc-catalogue-download-button {
+  display: none !important;
+}
+
+.vbc-photography-page .vbc-catalogue-download-gallery { background: transparent !important; }
+.vbc-photography-page .vbc-catalogue-download-card { background: transparent !important; border: 0 !important; padding: 0 !important; }
+.vbc-photography-page .vbc-catalogue-image-link { background: transparent !important; }

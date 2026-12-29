@@ -1,0 +1,257 @@
+/* Ported from the inline styles of html/index2.html. */
+/* Homepage hero: full-bleed editorial slider composition. */
+.vbc-reference-slider {
+  position: relative !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+}
+.vbc-reference-slider .item-content {
+  position: relative !important;
+  height: min(100vh, 760px) !important;
+  min-height: 620px !important;
+  overflow: hidden !important;
+}
+.vbc-reference-slider .content-image,
+.vbc-reference-slider .content-image img {
+  width: 100% !important;
+  height: 100% !important;
+}
+.vbc-reference-slider .content-image img {
+  min-height: 0 !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+  display: block !important;
+}
+.vbc-reference-slider .item-content .item-info {
+  position: absolute !important;
+  top: 50% !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  height: auto !important;
+  display: flex !important;
+  justify-content: flex-start !important;
+  align-items: center !important;
+  text-align: left !important;
+  padding: 0 9.1vw !important;
+  margin: 0 !important;
+  transform: translateY(-50%) !important;
+  box-sizing: border-box !important;
+}
+.vbc-reference-slider .item-info .content {
+  width: min(850px, 62vw) !important;
+  max-width: 850px !important;
+  text-align: left !important;
+}
+.vbc-reference-slider .item-info .subtitle-slider {
+  display: block !important;
+  color: #fff !important;
+  font-family: inherit !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  letter-spacing: 4px !important;
+  line-height: 1.4 !important;
+  text-transform: uppercase !important;
+  margin: 0 0 26px !important;
+}
+.vbc-reference-slider .item-info .title-slider {
+  color: #fff !important;
+  font-family: inherit !important;
+  font-size: clamp(48px, 4.25vw, 82px) !important;
+  font-weight: 400 !important;
+  line-height: 1.08 !important;
+  letter-spacing: -1px !important;
+  text-transform: none !important;
+  max-width: 850px !important;
+  margin: 0 0 38px !important;
+  text-align: left !important;
+}
+.vbc-reference-slider .item-info .title-slider:after {
+  content: "";
+  display: block;
+  width: 90px;
+  height: 1px;
+  background: rgba(255,255,255,.9);
+  margin-top: 38px;
+}
+.vbc-reference-slider .item-info .button-slider {
+  display: none !important;
+}
+/* Circular previous/next controls, positioned at the outer edges. */
+.vbc-reference-slider i.slick-arrow {
+  width: 60px !important;
+  height: 60px !important;
+  line-height: 58px !important;
+  top: 50% !important;
+  margin: 0 !important;
+  transform: translateY(-50%) !important;
+  border: 1px solid rgba(255,255,255,.9) !important;
+  border-radius: 50% !important;
+  color: #fff !important;
+  background: rgba(255,255,255,.08) !important;
+  z-index: 20 !important;
+}
+.vbc-reference-slider i.slick-arrow.fa-angle-left { left: 35px !important; }
+.vbc-reference-slider i.slick-arrow.fa-angle-right { right: 35px !important; }
+.vbc-reference-slider i.slick-arrow:hover {
+  background: rgba(255,255,255,.22) !important;
+  border-color: #fff !important;
+  color: #fff !important;
+}
+/* Progress-style slide indicators at bottom-left. */
+.vbc-reference-slider .slick-dots {
+  position: absolute !important;
+  left: 9.1vw !important;
+  right: auto !important;
+  bottom: 30px !important;
+  width: auto !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+  text-align: left !important;
+  z-index: 20 !important;
+}
+.vbc-reference-slider .slick-dots li {
+  width: 36px !important;
+  height: 4px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.vbc-reference-slider .slick-dots li button {
+  width: 36px !important;
+  height: 4px !important;
+  padding: 0 !important;
+  background: rgba(255,255,255,.45) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  font-size: 0 !important;
+}
+.vbc-reference-slider .slick-dots li.slick-active button {
+  width: 60px !important;
+  background: #fff !important;
+}
+.vbc-reference-slider:after {
+  content: "01  ━━━━━  04";
+  position: absolute;
+  right: 2.2vw;
+  bottom: 30px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  z-index: 20;
+  pointer-events: none;
+}
+@media (max-width: 991px) {
+  .vbc-reference-slider .item-content {
+    height: 72vh !important;
+    min-height: 540px !important;
+  }
+  .vbc-reference-slider .item-info {
+    padding: 0 9vw !important;
+  }
+  .vbc-reference-slider .item-info .content {
+    width: 78vw !important;
+  }
+  .vbc-reference-slider .item-info .subtitle-slider {
+    font-size: 11px !important;
+    letter-spacing: 3px !important;
+    margin-bottom: 18px !important;
+  }
+  .vbc-reference-slider .item-info .title-slider {
+    font-size: clamp(38px, 6vw, 58px) !important;
+    line-height: 1.1 !important;
+    margin-bottom: 24px !important;
+  }
+  .vbc-reference-slider .item-info .title-slider:after {
+    margin-top: 25px;
+  }
+  .vbc-reference-slider i.slick-arrow {
+    width: 46px !important;
+    height: 46px !important;
+    line-height: 44px !important;
+  }
+  .vbc-reference-slider i.slick-arrow.fa-angle-left { left: 16px !important; }
+  .vbc-reference-slider i.slick-arrow.fa-angle-right { right: 16px !important; }
+  .vbc-reference-slider .slick-dots { left: 9vw !important; bottom: 22px !important; gap: 8px !important; }
+  .vbc-reference-slider .slick-dots li,
+  .vbc-reference-slider .slick-dots li button { width: 25px !important; }
+  .vbc-reference-slider .slick-dots li.slick-active button { width: 42px !important; }
+  .vbc-reference-slider:after { bottom: 22px; font-size: 10px; }
+}
+@media (max-width: 575px) {
+  .vbc-reference-slider .item-content {
+    height: 68vh !important;
+    min-height: 500px !important;
+  }
+  .vbc-reference-slider .item-info { padding: 0 8vw !important; }
+  .vbc-reference-slider .item-info .content { width: 84vw !important; }
+  .vbc-reference-slider .item-info .subtitle-slider { font-size: 9px !important; letter-spacing: 2px !important; }
+  .vbc-reference-slider .item-info .title-slider { font-size: clamp(34px, 9vw, 46px) !important; }
+  .vbc-reference-slider i.slick-arrow { display: none !important; }
+  .vbc-reference-slider .slick-dots { left: 8vw !important; }
+  .vbc-reference-slider:after { right: 8vw; }
+}
+
+/* Match homepage header top spacing to the other pages. */
+.site-header.header-v2 .header-desktop { padding: 15px 0 30px !important; }
+
+/* Intro */
+.vbc-home-intro, .vbc-home-features, .vbc-home-trending, .vbc-home-pitara { margin-bottom: 0; }
+.vbc-home-intro { padding-top: 36px; padding-bottom: 54px; text-align: center; }
+.vbc-home-intro h2 { margin: 0 0 12px; font-size: clamp(28px, 3vw, 40px); font-weight: 500; line-height: 1.2; color: #b77c60; }
+.vbc-home-intro p { max-width: 1050px; margin: 0 auto; font-size: 15px; line-height: 1.65; color: #555; }
+
+/* Centred copy beside a photo */
+.vbc-home-copy { display: flex; flex-direction: column; align-items: center; padding: 8px 22px; text-align: center; }
+.vbc-home-copy > span { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: #b77c60; }
+.vbc-home-copy h2 { margin: 0 0 12px; font-size: clamp(32px, 3vw, 42px); font-weight: 500; line-height: 1.18; color: #b77c60; }
+.vbc-home-copy p { margin: 0 0 22px; font-size: 18px; line-height: 1.6; color: #444; }
+.vbc-home-copy .button { padding: 13px 20px; border-color: #c58a70; background: transparent; font-size: 13px; line-height: 1.4; letter-spacing: 1.8px; text-transform: uppercase; color: #b77c60; transition: background-color .28s, color .28s, box-shadow .28s, transform .28s; }
+.vbc-home-copy .button:hover,
+.vbc-home-copy .button:focus-visible { border-color: #b77c60; background: #b77c60; color: #fff; box-shadow: 0 7px 18px rgba(142, 91, 67, .2); transform: translateY(-3px); }
+
+/* Three feature rows; the photo changes side on every second row */
+.vbc-home-features { padding-bottom: 12px; }
+.vbc-home-feature { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: center; }
+.vbc-home-feature + .vbc-home-feature { margin-top: 8px; }
+.vbc-home-feature:nth-child(even) .vbc-home-copy { order: 1; }
+.vbc-home-feature-image { display: block; width: 100%; max-width: 600px; margin: 0 auto; }
+.vbc-home-feature-image img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+
+/* Trending products */
+.vbc-home-trending { padding-top: 34px; padding-bottom: 38px; background: #fbf7f2; }
+.vbc-home-trending h2 { margin: 0 0 26px; font-size: 30px; font-weight: 500; line-height: 1.2; letter-spacing: .3px; text-align: center; text-transform: uppercase; color: #b77c60; }
+.vbc-home-trending-grid { --columns: 4; --gap: 22px; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); }
+.vbc-home-trending-grid a { width: calc((100% - (var(--columns) - 1) * var(--gap)) / var(--columns)); display: flex; flex-direction: column; overflow: hidden; background: #fff; color: #222; transition: transform .25s, box-shadow .25s; }
+.vbc-home-trending-grid a:hover { box-shadow: 0 8px 22px rgba(105, 72, 55, .1); transform: translateY(-4px); }
+.vbc-home-trending-grid img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.vbc-home-trending-grid span { display: flex; flex: 1; align-items: center; justify-content: center; min-height: 58px; padding: 12px 8px; font-size: 14px; font-weight: 700; line-height: 1.25; letter-spacing: .45px; text-align: center; text-transform: uppercase; }
+
+/* The Jewel Pitara */
+.vbc-home-pitara { padding-top: 34px; padding-bottom: 46px; }
+.vbc-home-pitara .section-container { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; align-items: center; max-width: 1200px; margin: 0 auto; }
+.vbc-home-pitara .vbc-home-copy h2 { margin-top: 8px; font-size: clamp(26px, 2.3vw, 34px); }
+.vbc-home-pitara .vbc-home-copy p { font-size: 15px; line-height: 1.55; }
+.vbc-home-pitara-image img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+
+@media (max-width: 767px) {
+  .vbc-home-intro { padding-top: 28px; padding-bottom: 34px; }
+  .vbc-home-intro p { font-size: 13px; }
+  .vbc-home-feature,
+  .vbc-home-pitara .section-container { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .vbc-home-feature + .vbc-home-feature { margin-top: 26px; }
+  .vbc-home-feature .vbc-home-copy { order: 1; padding: 2px 8px 0; }
+  .vbc-home-copy h2 { font-size: 30px; }
+  .vbc-home-copy p { margin-bottom: 14px; font-size: 17px; }
+  .vbc-home-copy .button { padding: 10px 14px; font-size: 11px; }
+  .vbc-home-trending h2 { margin-bottom: 18px; font-size: 24px; }
+  .vbc-home-trending-grid { --columns: 2; --gap: 12px; }
+  .vbc-home-trending-grid span { min-height: 48px; font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vbc-home-copy .button,
+  .vbc-home-trending-grid a { transition: none; }
+}
