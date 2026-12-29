@@ -12,6 +12,25 @@
 
     <div class="py-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            @if ($profile = $user->designerProfile)
+                <a href="{{ route('admin.designers.show', $profile) }}" class="block sm:col-span-2 bg-white shadow-sm sm:rounded-lg p-6 hover:ring-2 hover:ring-indigo-200">
+                    <div class="flex items-center gap-2 text-sm text-gray-500">My profile @include('admin.partials.status-badge', ['status' => $profile->status])</div>
+                    <div class="mt-2 text-gray-800">
+                        {{ match ($profile->status) {
+                            App\Enums\ProfileStatus::Draft => $profile->missing() ? 'Fill in your profile and add photos of your work.' : 'Your profile is ready. Send it for approval.',
+                            App\Enums\ProfileStatus::Waiting => 'We are looking at your profile. You can already prepare designs.',
+                            App\Enums\ProfileStatus::Changes => 'Please make the changes we asked for and send it again.',
+                            App\Enums\ProfileStatus::Approved => 'You can send designs for review.',
+                            App\Enums\ProfileStatus::Rejected => 'We could not accept your profile. Open it to read why.',
+                        } }}
+                    </div>
+                </a>
+            @elseif ($user->hasPermission(App\Enums\Permission::Designs))
+                <a href="{{ route('admin.designers.index', ['status' => 'waiting']) }}" class="block bg-white shadow-sm sm:rounded-lg p-6 hover:ring-2 hover:ring-indigo-200">
+                    <div class="text-sm text-gray-500">Designers waiting</div>
+                    <div class="mt-1 text-3xl font-semibold">{{ App\Models\DesignerProfile::where('status', 'waiting')->count() }}</div>
+                </a>
+            @endif
             @can('viewAny', App\Models\Design::class)
                 @php
                     $designs = App\Models\Design::query()->when(! $user->hasPermission(App\Enums\Permission::Designs), fn ($q) => $q->ownedBy($user));

@@ -19,7 +19,9 @@ class AdminMenu
             'Requests' => [
                 ['Enquiries', 'admin.enquiries.index', Permission::Enquiries],
             ],
-            'Designs' => [
+            'Designers' => [
+                ['My profile', 'admin.designers.index', Role::Designer],
+                ['Profiles', 'admin.designers.index', Permission::Designs],
                 ['My designs', 'admin.designs.index', Role::Designer],
                 ['Designs', 'admin.designs.index', Permission::Designs],
             ],

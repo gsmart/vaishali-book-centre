@@ -14,7 +14,7 @@ class DesignReviewTest extends TestCase
 
     public function test_designer_submits_and_owner_approves(): void
     {
-        $designer = User::factory()->designer()->create();
+        $designer = User::factory()->approvedDesigner()->create();
         $owner = User::factory()->admin()->create();
         $design = Design::factory()->create(['designer_id' => $designer->id]);
 
@@ -29,7 +29,7 @@ class DesignReviewTest extends TestCase
 
     public function test_owner_rejects_with_a_note_and_designer_can_resubmit(): void
     {
-        $designer = User::factory()->designer()->create();
+        $designer = User::factory()->approvedDesigner()->create();
         $owner = User::factory()->admin()->create();
         $design = Design::factory()->status(DesignStatus::Submitted)->create(['designer_id' => $designer->id]);
 
@@ -47,7 +47,7 @@ class DesignReviewTest extends TestCase
 
     public function test_designer_cannot_approve_or_reject_even_their_own_design(): void
     {
-        $designer = User::factory()->designer()->create();
+        $designer = User::factory()->approvedDesigner()->create();
         $design = Design::factory()->status(DesignStatus::Submitted)->create(['designer_id' => $designer->id]);
 
         $this->actingAs($designer)->post("/admin/designs/{$design->id}/approve")->assertForbidden();
@@ -58,7 +58,7 @@ class DesignReviewTest extends TestCase
 
     public function test_designer_cannot_submit_someone_elses_design_or_resubmit_an_approved_one(): void
     {
-        $designer = User::factory()->designer()->create();
+        $designer = User::factory()->approvedDesigner()->create();
         $other = Design::factory()->create();
         $approved = Design::factory()->approved()->create(['designer_id' => $designer->id]);
 

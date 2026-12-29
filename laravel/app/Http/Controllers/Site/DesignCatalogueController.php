@@ -3,9 +3,11 @@
 namespace App\Http\Controllers\Site;
 
 use App\Enums\CategoryType;
+use App\Enums\Feature;
 use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\Design;
+use App\Models\DesignerProfile;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -15,7 +17,7 @@ class DesignCatalogueController extends Controller
     public function index(Request $request): View
     {
         $categories = Category::ofType(CategoryType::Design)->active()->ordered()
-            ->withCount(['designs' => fn ($q) => $q->approved()])
+            ->withCount(['designs' => fn ($q) => $q->published()])
             ->get();
         $category = $categories->firstWhere('slug', $request->query('category'));
         $term = $request->string('q')->trim()->toString();
@@ -27,7 +29,7 @@ class DesignCatalogueController extends Controller
             ->cursorPaginate(12)
             ->withQueryString();
 
-        return view('site.designs.index', compact('designs', 'categories', 'category', 'term'));
+        return view('site.designs.index', compact('designs', 'categories', 'category', 'term') + ['section' => $this->section()]);
     }
 
     public function show(string $slug): View
@@ -41,6 +43,14 @@ class DesignCatalogueController extends Controller
             ->take(4)
             ->get();
 
-        return view('site.designs.show', compact('design', 'related'));
+        return view('site.designs.show', compact('design', 'related') + [
+            'section' => $this->section(),
+            'designer' => Feature::DesignersGallery->isOpen() ? DesignerProfile::visible()->firstWhere('user_id', $design->designer_id)?->publicVersion() : null,
+        ]);
+    }
+
+    private function section(): string
+    {
+        return Feature::DesignersGallery->isListed() ? 'Design Vault' : 'Jewel Designs';
     }
 }

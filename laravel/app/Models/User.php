@@ -14,6 +14,7 @@ use Illuminate\Database\Eloquent\Casts\AsEnumCollection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -26,6 +27,13 @@ class User extends Authenticatable
     use HasFactory, Notifiable;
 
     protected $attributes = ['status' => 'active'];
+
+    protected static function booted(): void
+    {
+        static::saved(fn (User $user) => $user->role === Role::Designer && $user->designerProfile()->firstOrCreate());
+        // Through the model, so its photos are deleted too.
+        static::deleting(fn (User $user) => $user->designerProfile?->delete());
+    }
 
     /**
      * Get the attributes that should be cast.
@@ -80,6 +88,12 @@ class User extends Authenticatable
     public function creator(): BelongsTo
     {
         return $this->belongsTo(self::class, 'created_by');
+    }
+
+    /** Designers only; made together with the account. */
+    public function designerProfile(): HasOne
+    {
+        return $this->hasOne(DesignerProfile::class);
     }
 
     public function designs(): HasMany

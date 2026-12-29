@@ -54,6 +54,9 @@
                         @isset($category)
                             <p class="vbc-box-category"><a href="{{ route('designs.index', ['category' => $category->slug]) }}">{{ $category->fullName() }}</a></p>
                         @endisset
+                        @isset($designer)
+                            <p class="vbc-box-category">Designer: <a href="{{ $designer->url() }}">{{ $designer->publicName() }}</a></p>
+                        @endisset
                         @if ($types->isNotEmpty())
                             <div class="vbc-formats">
                                 <span class="vbc-formats-label">Available formats</span>

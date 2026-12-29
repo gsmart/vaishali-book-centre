@@ -16,7 +16,7 @@ class DesignFactory extends Factory
     public function definition(): array
     {
         return [
-            'designer_id' => User::factory()->designer(),
+            'designer_id' => User::factory()->approvedDesigner(),
             'category_id' => Category::factory()->design(),
             'code' => 'VBC-D-'.fake()->unique()->numberBetween(1000, 99999),
             'title' => ucfirst(fake()->words(3, true)),

@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Site;
 use App\Models\Design;
+use App\Models\DesignerProfile;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -24,6 +25,11 @@ Route::get('/catalogue/{slug}', [Site\CatalogueController::class, 'show'])->name
 
 Route::get('/contact', [Site\ContactController::class, 'show'])->name('contact');
 Route::post('/contact', [Site\ContactController::class, 'store'])->middleware('throttle:5,1')->name('contact.store');
+
+Route::middleware('feature:designers_gallery')->group(function () {
+    Route::get('/designers', [Site\DesignerController::class, 'index'])->name('designers.index');
+    Route::get('/designers/{slug}', [Site\DesignerController::class, 'show'])->name('designers.show');
+});
 
 Route::get('/designs', [Site\DesignCatalogueController::class, 'index'])->name('designs.index');
 Route::get('/designs/{slug}', [Site\DesignCatalogueController::class, 'show'])->name('designs.show');
@@ -86,6 +92,16 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
         Route::post('designs/{design}/submit', [Admin\DesignReviewController::class, 'submit'])->name('designs.submit');
         Route::post('designs/{design}/approve', [Admin\DesignReviewController::class, 'approve'])->name('designs.approve');
         Route::post('designs/{design}/reject', [Admin\DesignReviewController::class, 'reject'])->name('designs.reject');
+    });
+
+    // The same people; App\Policies\DesignerProfilePolicy decides who may do what.
+    Route::middleware('can:viewAny,'.DesignerProfile::class)->group(function () {
+        Route::resource('designers', Admin\DesignerProfileController::class)->only(['index', 'show', 'edit', 'update']);
+        Route::post('designers/{designer}/submit', [Admin\DesignerReviewController::class, 'submit'])->name('designers.submit');
+        Route::post('designers/{designer}/withdraw', [Admin\DesignerReviewController::class, 'withdraw'])->name('designers.withdraw');
+        Route::post('designers/{designer}/approve', [Admin\DesignerReviewController::class, 'approve'])->name('designers.approve');
+        Route::post('designers/{designer}/send-back', [Admin\DesignerReviewController::class, 'sendBack'])->name('designers.send-back');
+        Route::post('designers/{designer}/unpublish', [Admin\DesignerReviewController::class, 'unpublish'])->name('designers.unpublish');
     });
 
     Route::middleware('permission:catalogues')->group(function () {

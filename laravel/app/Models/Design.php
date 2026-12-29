@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Contracts\Product;
 use App\Enums\DesignStatus;
+use App\Enums\Role;
 use App\Models\Concerns\HasCategory;
 use App\Models\Concerns\IsProduct;
 use Database\Factories\DesignFactory;
@@ -57,10 +58,14 @@ class Design extends Model implements Product
         $query->where('status', DesignStatus::Approved);
     }
 
-    /** Visible on the public site: approved and in an active category. */
+    /** Visible on the public site: approved, in an active category, and by VBC or a designer who is on the site. */
     public function scopePublished(Builder $query): void
     {
-        $query->approved()->whereHas('category', fn ($q) => $q->active());
+        $query->approved()
+            ->whereHas('category', fn (Builder $q) => $q->active())
+            ->whereHas('designer', fn (Builder $q) => $q->where(fn (Builder $q) => $q
+                ->where('role', '!=', Role::Designer)
+                ->orWhereHas('designerProfile', fn (Builder $q) => $q->visible())));
     }
 
     public function url(): string

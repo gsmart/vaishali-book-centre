@@ -11,7 +11,7 @@ use App\Models\User;
 /**
  * Owner and staff with the Designs area: everything, including approve/reject.
  * Designer: only their own designs, edit only while draft or rejected,
- * can submit for review, can never approve.
+ * can submit for review once their profile is approved, can never approve.
  * Everyone else: no access to the design admin.
  */
 class DesignPolicy
@@ -52,7 +52,7 @@ class DesignPolicy
 
     public function submit(User $user, Design $design): bool
     {
-        return $this->owns($user, $design) && $design->status->editableByDesigner();
+        return $this->owns($user, $design) && $design->status->editableByDesigner() && (bool) $user->designerProfile?->isPublished();
     }
 
     public function review(User $user, Design $design): bool

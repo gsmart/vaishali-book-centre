@@ -458,3 +458,14 @@
   #site-header .header-desktop .site-navigation > nav > ul { gap: 16px !important; }
   .header-desktop .site-navigation .menu > li.level-0 > a, .header-desktop .site-navigation .menu > li.level-0 > a .menu-item-text { font-size: 12px !important; letter-spacing: 0.8px !important; }
 }
+/* The longer right-hand menu may take more than half, so the logo moves a little instead of the
+   last item running into the account button. */
+@media (min-width: 992px) {
+  #site-header .header-desktop .site-navigation.right { min-width: max-content !important; }
+}
+@media (min-width: 992px) and (max-width: 1199px) {
+  #site-header .header-desktop .header-center { padding-right: 56px !important; }
+}
+@media (min-width: 1400px) and (max-width: 1699px) {
+  #site-header .header-desktop .header-center { padding-left: 60px !important; padding-right: 60px !important; }
+}

@@ -24,7 +24,7 @@ class ProductSaver
 
         if ($cover) {
             $oldCover = $product->{$type->coverColumn()};
-            $product->{$type->coverColumn()} = Uploads::store($cover, $type->folder());
+            $product->{$type->coverColumn()} = $this->store($cover, $type);
         }
 
         DB::transaction(function () use ($product, $type, $images, $designTypes) {
@@ -35,7 +35,7 @@ class ProductSaver
             }
 
             foreach ($images as $image) {
-                $product->images()->create(['path' => Uploads::store($image, $type->folder())]);
+                $product->images()->create(['path' => $this->store($image, $type)]);
             }
         });
 
@@ -44,6 +44,11 @@ class ProductSaver
             $product->images()->whereKey($removeImages)->get()->each->delete();
         }
         Uploads::delete($oldCover);
+    }
+
+    private function store(UploadedFile $file, ProductType $type): string
+    {
+        return $type === ProductType::Design ? Uploads::storePreview($file, $type->folder()) : Uploads::store($file, $type->folder());
     }
 
     private function saveWithCode(Product&Model $product, ProductType $type): void

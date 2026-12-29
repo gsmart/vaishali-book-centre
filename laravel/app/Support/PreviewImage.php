@@ -1,0 +1,98 @@
+<?php
+
+namespace App\Support;
+
+use GdImage;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Validation\ValidationException;
+
+/**
+ * Turns a design photo into what visitors may see: small, with the VBC mark repeated across it.
+ * The original is not kept, so there is no clean copy to find.
+ */
+class PreviewImage
+{
+    private const MAX_SIDE = 1000;
+
+    private const MAX_PIXELS = 30_000_000;
+
+    /** @return string the preview as WebP */
+    public static function make(UploadedFile $file): string
+    {
+        [$width, $height] = @getimagesize($file->getRealPath()) ?: [0, 0];
+
+        if ($width * $height > self::MAX_PIXELS) {
+            throw ValidationException::withMessages(['preview_image' => 'This photo is too large. Please use one under 30 megapixels.']);
+        }
+
+        $image = $width ? @imagecreatefromstring($file->getContent()) : false;
+
+        if (! $image) {
+            throw ValidationException::withMessages(['preview_image' => 'This photo could not be read. Please save it as JPG or PNG and try again.']);
+        }
+
+        $image = self::shrink(self::upright($image, $file));
+        self::mark($image);
+
+        ob_start();
+        imagewebp($image, null, 80);
+
+        return (string) ob_get_clean();
+    }
+
+    /** Phones store photos sideways with a note on how to turn them. */
+    private static function upright(GdImage $image, UploadedFile $file): GdImage
+    {
+        $orientation = function_exists('exif_read_data') ? (@exif_read_data($file->getRealPath())['Orientation'] ?? 1) : 1;
+        $angle = [3 => 180, 6 => -90, 8 => 90][$orientation] ?? 0;
+
+        return $angle ? imagerotate($image, $angle, 0) : $image;
+    }
+
+    private static function shrink(GdImage $image): GdImage
+    {
+        $scale = min(1, self::MAX_SIDE / max(imagesx($image), imagesy($image)));
+        $width = max(1, (int) round(imagesx($image) * $scale));
+        $height = max(1, (int) round(imagesy($image) * $scale));
+
+        $small = imagecreatetruecolor($width, $height);
+        imagefill($small, 0, 0, imagecolorallocate($small, 255, 255, 255)); // behind transparent PNGs
+        imagecopyresampled($small, $image, 0, 0, 0, 0, $width, $height, imagesx($image), imagesy($image));
+
+        return $small;
+    }
+
+    private static function mark(GdImage $image): void
+    {
+        $width = max(24, (int) round(max(imagesx($image), imagesy($image)) / 4));
+        $dark = self::logo($width, 0x33, 0.30);
+        $light = self::logo($width, 0xFF, 0.45);
+        $height = imagesy($light);
+        $shift = max(1, intdiv($width, 120));
+
+        // Dark and light together, so it shows on any background. Every second row is moved half a step.
+        for ($row = 0, $y = -intdiv($height, 3); $y < imagesy($image); $row++, $y += (int) round($height * 1.35)) {
+            for ($x = $row % 2 ? -intdiv($width, 2) : intdiv($width, 6); $x < imagesx($image); $x += (int) round($width * 1.35)) {
+                imagecopy($image, $dark, $x + $shift, $y + $shift, 0, 0, $width, $height);
+                imagecopy($image, $light, $x, $y, 0, 0, $width, $height);
+            }
+        }
+    }
+
+    /** The logo in one grey tone and partly see-through. */
+    private static function logo(int $width, int $grey, float $opacity): GdImage
+    {
+        $source = imagecreatefrompng(public_path('images/vbc-logo.png'));
+        $logo = imagescale($source, $width);
+        imagealphablending($logo, false);
+
+        for ($x = 0; $x < imagesx($logo); $x++) {
+            for ($y = 0; $y < imagesy($logo); $y++) {
+                $alpha = (imagecolorat($logo, $x, $y) >> 24) & 0x7F; // 0 solid, 127 see-through
+                imagesetpixel($logo, $x, $y, imagecolorallocatealpha($logo, $grey, $grey, $grey, 127 - (int) round((127 - $alpha) * $opacity)));
+            }
+        }
+
+        return $logo;
+    }
+}

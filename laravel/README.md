@@ -42,6 +42,7 @@ Run the tests with `php artisan test` (uses in-memory SQLite, no MySQL needed).
 | Home (public) | `/` | `Site\PageController` |
 | Catalogue (public) | `/catalogue`, `/catalogue/{slug}` | `Site\CatalogueController` |
 | Reviews (logged in; shown once approved) | POST `/reviews/{design or catalogue}/{id}` | `Site\ReviewController` |
+| Designers' Gallery (public, behind a feature switch) | `/designers`, `/designers/{slug}` | `Site\DesignerController` |
 | Jewellery designs (public, approved only) | `/designs`, `/designs/{slug}` | `Site\DesignCatalogueController` |
 | Contact form (public) | `/contact` | `Site\ContactController` (stored as an enquiry without a box) |
 | About, Photography, FAQ (public) | `/about`, `/photography`, `/faq` | `resources/views/site` |
@@ -49,6 +50,7 @@ Run the tests with `php artisan test` (uses in-memory SQLite, no MySQL needed).
 | Box enquiry form (public) | POST `/boxes/{slug}/enquiry` | `Site\EnquiryController`, `App\Mail\EnquiryReceived` |
 | Admin: catalogue, design types (masters), reviews | `/admin/catalogues`, `/admin/design-types`, `/admin/reviews` | `Admin\CatalogueController`, `Admin\DesignTypeController`, `Admin\ReviewController` |
 | Admin: trending products on the home page | `/admin/trending` | `Admin\TrendingController` |
+| Admin: designer profiles | `/admin/designers` | `Admin\DesignerProfileController`, `Admin\DesignerReviewController` |
 | Admin: designs | `/admin/designs` | `Admin\DesignController`, `Admin\DesignReviewController` |
 | Admin: boxes | `/admin/boxes` | `Admin\BoxController` |
 | Admin: categories | `/admin/categories` | `Admin\CategoryController` |
@@ -60,6 +62,10 @@ Run the tests with `php artisan test` (uses in-memory SQLite, no MySQL needed).
 There are four kinds of account (`App\Enums\Role`): owner, staff, designer and jeweller (customer). Staff see only the areas the owner ticks (`App\Enums\Permission`, `users.permissions`). The `permission:` and `role:` middleware guard whole sections; the policies check every record, for example a designer can only see and edit their own designs, only while they are draft or rejected, and can never approve.
 
 People: `App\Services\Accounts` creates, changes and suspends accounts and makes password links (3 days, `invitations` broker). Nobody sets a password for someone else. Suspended accounts are logged out by `EnsureAccountIsActive`.
+
+Designers: every designer account has a profile (`App\Models\DesignerProfile`). Its columns are the working copy and `published` is the approved copy, the only one the public pages read. `App\Services\DesignerProfiles` holds the steps: send, take back, approve, ask for changes, reject, take off the site. A designer's designs are public only while their profile is. Demo designers (`php artisan db:seed --class=DemoDesignersSeeder`) are shown to the team only.
+
+Design and portfolio photos are stored only as small watermarked copies (`App\Support\PreviewImage`). The original is not kept.
 
 Adding a feature: add a case to `App\Enums\Feature`, put `feature:<name>` on its routes and one line in `App\Support\AdminMenu`. The owner then sets it to Off, Coming soon, Test (team only) or Live in Admin > Features. `FEATURES_OFF` on the server always wins. Other settings are read and written with `App\Support\Settings`. Use `App\Models\Activity::record()` for anything the owner may want to look up later.
 

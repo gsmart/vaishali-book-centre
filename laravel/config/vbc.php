@@ -8,6 +8,13 @@ return [
     // Dates are stored in UTC and shown in this time zone (->local() on any date).
     'timezone' => 'Asia/Kolkata',
 
+    // Choices on designer profiles and filters of the Design Showcase. Keep the short names once in use.
+    'designer_skills' => ['sketching' => 'Hand sketching', 'cad' => 'CAD', 'rendering' => 'Rendering'],
+    'design_styles' => [
+        'bridal' => 'Bridal', 'traditional' => 'Traditional', 'temple' => 'Temple', 'polki' => 'Kundan and Polki',
+        'contemporary' => 'Contemporary', 'minimal' => 'Minimal', 'antique' => 'Antique',
+    ],
+
     // Shown on the contact page and in the footer.
     'phone' => '074001 34035',
     'address' => 'Shop No. 5, Bullion House, 115/121, Mumbadevi Road, next to Sharda Restaurant, Mumbadevi Area, Pydhonie, Bhuleshwar, Mumbai, Maharashtra 400003',

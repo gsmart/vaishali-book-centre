@@ -23,7 +23,11 @@
                                     <ul>
                                         <li><a href="{{ route('catalogue.index') }}">Catalogue</a></li>
                                         <li><a href="{{ route('boxes.index') }}">Jewel Pitara</a></li>
-                                        <li><a href="{{ route('designs.index') }}">Jewel Designs</a></li>
+                                        @if (App\Enums\Feature::DesignersGallery->isListed())
+                                            <li><a href="{{ route('designers.index') }}">Designers' Gallery</a></li>
+                                        @else
+                                            <li><a href="{{ route('designs.index') }}">Jewel Designs</a></li>
+                                        @endif
                                         <li><a href="{{ route('photography') }}">Photography</a></li>
                                     </ul>
                                 </div>

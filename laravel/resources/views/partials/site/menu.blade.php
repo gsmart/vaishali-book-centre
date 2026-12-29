@@ -9,7 +9,12 @@
             ['Archive', route('archive')],
         ]],
         ['Jewel Pitara', route('boxes.index'), ['boxes.*']],
-        ['Jewel Designs', route('designs.index'), ['designs.*']],
+        App\Enums\Feature::DesignersGallery->isListed()
+            ? ["Designers' Gallery", route('designers.index'), ['designers.*', 'designs.*'], [
+                ['Design Showcase', route('designers.index')],
+                ['Design Vault', route('designs.index')],
+            ]]
+            : ['Jewel Designs', route('designs.index'), ['designs.*']],
         ['Services', route('photography'), ['photography', 'social-media', 'ai', 'videography'], [
             ['Jewel Pitara', route('boxes.index')],
             ['Designs', route('designs.index')],

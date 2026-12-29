@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Enums\Permission;
+use App\Enums\ProfileStatus;
 use App\Enums\Role;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -54,6 +55,18 @@ class UserFactory extends Factory
     public function designer(): static
     {
         return $this->state(fn () => ['role' => Role::Designer]);
+    }
+
+    /** A designer with a profile that is on the site. */
+    public function approvedDesigner(): static
+    {
+        return $this->designer()->afterCreating(function (User $user) {
+            $profile = $user->designerProfile()->first()->fill(DesignerProfileFactory::content());
+            $profile->forceFill([
+                'status' => ProfileStatus::Approved, 'consented_at' => now(),
+                'published' => $profile->content(), 'published_at' => now(),
+            ])->save();
+        });
     }
 
     public function staff(Permission ...$permissions): static

@@ -88,6 +88,9 @@
                 @if ($user->exists)
                     <div class="space-y-6 text-sm">
                         <section class="bg-white shadow-sm rounded-lg p-6 space-y-4">
+                            @if ($user->designerProfile && auth()->user()->can('view', $user->designerProfile))
+                                <a class="block text-indigo-600 hover:underline" href="{{ route('admin.designers.show', $user->designerProfile) }}">Designer profile: {{ $user->designerProfile->status->label() }}</a>
+                            @endif
                             <dl class="space-y-2">
                                 <div class="flex justify-between"><dt class="text-gray-500">Status</dt><dd>@include('admin.partials.status-badge', ['status' => $user->status])</dd></div>
                                 <div class="flex justify-between"><dt class="text-gray-500">Created</dt><dd>{{ $user->created_at->local('d M Y') }}{{ $user->creator ? ' by '.$user->creator->name : '' }}</dd></div>

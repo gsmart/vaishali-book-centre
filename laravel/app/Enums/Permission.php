@@ -16,7 +16,7 @@ enum Permission: string
     {
         return match ($this) {
             self::Enquiries => 'Enquiries',
-            self::Designs => 'Designs: edit, approve and reject',
+            self::Designs => 'Designers and designs: edit, approve and reject',
             self::Catalogues => 'Catalogue and design types',
             self::Boxes => 'Boxes and box categories',
             self::Website => 'Trending products and reviews',

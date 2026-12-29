@@ -7,6 +7,7 @@ use App\Enums\DesignStatus;
 use App\Enums\Permission;
 use App\Http\Requests\Admin\Concerns\ProductRules;
 use App\Models\Design;
+use App\Rules\NoContactDetails;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -27,7 +28,15 @@ class DesignRequest extends FormRequest
     {
         $design = $this->route('design');
 
-        return $this->productRules() + [
+        $rules = $this->productRules();
+
+        if (! $this->user()->isTeam()) {
+            foreach (['title', 'description', 'specifications'] as $field) {
+                $rules[$field][] = new NoContactDetails;
+            }
+        }
+
+        return $rules + [
             'category_id' => ['required', 'integer', Rule::exists('categories', 'id')->where('type', CategoryType::Design->value)],
             'code' => ['nullable', 'string', 'max:40', 'alpha_dash', Rule::unique('designs', 'code')->ignore($design)],
             'price' => ['required', 'decimal:0,2', 'min:0', 'max:1000000'],

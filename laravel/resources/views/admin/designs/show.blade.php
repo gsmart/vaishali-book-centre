@@ -59,6 +59,10 @@
                     </form>
                 @endcan
 
+                @if (auth()->id() === $design->designer_id && $design->status->editableByDesigner() && $design->designer->designerProfile?->isPublished() === false)
+                    <p>You can send designs for review once <a class="text-indigo-600 underline" href="{{ route('admin.designers.index') }}">your profile</a> is approved.</p>
+                @endif
+
                 @can('review', $design)
                     @if ($design->status !== App\Enums\DesignStatus::Approved)
                         <form method="POST" action="{{ route('admin.designs.approve', $design) }}">

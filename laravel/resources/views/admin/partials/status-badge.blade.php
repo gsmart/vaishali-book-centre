@@ -8,6 +8,7 @@
         'contacted' => 'bg-blue-100 text-blue-800',
         'active' => 'bg-green-100 text-green-800',
         'suspended' => 'bg-red-100 text-red-800',
+        'changes' => 'bg-orange-100 text-orange-800',
         'waiting' => 'bg-amber-100 text-amber-800',
         'sent' => 'bg-green-100 text-green-800',
         'failed' => 'bg-red-100 text-red-800',
