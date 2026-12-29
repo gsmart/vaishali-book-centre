@@ -11,8 +11,9 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [Site\PageController::class, 'home'])->name('home');
 Route::view('/about', 'site.about')->name('about');
 Route::view('/photography', 'site.photography')->name('photography');
+Route::view('/ai', 'site.ai')->name('ai');
 // Menu pages that have no content yet. Give each its own view when the content arrives.
-foreach (['archive' => 'Archive', 'social-media' => 'Social Media', 'ai' => 'AI', 'videography' => 'Videography', 'subscription' => 'Subscription'] as $slug => $title) {
+foreach (['archive' => 'Archive', 'social-media' => 'Social Media', 'videography' => 'Videography', 'subscription' => 'Subscription'] as $slug => $title) {
     Route::view("/{$slug}", 'site.coming-soon', ['title' => $title])->name($slug);
 }
 
@@ -40,7 +41,7 @@ Route::post('/boxes/{box:slug}/enquiry', [Site\EnquiryController::class, 'store'
 // Addresses of the static pages in ../html, so links written for them keep working.
 foreach ([
     'index' => '/', 'index2' => '/', 'page-about' => '/about', 'page-contact' => '/contact', 'page-faq' => '/faq',
-    'photography' => '/photography', 'services' => '/photography', 'subscription' => '/subscription',
+    'photography' => '/photography', 'ai-brand-videos' => '/ai', 'services' => '/photography', 'subscription' => '/subscription',
     'jewellery-catalogue-publishing' => '/catalogue', 'catalogue-1' => '/catalogue/catalogue-1',
     'jewellery-packaging-boxes' => '/boxes', 'fine-jewellery' => '/designs', 'shop-grid-left' => '/designs', 'shop-details' => '/designs',
     'page-login' => '/login', 'page-forgot-password' => '/forgot-password', 'page-my-account' => '/dashboard',

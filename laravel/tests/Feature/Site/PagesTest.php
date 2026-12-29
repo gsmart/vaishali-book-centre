@@ -22,7 +22,7 @@ class PagesTest extends TestCase
     public static function pages(): array
     {
         return [
-            'home' => ['/', 'Creating Impressions That Last'],
+            'home' => ['/', 'Where Jewellery Heritage Meets Digital Possibility.'],
             'about' => ['/about', 'The Journey Behind The Jewel Pitara'],
             'catalogue' => ['/catalogue', 'Explore Our Jewellery Catalogue'],
             'catalogue detail' => ['/catalogue/catalogue-9', 'Catalogue 9'],
@@ -32,7 +32,7 @@ class PagesTest extends TestCase
             'contact' => ['/contact', 'Send Us Your Questions!'],
             'archive' => ['/archive', 'coming soon'],
             'social media' => ['/social-media', 'coming soon'],
-            'ai' => ['/ai', 'coming soon'],
+            'ai' => ['/ai', 'Choose Your Creative Plan'],
             'videography' => ['/videography', 'coming soon'],
             'subscription' => ['/subscription', 'coming soon'],
             'faq' => ['/faq', 'When do I receive my order?'],
@@ -48,7 +48,7 @@ class PagesTest extends TestCase
 
     public function test_every_stylesheet_and_script_address_changes_with_its_content(): void
     {
-        foreach (['/', '/about', '/photography', '/catalogue', '/designs', '/boxes', '/nothing-here'] as $url) {
+        foreach (['/', '/about', '/photography', '/ai', '/catalogue', '/designs', '/boxes', '/nothing-here'] as $url) {
             preg_match_all('#(?:href|src)="([^"]+\.(?:css|js)[^"]*)"#', $this->get($url)->getContent(), $links);
             $this->assertNotEmpty($links[1]);
             foreach ($links[1] as $link) {
@@ -79,6 +79,7 @@ class PagesTest extends TestCase
         $this->get('/page-about.html')->assertRedirect('/about');
         $this->get('/jewellery-packaging-boxes.html')->assertRedirect('/boxes');
         $this->get('/fine-jewellery.html')->assertRedirect('/designs');
+        $this->get('/ai-brand-videos.html')->assertRedirect('/ai');
     }
 
     public function test_home_shows_public_items_only(): void
@@ -89,8 +90,28 @@ class PagesTest extends TestCase
         Box::factory()->create(['name' => 'Velvet box']);
         Box::factory()->inactive()->create(['name' => 'Retired box']);
 
-        $this->get('/')->assertSee('Lotus choker')->assertSee('Velvet box')->assertSee('Top Categories')
+        $this->get('/')->assertSee('Lotus choker')->assertSee('Velvet box')
             ->assertDontSee('Unreviewed ring')->assertDontSee('Retired box');
+    }
+
+    public function test_home_trending_mixes_product_types_and_stops_at_four(): void
+    {
+        $category = Category::factory()->design()->create();
+        Design::factory()->approved()->count(6)->create(['category_id' => $category->id]);
+        Box::factory()->count(6)->create();
+
+        $trending = $this->get('/')->viewData('trending')->pluck('url');
+        $this->assertCount(4, $trending);
+        foreach (['/designs/', '/boxes/', '/catalogue/'] as $type) {
+            $this->assertTrue($trending->contains(fn (string $url) => str_contains($url, $type)), $type);
+        }
+    }
+
+    public function test_ai_plan_buttons_name_the_plan_in_the_contact_form(): void
+    {
+        preg_match_all('#href="([^"]+about=[^"]+)"#', $this->get('/ai')->getContent(), $links);
+        $this->assertCount(5, $links[1]);
+        $this->get(html_entity_decode($links[1][0]))->assertSee('AI Brand Videos, The Spark (₹15,000 / month)');
     }
 
     public function test_only_approved_designs_in_active_categories_are_public(): void

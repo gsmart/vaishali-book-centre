@@ -60,7 +60,7 @@ Designs and catalogues share their images, design types, reviews, detail page (`
 
 The login and register popup is `partials/site/account-popup`, opened from the button at the top right; `/login` and `/register` still work on their own.
 
-Public pages share `layouts/site`, `partials/site` and `public/css/site.css`; styles for a single page are in `public/css/pages`. They come from these files in `../html`: `index2` (home), `page-about`, `jewellery-catalogue-publishing`, `catalogue-1`, `jewellery-packaging-boxes`, `photography`, `shop-grid-left` and `shop-details` (designs), `page-contact`, `page-faq`, `page-404`. Old `*.html` addresses redirect to the new ones (`routes/web.php`). When the frontend team changes one of these files, update the matching view and run `php artisan theme:publish` again.
+Public pages share `layouts/site`, `partials/site` and `public/css/site.css`; styles for a single page are in `public/css/pages`. They come from these files in `../html`: `index2` (home), `page-about`, `jewellery-catalogue-publishing`, `catalogue-1`, `jewellery-packaging-boxes`, `photography`, `ai-brand-videos`, `shop-grid-left` and `shop-details` (designs), `page-contact`, `page-faq`, `page-404`. Old `*.html` addresses redirect to the new ones (`routes/web.php`). When the frontend team changes one of these files, update the matching view and run `php artisan theme:publish` again.
 
 ## Settings
 
@@ -82,6 +82,6 @@ Public pages share `layouts/site`, `partials/site` and `public/css/site.css`; st
 - Original design files on private storage, checkout, verified payments, protected downloads
 - Memberships, commissions, payouts and reports
 - Enquiry CSV export, SMS alerts, designer review emails
-- Content for Archive, Social Media, AI, Videography and Subscription (`site/coming-soon` for now)
-- Client testimonials on the home page (the design only has placeholder quotes)
+- Content for Archive, Social Media, Videography and Subscription (`site/coming-soon` for now)
+- AI page: the two banner photos (`ai-brand-videos-model.webp`, `ai_campaign_edit.webp` in `html/media/banner`), the films, and quarterly and yearly prices
 - Real FAQ answers (`/faq` has theme text, is not linked and is marked noindex)
