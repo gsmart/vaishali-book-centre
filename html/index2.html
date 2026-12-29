@@ -889,7 +889,7 @@ section.vbc-about-intro-bg .section-column {
 <div class="item-info horizontal-start vertical-middle text-left">
 <div class="content">
 <div class="subtitle-slider">VAISHALI BOOK CENTRE</div>
-<h2 class="title-slider">Elegance in Every Detail</h2>
+<h2 class="title-slider">The Jewel Pitara</h2>
 <a class="button button-slider button-black" href="shop-grid-left.html">SHOP NOW</a>
 </div>
 </div>
@@ -1556,5 +1556,77 @@ section.vbc-about-intro-bg .section-column {
  .vbc-home-feature-image img{width:100%!important;height:100%!important;object-fit:contain!important;}
 }
 </style>
+
+<style id="vbc-home-feature-mobile-image-title-line">
+@media (max-width: 767px) {
+  .vbc-home-highlights .vbc-home-feature {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+    margin: 0 0 26px !important;
+  }
+  .vbc-home-highlights .vbc-home-feature .vbc-home-feature-image {
+    order: 1 !important;
+    width: 100% !important;
+    max-width: 600px !important;
+    height: auto !important;
+    aspect-ratio: 1 / 1 !important;
+    margin: 0 auto !important;
+  }
+  .vbc-home-highlights .vbc-home-feature .vbc-home-feature-copy {
+    order: 2 !important;
+    width: 100% !important;
+    padding: 2px 8px 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+  }
+  .vbc-home-highlights .vbc-home-feature .vbc-home-feature-copy h2 {
+    margin: 0 0 5px !important;
+    text-align: center !important;
+  }
+  .vbc-home-highlights .vbc-home-feature .vbc-home-feature-copy p {
+    margin: 0 !important;
+    text-align: center !important;
+  }
+  .vbc-home-highlights .vbc-home-feature .vbc-home-feature-copy .button {
+    display: none !important;
+  }
+}
+</style>
+
+
+<style id="vbc-home-mobile-intro-and-pitara-image-edge-fix">
+@media (max-width: 767px) {
+  /* Slightly reduce the long homepage introduction paragraph on mobile. */
+  .vbc-home-intro .vbc-home-intro-inner > p {
+    font-size: 13px !important;
+  }
+  /* Let the first feature image fill the same full square area as the other two. */
+  .vbc-home-highlights .vbc-home-feature:first-child .vbc-home-feature-image {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    aspect-ratio: 1 / 1 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    overflow: hidden !important;
+  }
+  .vbc-home-highlights .vbc-home-feature:first-child .vbc-home-feature-image img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    aspect-ratio: 1 / 1 !important;
+    object-fit: cover !important;
+    object-position: center !important;
+  }
+}
+</style>
+
 </body>
 </html>
