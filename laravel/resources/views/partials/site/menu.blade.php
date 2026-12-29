@@ -14,7 +14,7 @@
             ['Jewel Pitara', route('boxes.index')],
             ['Designs', route('designs.index')],
             ['Social Media', route('social-media')],
-            ['AI', route('ai')],
+            ...(App\Enums\Feature::AiVideos->isListed() ? [['AI', route('ai')]] : []),
             ['Photography', route('photography')],
             ['Videography', route('videography')],
         ]],

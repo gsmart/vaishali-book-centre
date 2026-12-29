@@ -23,8 +23,12 @@ class RegisteredUserController extends Controller
     /**
      * Display the registration view.
      */
-    public function create(): View
+    public function create(): View|RedirectResponse
     {
+        if (! Role::selfRegistrable()) {
+            return redirect()->route('login')->with('status', 'Registration is closed right now. Please call '.config('vbc.phone').'.');
+        }
+
         return view('auth.register');
     }
 
@@ -35,19 +39,20 @@ class RegisteredUserController extends Controller
      */
     public function store(Request $request): RedirectResponse|JsonResponse
     {
+        $request->merge(['role' => $request->input('role') ?: Role::Jeweller->value]);
         $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
-            // Only jeweller or designer can be chosen here; anything else is rejected.
-            'role' => ['nullable', Rule::enum(Role::class)->only(Role::selfRegistrable())],
+            // Only the kinds open for registration. Not Rule::enum()->only(): with an empty list that allows every role.
+            'role' => ['required', Rule::in(array_column(Role::selfRegistrable(), 'value'))],
         ]);
 
         $user = User::create([
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
-            'role' => $request->enum('role', Role::class) ?? Role::Jeweller,
+            'role' => $request->enum('role', Role::class),
         ]);
 
         event(new Registered($user));

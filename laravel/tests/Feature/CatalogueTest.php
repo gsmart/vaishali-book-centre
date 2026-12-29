@@ -85,7 +85,7 @@ class CatalogueTest extends TestCase
     public function test_only_the_owner_reaches_catalogues_masters_and_reviews(): void
     {
         foreach (['/admin/catalogues', '/admin/design-types', '/admin/reviews'] as $url) {
-            foreach (['designer', 'box_manager', 'jeweller'] as $role) {
+            foreach (['designer', 'staff', 'jeweller'] as $role) {
                 $this->actingAs(User::factory()->create(['role' => $role]))->get($url)->assertForbidden();
             }
             $this->actingAs($this->owner())->get($url)->assertOk();

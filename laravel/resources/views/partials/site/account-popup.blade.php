@@ -15,6 +15,7 @@
                 <button type="submit" class="vbc-account-link">Log out</button>
             </form>
         @else
+            @php $registrable = App\Enums\Role::selfRegistrable(); @endphp
             <form method="POST" action="{{ route('login') }}" data-account-panel="login">
                 @csrf
                 <div class="vbc-account-title">Welcome<br>back</div>
@@ -27,9 +28,10 @@
                     <a href="{{ route('password.request') }}">Forgot password?</a>
                 </div>
                 <button type="submit" class="vbc-account-submit">Log in</button>
-                <a class="vbc-account-link" href="{{ route('register') }}" data-account-open="register">New here? Register</a>
+                @if ($registrable)<a class="vbc-account-link" href="{{ route('register') }}" data-account-open="register">New here? Register</a>@endif
             </form>
 
+            @if ($registrable)
             <form method="POST" action="{{ route('register') }}" data-account-panel="register" hidden>
                 @csrf
                 <div class="vbc-account-title">Create an account</div>
@@ -37,7 +39,7 @@
                 <input type="text" name="name" placeholder="Name" aria-label="Name" autocomplete="name" maxlength="255" required>
                 <input type="email" name="email" placeholder="Email" aria-label="Email" autocomplete="username" required>
                 <div class="vbc-account-roles">
-                    @foreach (App\Enums\Role::selfRegistrable() as $option)
+                    @foreach ($registrable as $option)
                         <label><input type="radio" name="role" value="{{ $option->value }}" @checked($loop->first)><span>{{ $option->label() }}</span></label>
                     @endforeach
                 </div>
@@ -46,6 +48,7 @@
                 <button type="submit" class="vbc-account-submit">Register</button>
                 <a class="vbc-account-link" href="{{ route('login') }}" data-account-open="login">Already registered? Log in</a>
             </form>
+            @endif
         @endauth
     </div>
 </div>

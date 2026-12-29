@@ -31,9 +31,9 @@ class RegistrationRoleTest extends TestCase
         $this->assertSame(Role::Designer, User::sole()->role);
     }
 
-    public function test_visitor_cannot_register_as_owner_or_box_manager(): void
+    public function test_visitor_cannot_register_as_owner_or_staff(): void
     {
-        foreach (['admin', 'box_manager'] as $role) {
+        foreach (['admin', 'staff'] as $role) {
             $this->register(['role' => $role]);
             $this->assertDatabaseCount('users', 0);
         }

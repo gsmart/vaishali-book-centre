@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Enums\Permission;
 use App\Enums\Role;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -55,9 +56,14 @@ class UserFactory extends Factory
         return $this->state(fn () => ['role' => Role::Designer]);
     }
 
+    public function staff(Permission ...$permissions): static
+    {
+        return $this->state(fn () => ['role' => Role::Staff, 'permissions' => $permissions]);
+    }
+
     public function boxManager(): static
     {
-        return $this->state(fn () => ['role' => Role::BoxManager]);
+        return $this->staff(Permission::Boxes, Permission::Enquiries);
     }
 
     public function jeweller(): static

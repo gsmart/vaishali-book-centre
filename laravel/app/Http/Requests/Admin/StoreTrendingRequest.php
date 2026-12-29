@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Admin;
 
 use App\Contracts\Product;
+use App\Enums\Permission;
 use App\Enums\ProductType;
 use App\Services\TrendingProducts;
 use Illuminate\Database\Eloquent\Model;
@@ -14,7 +15,7 @@ class StoreTrendingRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return $this->user()->isAdmin();
+        return $this->user()->hasPermission(Permission::Website);
     }
 
     public function rules(): array

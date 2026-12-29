@@ -1,0 +1,95 @@
+<?php
+
+namespace App\Enums;
+
+use App\Support\Settings;
+
+/**
+ * Parts of the site the owner can switch in Admin > Features. To add one: add a case here,
+ * then use the "feature:<value>" middleware on its routes and isOpen() / isListed() in views.
+ */
+enum Feature: string
+{
+    case Registration = 'registration';
+    case DesignerRegistration = 'designer_registration';
+    case Reviews = 'reviews';
+    case AiVideos = 'ai_videos';
+    case Email = 'email';
+
+    public function label(): string
+    {
+        return match ($this) {
+            self::Registration => 'Customer registration',
+            self::DesignerRegistration => 'Designer registration',
+            self::Reviews => 'Reviews',
+            self::AiVideos => 'AI Brand Videos',
+            self::Email => 'Email sending',
+        };
+    }
+
+    public function description(): string
+    {
+        return match ($this) {
+            self::Registration => 'Visitors can create a customer account themselves.',
+            self::DesignerRegistration => 'Visitors can register as a designer. The team can always create designers.',
+            self::Reviews => 'Reviews are shown on product pages and customers can write them.',
+            self::AiVideos => 'The AI page under Services.',
+            self::Email => 'When off, emails wait in the Outbox instead of being sent.',
+        };
+    }
+
+    /**
+     * Only pages can be "coming soon" or in test.
+     *
+     * @return array<int, FeatureMode>
+     */
+    public function modes(): array
+    {
+        return match ($this) {
+            self::AiVideos => FeatureMode::cases(),
+            default => [FeatureMode::Off, FeatureMode::Live],
+        };
+    }
+
+    public function defaultMode(): FeatureMode
+    {
+        return FeatureMode::Live;
+    }
+
+    public function settingKey(): string
+    {
+        return "feature.{$this->value}";
+    }
+
+    public function isForcedOff(): bool
+    {
+        return in_array($this->value, config('features.off'), true);
+    }
+
+    public function mode(): FeatureMode
+    {
+        if ($this->isForcedOff()) {
+            return FeatureMode::Off;
+        }
+
+        $mode = FeatureMode::tryFrom((string) app(Settings::class)->get($this->settingKey()));
+
+        return in_array($mode, $this->modes(), true) ? $mode : $this->defaultMode();
+    }
+
+    /** Usable by whoever is looking: live, or in test and they are on the team. */
+    public function isOpen(): bool
+    {
+        return match ($this->mode()) {
+            FeatureMode::Live => true,
+            FeatureMode::Test => (bool) auth()->user()?->isTeam(),
+            default => false,
+        };
+    }
+
+    /** Linked in menus: everything except off. */
+    public function isListed(): bool
+    {
+        return $this->mode() !== FeatureMode::Off;
+    }
+}

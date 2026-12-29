@@ -99,6 +99,14 @@ return [
             'expire' => 60,
             'throttle' => 60,
         ],
+
+        // Links the team makes for someone (App\Services\Accounts). Often sent on WhatsApp, so they last 3 days.
+        'invitations' => [
+            'provider' => 'users',
+            'table' => 'invitation_tokens',
+            'expire' => 60 * 24 * 3,
+            'throttle' => 0,
+        ],
     ],
 
     /*

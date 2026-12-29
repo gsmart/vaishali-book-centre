@@ -3,6 +3,7 @@
 namespace App\Mail;
 
 use App\Models\Enquiry;
+use App\Support\Settings;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Content;
@@ -24,7 +25,7 @@ class EnquiryReceived extends Mailable
      */
     public static function notify(Enquiry $enquiry): void
     {
-        if (! $to = config('vbc.enquiry_notify_email')) {
+        if (! $to = app(Settings::class)->enquiryEmail()) {
             return;
         }
 

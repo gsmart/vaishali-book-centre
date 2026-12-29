@@ -8,7 +8,7 @@ use App\Models\DesignType;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
-/** Masters > Design types. Owner only (see the role middleware in routes/web.php). */
+/** Masters > Design types. Guarded by the permission middleware (see routes/web.php). */
 class DesignTypeController extends Controller
 {
     public function index(): View

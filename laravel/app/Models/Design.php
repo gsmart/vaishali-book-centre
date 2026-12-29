@@ -41,6 +41,12 @@ class Design extends Model implements Product
         ];
     }
 
+    protected static function booted(): void
+    {
+        static::updated(fn (Design $design) => $design->wasChanged('status')
+            && Activity::record("Design {$design->code} is now {$design->status->label()}", $design, $design->review_note));
+    }
+
     public function designer(): BelongsTo
     {
         return $this->belongsTo(User::class, 'designer_id');

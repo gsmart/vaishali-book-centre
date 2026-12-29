@@ -8,9 +8,10 @@ use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
- * Usage: ->middleware('role:admin,box_manager')
+ * Usage: ->middleware('role:admin')
  *
- * This is a coarse gate for whole sections of the panel. Record-level
+ * This is a coarse gate for owner-only sections; areas staff can have use
+ * EnsureUserHasPermission. Record-level
  * rules (for example "a designer may only edit their own designs") live
  * in the policies under app/Policies.
  */

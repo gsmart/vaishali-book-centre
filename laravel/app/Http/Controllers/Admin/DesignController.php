@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Enums\CategoryType;
 use App\Enums\DesignStatus;
+use App\Enums\Permission;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\DesignRequest;
 use App\Models\Category;
@@ -29,7 +30,7 @@ class DesignController extends Controller
         $designs = Design::query()
             ->with(['category', 'designer'])
             // Designers only ever see their own designs.
-            ->when(! $user->isAdmin(), fn ($q) => $q->ownedBy($user))
+            ->when(! $user->hasPermission(Permission::Designs), fn ($q) => $q->ownedBy($user))
             ->when($status, fn ($q) => $q->where('status', $status))
             ->search($request->query('q'))
             ->latest()
@@ -57,7 +58,7 @@ class DesignController extends Controller
         $design = new Design($request->designData());
         // Ownership is always the signed-in user, never taken from the form.
         $design->designer_id = $user->id;
-        $design->status = $user->isAdmin()
+        $design->status = $user->hasPermission(Permission::Designs)
             ? ($request->enum('status', DesignStatus::class) ?? DesignStatus::Approved)
             : DesignStatus::Draft;
 
@@ -90,7 +91,7 @@ class DesignController extends Controller
     {
         $design->fill($request->designData());
 
-        if ($request->user()->isAdmin() && $request->filled('status')) {
+        if ($request->user()->hasPermission(Permission::Designs) && $request->filled('status')) {
             $design->status = $request->enum('status', DesignStatus::class);
         }
 

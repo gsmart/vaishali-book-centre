@@ -8,7 +8,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
-/** Reviews are hidden until the owner approves them. Owner only. */
+/** Reviews are hidden until the team approves them. */
 class ReviewController extends Controller
 {
     public function index(Request $request): View

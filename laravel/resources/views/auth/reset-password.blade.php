@@ -5,6 +5,8 @@
         <!-- Password Reset Token -->
         <input type="hidden" name="token" value="{{ $request->route('token') }}">
 
+        @if ($request->boolean('invite') || old('invite'))<input type="hidden" name="invite" value="1">@endif
+
         <!-- Email Address -->
         <div>
             <x-input-label for="email" :value="__('Email')" />

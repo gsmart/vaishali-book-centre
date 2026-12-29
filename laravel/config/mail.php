@@ -14,7 +14,8 @@ return [
     |
     */
 
-    'default' => env('MAIL_MAILER', 'log'),
+    // Always the outbox, which stores each email and then sends it with MAIL_MAILER (see App\Services\Outbox).
+    'default' => 'outbox',
 
     /*
     |--------------------------------------------------------------------------
@@ -36,6 +37,11 @@ return [
     */
 
     'mailers' => [
+
+        'outbox' => [
+            'transport' => 'outbox',
+            'via' => env('MAIL_MAILER', 'log'),
+        ],
 
         'smtp' => [
             'transport' => 'smtp',

@@ -5,6 +5,7 @@
     $gallery = $product->galleryUrls();
     $types = $product->designTypes->where('is_active', true);
     $specifications = $product->specificationRows();
+    $showReviews = App\Enums\Feature::Reviews->isOpen();
     $reviews = $product->approvedReviews()->with('user')->latest('approved_at')->get();
     $average = (int) round($reviews->avg('rating'));
     $myReview = auth()->check() ? $product->reviews()->firstWhere('user_id', auth()->id()) : null;
@@ -43,7 +44,7 @@
                     <div class="product-info col-lg-5 col-md-12 col-12">
                         <h2 class="title">{{ $product->title }}</h2>
                         @if ($product->price_paise > 0)<p class="vbc-design-price">{{ $product->formattedPrice() }}</p>@endif
-                        @if ($reviews->isNotEmpty())
+                        @if ($showReviews && $reviews->isNotEmpty())
                             <a class="rating" href="#reviews" aria-label="{{ $average }} out of 5 stars">
                                 <div class="star star-{{ $average }}"></div>
                                 <div class="review-count">({{ $reviews->count() }} {{ Str::plural('review', $reviews->count()) }})</div>
@@ -73,7 +74,7 @@
                     <ul class="nav nav-tabs" role="tablist">
                         <li class="nav-item"><a class="nav-link active" data-toggle="tab" href="#description" role="tab">Description</a></li>
                         <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#additional-information" role="tab">Additional information</a></li>
-                        <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#reviews" role="tab">Reviews ({{ $reviews->count() }})</a></li>
+                        @if ($showReviews)<li class="nav-item"><a class="nav-link" data-toggle="tab" href="#reviews" role="tab">Reviews ({{ $reviews->count() }})</a></li>@endif
                     </ul>
                     <div class="tab-content">
                         <div class="tab-pane fade show active" id="description" role="tabpanel">
@@ -92,6 +93,7 @@
                                 </tbody>
                             </table>
                         </div>
+                        @if ($showReviews)
                         <div class="tab-pane fade" id="reviews" role="tabpanel">
                             <div class="product-reviews">
                                 @if (session('review_sent'))
@@ -108,7 +110,7 @@
                                                         <div class="comment-text">
                                                             <div class="rating small" aria-label="{{ $review->rating }} out of 5 stars"><div class="star star-{{ $review->rating }}"></div></div>
                                                             <div class="review-author">{{ $review->user->name }}</div>
-                                                            <div class="review-time">{{ $review->created_at->format('F j, Y') }}</div>
+                                                            <div class="review-time">{{ $review->created_at->local('F j, Y') }}</div>
                                                         </div>
                                                     </div>
                                                     <div class="description"><p style="white-space: pre-line">{{ $review->comment }}</p></div>
@@ -140,6 +142,7 @@
                                 <div class="clear"></div>
                             </div>
                         </div>
+                        @endif
                     </div>
                 </div>
             </div>

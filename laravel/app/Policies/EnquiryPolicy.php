@@ -2,11 +2,11 @@
 
 namespace App\Policies;
 
-use App\Enums\Role;
+use App\Enums\Permission;
 use App\Models\Enquiry;
 use App\Models\User;
 
-/** Visitors create enquiries through the public form; only owner and box manager see them. */
+/** Visitors create enquiries through the public form; only the owner and staff with the Enquiries area see them. */
 class EnquiryPolicy
 {
     public function viewAny(User $user): bool
@@ -31,6 +31,6 @@ class EnquiryPolicy
 
     private function manages(User $user): bool
     {
-        return $user->hasRole(Role::Admin, Role::BoxManager);
+        return $user->hasPermission(Permission::Enquiries);
     }
 }

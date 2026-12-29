@@ -3,19 +3,19 @@
 namespace App\Policies;
 
 use App\Enums\CategoryType;
-use App\Enums\Role;
+use App\Enums\Permission;
 use App\Models\Category;
 use App\Models\User;
 
 /**
- * Owner manages both catalogues' categories.
- * Box manager manages box categories only.
+ * The owner manages all categories. Staff manage the ones of their areas:
+ * Boxes for box categories, Designs for design categories.
  */
 class CategoryPolicy
 {
     public function viewAny(User $user): bool
     {
-        return $user->hasRole(Role::Admin, Role::BoxManager);
+        return $user->hasPermission(Permission::Boxes, Permission::Designs);
     }
 
     public function create(User $user, ?CategoryType $type = null): bool
@@ -36,8 +36,8 @@ class CategoryPolicy
     public function canManageType(User $user, CategoryType $type): bool
     {
         return match ($type) {
-            CategoryType::Design => $user->isAdmin(),
-            CategoryType::Box => $user->hasRole(Role::Admin, Role::BoxManager),
+            CategoryType::Design => $user->hasPermission(Permission::Designs),
+            CategoryType::Box => $user->hasPermission(Permission::Boxes),
         };
     }
 }

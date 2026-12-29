@@ -30,7 +30,7 @@ Demo accounts from the seeder (password `password`, local only):
 |---|---|---|
 | Owner (main admin) | owner@example.com | Everything, including approving designs |
 | Designer | designer@example.com | Own designs only; submit for review |
-| Box manager | boxes@example.com | Boxes, box categories, enquiries |
+| Staff | boxes@example.com | Boxes, box categories, enquiries (areas ticked by the owner) |
 | Jeweller | jeweller@example.com | Dashboard only for now |
 
 Run the tests with `php artisan test` (uses in-memory SQLite, no MySQL needed).
@@ -53,9 +53,17 @@ Run the tests with `php artisan test` (uses in-memory SQLite, no MySQL needed).
 | Admin: boxes | `/admin/boxes` | `Admin\BoxController` |
 | Admin: categories | `/admin/categories` | `Admin\CategoryController` |
 | Admin: enquiries | `/admin/enquiries` | `Admin\EnquiryController` |
+| Admin: people | `/admin/users` | `Admin\UserController`, `Admin\UserAccessController` |
+| Admin: features, outbox, activity log (owner) | `/admin/features`, `/admin/outbox`, `/admin/activity` | `Admin\FeatureController`, `Admin\OutboxController`, `Admin\ActivityController` |
 | Role rules | | `app/Policies`, `app/Http/Middleware/EnsureUserHasRole.php` |
 
-Roles live in `users.role` (`App\Enums\Role`). The `role:` middleware guards whole sections; the policies check every record, for example a designer can only see and edit their own designs, only while they are draft or rejected, and can never approve.
+There are four kinds of account (`App\Enums\Role`): owner, staff, designer and jeweller (customer). Staff see only the areas the owner ticks (`App\Enums\Permission`, `users.permissions`). The `permission:` and `role:` middleware guard whole sections; the policies check every record, for example a designer can only see and edit their own designs, only while they are draft or rejected, and can never approve.
+
+People: `App\Services\Accounts` creates, changes and suspends accounts and makes password links (3 days, `invitations` broker). Nobody sets a password for someone else. Suspended accounts are logged out by `EnsureAccountIsActive`.
+
+Adding a feature: add a case to `App\Enums\Feature`, put `feature:<name>` on its routes and one line in `App\Support\AdminMenu`. The owner then sets it to Off, Coming soon, Test (team only) or Live in Admin > Features. `FEATURES_OFF` on the server always wins. Other settings are read and written with `App\Support\Settings`. Use `App\Models\Activity::record()` for anything the owner may want to look up later.
+
+Email: every email is stored by `App\Services\Outbox` and then sent with `MAIL_MAILER`. With `log` nothing is sent and emails wait in Admin > Outbox.
 
 Where code goes: controllers only pass the request on and return a page. Validation is in `app/Http/Requests`, work that changes several things in `app/Services` (`ProductSaver`, `TrendingProducts`), queries shared by pages in model scopes (`app/Models/Concerns`), and small helpers in `app/Support` (`Uploads`, `ProductRank`, `Asset`). `App\Enums\ProductType` lists the kinds of product.
 
@@ -72,7 +80,8 @@ Public pages share `layouts/site`, `partials/site` and `public/css/site.css`; st
 | .env key | Purpose |
 |---|---|
 | `ENQUIRY_NOTIFY_EMAIL` | Where new box enquiries are emailed. Empty = only stored. |
-| `MAIL_*` | SMTP details from the hosting provider |
+| `MAIL_*` | Mail account. `MAIL_MAILER=log` sends nothing: emails wait in the Outbox |
+| `FEATURES_OFF` | Kill switch, e.g. `reviews,email` |
 
 ## Shared hosting notes
 

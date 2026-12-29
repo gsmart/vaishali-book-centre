@@ -27,7 +27,7 @@
                     <tbody class="divide-y divide-gray-100">
                         @forelse ($enquiries as $enquiry)
                             <tr>
-                                <td class="px-4 py-3 whitespace-nowrap">{{ $enquiry->created_at->format('d M Y, H:i') }}</td>
+                                <td class="px-4 py-3 whitespace-nowrap">{{ $enquiry->created_at->local() }}</td>
                                 <td class="px-4 py-3">{{ $enquiry->name }}</td>
                                 <td class="px-4 py-3">{{ $enquiry->phone }}</td>
                                 <td class="px-4 py-3">{{ $enquiry->box?->name ?? ($enquiry->box_code ? 'Deleted box' : 'Contact form') }} <span class="text-xs text-gray-500">{{ $enquiry->box_code }}</span></td>

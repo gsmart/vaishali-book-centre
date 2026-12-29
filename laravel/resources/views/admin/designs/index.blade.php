@@ -1,4 +1,4 @@
-@php $isAdmin = auth()->user()->isAdmin(); @endphp
+@php $isAdmin = auth()->user()->hasPermission(App\Enums\Permission::Designs); @endphp
 <x-app-layout>
     <x-slot name="header">
         <div class="flex items-center justify-between">

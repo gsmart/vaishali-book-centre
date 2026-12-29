@@ -12,7 +12,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
-/** Trending Products on the home page. Owner only (see the role middleware in routes/web.php). */
+/** Trending Products on the home page. Guarded by the permission middleware (see routes/web.php). */
 class TrendingController extends Controller
 {
     public function __construct(private readonly TrendingProducts $trending) {}

@@ -29,7 +29,7 @@ class DatabaseSeeder extends Seeder
 
         $owner = User::factory()->create(['name' => 'Owner', 'email' => 'owner@example.com', 'role' => Role::Admin]);
         $designer = User::factory()->create(['name' => 'Demo Designer', 'email' => 'designer@example.com', 'role' => Role::Designer]);
-        User::factory()->create(['name' => 'Box Manager', 'email' => 'boxes@example.com', 'role' => Role::BoxManager]);
+        User::factory()->boxManager()->create(['name' => 'Demo Staff', 'email' => 'boxes@example.com']);
         User::factory()->create(['name' => 'Demo Jeweller', 'email' => 'jeweller@example.com', 'role' => Role::Jeweller]);
 
         $designCategories = collect(['Necklaces', 'Earrings', 'Rings', 'Bracelets', 'Pendants'])

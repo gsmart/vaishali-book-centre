@@ -2,11 +2,11 @@
 
 namespace App\Policies;
 
-use App\Enums\Role;
+use App\Enums\Permission;
 use App\Models\Box;
 use App\Models\User;
 
-/** Owner and box manager manage boxes. Nobody else. */
+/** The owner and staff with the Boxes area. */
 class BoxPolicy
 {
     public function viewAny(User $user): bool
@@ -31,6 +31,6 @@ class BoxPolicy
 
     private function manages(User $user): bool
     {
-        return $user->hasRole(Role::Admin, Role::BoxManager);
+        return $user->hasPermission(Permission::Boxes);
     }
 }

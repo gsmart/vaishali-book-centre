@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Site;
+use App\Models\Design;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -11,7 +12,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [Site\PageController::class, 'home'])->name('home');
 Route::view('/about', 'site.about')->name('about');
 Route::view('/photography', 'site.photography')->name('photography');
-Route::view('/ai', 'site.ai')->name('ai');
+Route::view('/ai', 'site.ai')->middleware('feature:ai_videos')->name('ai');
 // Menu pages that have no content yet. Give each its own view when the content arrives.
 foreach (['archive' => 'Archive', 'social-media' => 'Social Media', 'videography' => 'Videography', 'subscription' => 'Subscription'] as $slug => $title) {
     Route::view("/{$slug}", 'site.coming-soon', ['title' => $title])->name($slug);
@@ -29,7 +30,7 @@ Route::get('/designs/{slug}', [Site\DesignCatalogueController::class, 'show'])->
 
 Route::post('/reviews/{type}/{id}', [Site\ReviewController::class, 'store'])
     ->whereIn('type', ['design', 'catalogue'])->whereNumber('id')
-    ->middleware(['auth', 'throttle:5,1'])
+    ->middleware(['feature:reviews', 'auth', 'throttle:5,1'])
     ->name('reviews.store');
 
 Route::get('/boxes', [Site\BoxCatalogueController::class, 'index'])->name('boxes.index');
@@ -63,28 +64,51 @@ Route::middleware('auth')->group(function () {
 });
 
 /*
-| Admin panel. The role middleware guards each section; policies then check
+| Admin panel. The middleware guards each section; policies then check
 | every record (for example a designer may only touch their own designs).
 */
 Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(function () {
-    Route::middleware('role:admin,box_manager')->group(function () {
-        Route::resource('categories', Admin\CategoryController::class)->except('show');
+    Route::middleware('permission:boxes')->group(function () {
         Route::resource('boxes', Admin\BoxController::class)->except('show');
+    });
+
+    Route::middleware('permission:boxes,designs')->group(function () {
+        Route::resource('categories', Admin\CategoryController::class)->except('show');
+    });
+
+    Route::middleware('permission:enquiries')->group(function () {
         Route::resource('enquiries', Admin\EnquiryController::class)->only(['index', 'show', 'update', 'destroy']);
     });
 
-    Route::middleware('role:admin,designer')->group(function () {
+    // Designers and the team; App\Policies\DesignPolicy decides who may do what.
+    Route::middleware('can:viewAny,'.Design::class)->group(function () {
         Route::resource('designs', Admin\DesignController::class);
         Route::post('designs/{design}/submit', [Admin\DesignReviewController::class, 'submit'])->name('designs.submit');
+        Route::post('designs/{design}/approve', [Admin\DesignReviewController::class, 'approve'])->name('designs.approve');
+        Route::post('designs/{design}/reject', [Admin\DesignReviewController::class, 'reject'])->name('designs.reject');
+    });
+
+    Route::middleware('permission:catalogues')->group(function () {
+        Route::resource('catalogues', Admin\CatalogueController::class)->except('show');
+        Route::resource('design-types', Admin\DesignTypeController::class)->only(['index', 'store', 'update', 'destroy']);
+    });
+
+    Route::middleware('permission:website')->group(function () {
+        Route::resource('trending', Admin\TrendingController::class)->only(['index', 'store', 'update', 'destroy']);
+        Route::resource('reviews', Admin\ReviewController::class)->only(['index', 'update', 'destroy']);
+    });
+
+    Route::middleware('permission:people')->group(function () {
+        Route::resource('users', Admin\UserController::class)->except(['show', 'destroy']);
+        Route::post('users/{user}/link', [Admin\UserAccessController::class, 'link'])->name('users.link');
+        Route::put('users/{user}/status', [Admin\UserAccessController::class, 'status'])->name('users.status');
     });
 
     Route::middleware('role:admin')->group(function () {
-        Route::resource('catalogues', Admin\CatalogueController::class)->except('show');
-        Route::resource('design-types', Admin\DesignTypeController::class)->only(['index', 'store', 'update', 'destroy']);
-        Route::resource('trending', Admin\TrendingController::class)->only(['index', 'store', 'update', 'destroy']);
-        Route::resource('reviews', Admin\ReviewController::class)->only(['index', 'update', 'destroy']);
-        Route::post('designs/{design}/approve', [Admin\DesignReviewController::class, 'approve'])->name('designs.approve');
-        Route::post('designs/{design}/reject', [Admin\DesignReviewController::class, 'reject'])->name('designs.reject');
+        Route::get('features', [Admin\FeatureController::class, 'edit'])->name('features.edit');
+        Route::put('features', [Admin\FeatureController::class, 'update'])->name('features.update');
+        Route::resource('outbox', Admin\OutboxController::class)->only(['index', 'show', 'store', 'update'])->parameters(['outbox' => 'message']);
+        Route::get('activity', Admin\ActivityController::class)->name('activity');
     });
 });
 

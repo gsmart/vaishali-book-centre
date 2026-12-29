@@ -6,7 +6,7 @@
     <div class="py-8">
         <div class="max-w-3xl mx-auto sm:px-6 lg:px-8 bg-white shadow-sm sm:rounded-lg p-6 space-y-5 text-sm">
             <dl class="grid grid-cols-2 gap-4">
-                <div><dt class="text-gray-500">Received</dt><dd>{{ $enquiry->created_at->format('d M Y, H:i') }}</dd></div>
+                <div><dt class="text-gray-500">Received</dt><dd>{{ $enquiry->created_at->local() }}</dd></div>
                 <div><dt class="text-gray-500">Status</dt><dd>@include('admin.partials.status-badge', ['status' => $enquiry->status])</dd></div>
                 <div><dt class="text-gray-500">Phone</dt><dd><a href="tel:{{ $enquiry->phone }}" class="text-indigo-600">{{ $enquiry->phone }}</a></dd></div>
                 <div><dt class="text-gray-500">Email</dt><dd>{{ $enquiry->email ?: '—' }}</dd></div>

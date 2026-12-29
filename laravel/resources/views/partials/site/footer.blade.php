@@ -40,7 +40,7 @@
                                             <li><a href="{{ route('dashboard') }}">My Account</a></li>
                                         @else
                                             <li><a href="{{ route('login') }}">Login</a></li>
-                                            <li><a href="{{ route('register') }}">Register</a></li>
+                                            @if (App\Enums\Role::selfRegistrable())<li><a href="{{ route('register') }}">Register</a></li>@endif
                                         @endauth
                                     </ul>
                                 </div>

@@ -17,11 +17,16 @@ class RoleAccessTest extends TestCase
         return [
             'designs' => ['/admin/designs', ['admin', 'designer']],
             'new design' => ['/admin/designs/create', ['admin', 'designer']],
-            'boxes' => ['/admin/boxes', ['admin', 'box_manager']],
-            'new box' => ['/admin/boxes/create', ['admin', 'box_manager']],
-            'categories' => ['/admin/categories', ['admin', 'box_manager']],
+            'boxes' => ['/admin/boxes', ['admin', 'staff']],
+            'new box' => ['/admin/boxes/create', ['admin', 'staff']],
+            'categories' => ['/admin/categories', ['admin', 'staff']],
             'trending' => ['/admin/trending', ['admin']],
-            'enquiries' => ['/admin/enquiries', ['admin', 'box_manager']],
+            'customers' => ['/admin/users', ['admin']],
+            'team' => ['/admin/users?group=team', ['admin']],
+            'features' => ['/admin/features', ['admin']],
+            'outbox' => ['/admin/outbox', ['admin']],
+            'activity' => ['/admin/activity', ['admin']],
+            'enquiries' => ['/admin/enquiries', ['admin', 'staff']],
         ];
     }
 
@@ -34,8 +39,8 @@ class RoleAccessTest extends TestCase
     #[DataProvider('sections')]
     public function test_each_role_only_reaches_its_own_sections(string $url, array $allowed): void
     {
-        foreach (['admin', 'designer', 'box_manager', 'jeweller'] as $role) {
-            $user = User::factory()->create(['role' => $role]);
+        foreach (['admin', 'designer', 'staff', 'jeweller'] as $role) {
+            $user = User::factory()->create(['role' => $role, 'permissions' => $role === 'staff' ? ['boxes', 'enquiries'] : null]);
 
             $response = $this->actingAs($user)->get($url);
 
@@ -47,8 +52,8 @@ class RoleAccessTest extends TestCase
 
     public function test_dashboard_works_for_every_role(): void
     {
-        foreach (['admin', 'designer', 'box_manager', 'jeweller'] as $role) {
-            $this->actingAs(User::factory()->create(['role' => $role]))
+        foreach (['admin', 'designer', 'staff', 'jeweller'] as $role) {
+            $this->actingAs(User::factory()->create(['role' => $role, 'permissions' => $role === 'staff' ? ['boxes', 'enquiries'] : null]))
                 ->get('/dashboard')
                 ->assertOk();
         }

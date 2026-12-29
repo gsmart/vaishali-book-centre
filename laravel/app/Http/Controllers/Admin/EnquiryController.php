@@ -11,7 +11,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
 
-/** TODO(exports): CSV export of enquiries for the owner and box manager. */
+/** TODO(exports): CSV export of enquiries for the team. */
 class EnquiryController extends Controller
 {
     public function index(Request $request): View
