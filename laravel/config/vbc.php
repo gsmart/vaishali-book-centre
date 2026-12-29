@@ -18,6 +18,9 @@ return [
     // First values of Admin > Quote defaults. Each quote can still be changed.
     'quote' => ['advance_percent' => 50, 'commission_percent' => 10, 'days' => 10, 'revisions' => 2, 'valid_days' => 7, 'terms' => null],
 
+    // Reading digital catalogues. Limits are per account, or per address for visitors.
+    'reader' => ['pages_per_minute' => 90, 'pages_per_day' => 1500, 'max_pages' => 400, 'poppler' => env('POPPLER_PATH')],
+
     // Shown on the contact page and in the footer.
     'phone' => '074001 34035',
     'address' => 'Shop No. 5, Bullion House, 115/121, Mumbadevi Road, next to Sharda Restaurant, Mumbadevi Area, Pydhonie, Bhuleshwar, Mumbai, Maharashtra 400003',

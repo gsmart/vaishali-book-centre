@@ -101,6 +101,22 @@ class User extends Authenticatable
         return $this->hasMany(DesignRequest::class);
     }
 
+    public function orders(): HasMany
+    {
+        return $this->hasMany(Order::class);
+    }
+
+    public function accessGrants(): HasMany
+    {
+        return $this->hasMany(AccessGrant::class);
+    }
+
+    /** Shown on pages this account reads. Says nothing about the person. */
+    public function accountCode(): string
+    {
+        return sprintf('VBC-C%04d', $this->id);
+    }
+
     public function designs(): HasMany
     {
         return $this->hasMany(Design::class, 'designer_id');

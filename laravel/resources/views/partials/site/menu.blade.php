@@ -5,8 +5,9 @@
     $items = [
         ['Home', route('home'), ['home']],
         ['About Us', route('about'), ['about']],
-        ['VBC OG', route('catalogue.index'), ['catalogue.*', 'archive'], [
+        ['VBC OG', route('catalogue.index'), ['catalogue.*', 'digital.*', 'archive'], [
             ['Catalogue', route('catalogue.index')],
+            ...(App\Enums\Feature::DigitalLibrary->isListed() ? [['Digital Catalogues', route('digital.index')]] : []),
             ['Archive', route('archive')],
         ]],
         ['Jewel Pitara', route('boxes.index'), ['boxes.*']],

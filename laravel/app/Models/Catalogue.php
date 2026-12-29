@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 /** A catalogue shown under VBC OG > Catalogue. */
 #[Fillable(['code', 'title', 'slug', 'description', 'specifications', 'price_paise', 'sold_count', 'is_featured', 'is_active'])]
@@ -27,6 +28,12 @@ class Catalogue extends Model implements Product
             'is_featured' => 'boolean',
             'is_active' => 'boolean',
         ];
+    }
+
+    /** The edition people can read on the website. */
+    public function digitalTitle(): HasOne
+    {
+        return $this->hasOne(DigitalTitle::class);
     }
 
     /** Visible on the public site. */

@@ -16,6 +16,8 @@ enum Feature: string
     case AiVideos = 'ai_videos';
     case DesignersGallery = 'designers_gallery';
     case DesignStudio = 'design_studio';
+    case DigitalLibrary = 'digital_library';
+    case OnlineOrders = 'online_orders';
     case Email = 'email';
 
     public function label(): string
@@ -27,6 +29,8 @@ enum Feature: string
             self::AiVideos => 'AI Brand Videos',
             self::DesignersGallery => "Designers' Gallery",
             self::DesignStudio => 'Custom Design Studio',
+            self::DigitalLibrary => 'Digital catalogues and Archives',
+            self::OnlineOrders => 'Ordering on the website',
             self::Email => 'Email sending',
         };
     }
@@ -40,6 +44,8 @@ enum Feature: string
             self::AiVideos => 'The AI page under Services.',
             self::DesignersGallery => 'Designer profiles. When off, the menu shows Jewel Designs as before.',
             self::DesignStudio => 'The form to ask for a custom design. When off, requests already made can still be followed.',
+            self::DigitalLibrary => 'Reading catalogues on the website, free Archives and the plans page. When off, nobody can read, also customers who paid.',
+            self::OnlineOrders => 'Customers can order digital catalogues and plans. When off, they are asked to contact you; the team can still add orders.',
             self::Email => 'When off, emails wait in the Outbox instead of being sent.',
         };
     }
@@ -52,7 +58,8 @@ enum Feature: string
     public function modes(): array
     {
         return match ($this) {
-            self::AiVideos, self::DesignersGallery, self::DesignStudio => FeatureMode::cases(),
+            self::AiVideos, self::DesignersGallery, self::DesignStudio, self::DigitalLibrary => FeatureMode::cases(),
+            self::OnlineOrders => [FeatureMode::Off, FeatureMode::Test, FeatureMode::Live],
             default => [FeatureMode::Off, FeatureMode::Live],
         };
     }
@@ -61,7 +68,7 @@ enum Feature: string
     public function defaultMode(): FeatureMode
     {
         return match ($this) {
-            self::DesignersGallery, self::DesignStudio => FeatureMode::Off,
+            self::DesignersGallery, self::DesignStudio, self::DigitalLibrary, self::OnlineOrders => FeatureMode::Off,
             default => FeatureMode::Live,
         };
     }

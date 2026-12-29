@@ -34,7 +34,7 @@
                             <tr>
                                 <td class="px-4 py-3 font-medium">{{ $category->fullName() }}</td>
                                 <td class="px-4 py-3 text-gray-500">{{ $category->slug }}</td>
-                                <td class="px-4 py-3">{{ $category->designs_count ?? $category->boxes_count }}</td>
+                                <td class="px-4 py-3">{{ $category->items_count }}</td>
                                 <td class="px-4 py-3">{{ $category->sort_order }}</td>
                                 <td class="px-4 py-3">{{ $category->is_active ? 'Active' : 'Hidden' }}</td>
                                 <td class="px-4 py-3 text-right whitespace-nowrap">

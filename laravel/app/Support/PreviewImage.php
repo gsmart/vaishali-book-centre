@@ -49,7 +49,7 @@ class PreviewImage
         return self::shrink(self::upright($image, $file), $side);
     }
 
-    private static function webp(GdImage $image): string
+    public static function webp(GdImage $image): string
     {
         ob_start();
         imagewebp($image, null, 80);
@@ -66,7 +66,7 @@ class PreviewImage
         return $angle ? imagerotate($image, $angle, 0) : $image;
     }
 
-    private static function shrink(GdImage $image, int $side): GdImage
+    public static function shrink(GdImage $image, int $side): GdImage
     {
         $scale = min(1, $side / max(imagesx($image), imagesy($image)));
         $width = max(1, (int) round(imagesx($image) * $scale));
@@ -79,11 +79,12 @@ class PreviewImage
         return $small;
     }
 
-    private static function mark(GdImage $image): void
+    /** $strength: 1 for previews, less for pages people read. */
+    public static function mark(GdImage $image, float $strength = 1): void
     {
         $width = max(24, (int) round(max(imagesx($image), imagesy($image)) / 4));
-        $dark = self::logo($width, 0x33, 0.30);
-        $light = self::logo($width, 0xFF, 0.45);
+        $dark = self::logo($width, 0x33, 0.30 * $strength);
+        $light = self::logo($width, 0xFF, 0.45 * $strength);
         $height = imagesy($light);
         $shift = max(1, intdiv($width, 120));
 

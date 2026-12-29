@@ -54,6 +54,9 @@
                         </div>
                         @include('site.products.load-more', ['items' => $designs])
                     @endif
+                    @if ($membersOnly)
+                        <p class="vbc-box-empty">{{ $membersOnly }} more {{ Str::plural('design', $membersOnly) }} for members. <a href="{{ route('subscription') }}">See the plans</a></p>
+                    @endif
                 </div>
             </div>
         </div>

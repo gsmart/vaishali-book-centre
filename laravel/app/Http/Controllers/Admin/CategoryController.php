@@ -23,7 +23,11 @@ class CategoryController extends Controller
 
         $categories = Category::ofType($type)
             ->with('parent')
-            ->withCount($type === CategoryType::Design ? 'designs' : 'boxes')
+            ->withCount(match ($type) {
+                CategoryType::Design => 'designs as items_count',
+                CategoryType::Box => 'boxes as items_count',
+                CategoryType::Title => 'digitalTitles as items_count',
+            })
             ->ordered()
             ->paginate(25)
             ->withQueryString();
@@ -81,7 +85,7 @@ class CategoryController extends Controller
     {
         Gate::authorize('delete', $category);
 
-        if ($category->designs()->exists() || $category->boxes()->exists()) {
+        if ($category->designs()->exists() || $category->boxes()->exists() || $category->digitalTitles()->exists() || $category->accessPlans()->exists()) {
             return back()->with('error', 'This category still has items. Move or delete them first.');
         }
 

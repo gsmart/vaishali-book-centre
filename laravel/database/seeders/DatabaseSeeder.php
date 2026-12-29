@@ -64,7 +64,7 @@ class DatabaseSeeder extends Seeder
             Box::factory()->count(4)->create(['category_id' => $category->id]);
         }
 
-        $this->call(DemoDesignersSeeder::class);
+        $this->call([DemoDesignersSeeder::class, DemoLibrarySeeder::class]);
 
         Box::query()->inRandomOrder()->take(3)->get()->each(function (Box $box) {
             Enquiry::factory()->create(['box_id' => $box->id, 'box_code' => $box->code]);

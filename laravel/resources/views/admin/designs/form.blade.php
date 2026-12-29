@@ -60,6 +60,21 @@
                 </div>
 
                 @include('admin.partials.product-fields', ['product' => $design])
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div>
+                        <x-input-label for="licence" value="Rights for the buyer" />
+                        <select id="licence" name="licence" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
+                            <option value="">Not decided</option>
+                            @foreach (App\Enums\LicenceType::cases() as $licence)<option value="{{ $licence->value }}" @selected(old('licence', $design->licence?->value) === $licence->value)>{{ $licence->label() }}</option>@endforeach
+                        </select>
+                        <x-input-error :messages="$errors->get('licence')" class="mt-2" />
+                    </div>
+                    <label class="flex items-center gap-2 sm:mt-7">
+                        <input type="hidden" name="is_members_only" value="0">
+                        <input type="checkbox" name="is_members_only" value="1" class="rounded border-gray-300" @checked(old('is_members_only', $design->is_members_only))>
+                        <span class="text-sm text-gray-700">Show only to Design Vault members</span>
+                    </label>
+                </div>
                 {{-- TODO(downloads): original file upload to a private disk. --}}
 
                 @if ($isAdmin)

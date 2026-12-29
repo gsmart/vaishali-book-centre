@@ -9,6 +9,7 @@ enum Permission: string
     case Requests = 'requests';
     case Designs = 'designs';
     case Catalogues = 'catalogues';
+    case Sales = 'sales';
     case Boxes = 'boxes';
     case Website = 'website';
     case People = 'people';
@@ -19,7 +20,8 @@ enum Permission: string
             self::Enquiries => 'Enquiries',
             self::Requests => 'Design requests: customers, quotes, payments and delivery',
             self::Designs => 'Designers and designs: edit, approve and reject',
-            self::Catalogues => 'Catalogue and design types',
+            self::Catalogues => 'Catalogues, digital catalogues, archives and design types',
+            self::Sales => 'Orders, payments, customer access and plans',
             self::Boxes => 'Boxes and box categories',
             self::Website => 'Trending products and reviews',
             self::People => 'Customer and designer accounts',

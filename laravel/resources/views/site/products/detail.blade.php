@@ -63,6 +63,12 @@
                                 <ul>@foreach ($types as $designType)<li>{{ $designType->name }}</li>@endforeach</ul>
                             </div>
                         @endif
+                        @if ($product instanceof App\Models\Design && $product->licence)
+                            <p class="vbc-box-category">Rights: {{ $product->licence->label() }}. {{ $product->licence->description() }}</p>
+                        @endif
+                        @if ($product instanceof App\Models\Catalogue && App\Enums\Feature::DigitalLibrary->isOpen() && $product->digitalTitle?->isPublished())
+                            <p class="vbc-box-category"><a href="{{ $product->digitalTitle->url() }}">Read this catalogue online</a></p>
+                        @endif
                         <a class="button vbc-solid-button" href="{{ route('contact', ['about' => "{$product->title} ({$product->code})"]) }}#contact-form">Enquire now</a>
                     </div>
                 </div>

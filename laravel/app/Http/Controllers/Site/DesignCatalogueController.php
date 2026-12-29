@@ -29,7 +29,12 @@ class DesignCatalogueController extends Controller
             ->cursorPaginate(12)
             ->withQueryString();
 
-        return view('site.designs.index', compact('designs', 'categories', 'category', 'term') + ['section' => $this->section()]);
+        return view('site.designs.index', compact('designs', 'categories', 'category', 'term') + [
+            'section' => $this->section(),
+            // Told about, never shown, until the visitor has a membership.
+            'membersOnly' => Design::listed()->when($category, fn ($q) => $q->inCategory($category))->search($term)->count()
+                - Design::published()->when($category, fn ($q) => $q->inCategory($category))->search($term)->count(),
+        ]);
     }
 
     public function show(string $slug): View

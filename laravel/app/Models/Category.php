@@ -51,6 +51,16 @@ class Category extends Model
         return $this->hasMany(Design::class);
     }
 
+    public function digitalTitles(): HasMany
+    {
+        return $this->hasMany(DigitalTitle::class);
+    }
+
+    public function accessPlans(): HasMany
+    {
+        return $this->hasMany(AccessPlan::class);
+    }
+
     public function boxes(): HasMany
     {
         return $this->hasMany(Box::class);

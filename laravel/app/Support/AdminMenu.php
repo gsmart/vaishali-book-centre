@@ -29,9 +29,15 @@ class AdminMenu
             ],
             'Products' => [
                 ['Catalogue', 'admin.catalogues.index', Permission::Catalogues],
+                ['Digital catalogues', 'admin.digital-titles.index', Permission::Catalogues],
                 ['Boxes', 'admin.boxes.index', Permission::Boxes],
-                ['Categories', 'admin.categories.index', [Permission::Boxes, Permission::Designs]],
+                ['Categories', 'admin.categories.index', [Permission::Boxes, Permission::Designs, Permission::Catalogues]],
                 ['Design types', 'admin.design-types.index', Permission::Catalogues],
+            ],
+            'Sales' => [
+                ['Orders', 'admin.orders.index', Permission::Sales],
+                ['Access', 'admin.access.index', Permission::Sales],
+                ['Plans', 'admin.plans.index', Permission::Sales],
             ],
             'Website' => [
                 ['Trending', 'admin.trending.index', Permission::Website],
@@ -44,6 +50,7 @@ class AdminMenu
             ],
             'Settings' => [
                 ['Features', 'admin.features.edit', Role::Admin],
+                ['Payments', 'admin.payment-settings.edit', Role::Admin],
                 ['Quote defaults', 'admin.quote-defaults.edit', Role::Admin],
                 ['Outbox', 'admin.outbox.index', Role::Admin],
                 ['Activity log', 'admin.activity', Role::Admin],

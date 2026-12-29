@@ -48,6 +48,38 @@ class PrivateFiles
             : self::disk()->download($file->path, $file->publicName(), $headers + ['Content-Type' => 'application/octet-stream']);
     }
 
+    public static function put(string $path, string $contents): void
+    {
+        self::disk()->put($path, $contents);
+    }
+
+    public static function get(string $path): ?string
+    {
+        return self::disk()->get($path);
+    }
+
+    /** For tools that need a real file: a bucket has none on the server. */
+    public static function withLocalCopy(string $path, callable $use): void
+    {
+        $copy = tempnam(sys_get_temp_dir(), 'vbc');
+
+        try {
+            $target = fopen($copy, 'w');
+            stream_copy_to_stream(self::disk()->readStream($path), $target);
+            fclose($target);
+            $use($copy);
+        } finally {
+            @unlink($copy);
+        }
+    }
+
+    public static function deleteFolder(?string $folder): void
+    {
+        if ($folder) {
+            self::disk()->deleteDirectory($folder);
+        }
+    }
+
     public static function delete(?string $path): void
     {
         if ($path) {

@@ -54,6 +54,13 @@
                     <div class="mt-1 text-sm text-amber-700">{{ (clone $designs)->where('status', 'submitted')->count() }} waiting for review</div>
                 </a>
             @endcan
+            @if ($user->hasPermission(App\Enums\Permission::Sales))
+                <a href="{{ route('admin.orders.index', ['status' => 'pending']) }}" class="block bg-white shadow-sm sm:rounded-lg p-6 hover:ring-2 hover:ring-indigo-200">
+                    <div class="text-sm text-gray-500">Orders waiting for payment</div>
+                    <div class="mt-1 text-3xl font-semibold">{{ App\Models\Order::where('status', 'pending')->count() }}</div>
+                    <div class="mt-1 text-sm text-gray-500">{{ App\Models\AccessGrant::current()->where('ends_at', '<', now()->addDays(30))->count() }} access ending in 30 days</div>
+                </a>
+            @endif
             @can('viewAny', App\Models\Catalogue::class)
                 <a href="{{ route('admin.catalogues.index') }}" class="block bg-white shadow-sm sm:rounded-lg p-6 hover:ring-2 hover:ring-indigo-200">
                     <div class="text-sm text-gray-500">Catalogue</div>
@@ -94,17 +101,6 @@
                     <div class="text-sm text-gray-500">Emails not sent</div>
                     <div class="mt-1 text-3xl font-semibold">{{ App\Models\OutboxMessage::where('status', '!=', 'sent')->count() }}</div>
                 </a>
-            @endif
-
-            @if ($role === App\Enums\Role::Jeweller)
-                <div class="sm:col-span-2 lg:col-span-4 bg-white shadow-sm sm:rounded-lg p-6 text-gray-700">
-                    <p>Welcome, {{ $user->name }}. Your purchases, downloads and membership will appear here.</p>
-                    {{-- TODO(commerce): purchases, download history and membership for jewellers. --}}
-                    @foreach ($user->designRequests()->latest('id')->get() as $designRequest)
-                        <p class="mt-3 flex flex-wrap items-center gap-3"><a class="text-indigo-600 underline" href="{{ $designRequest->trackingUrl() }}">Design request {{ $designRequest->code() }}</a> @include('admin.partials.status-badge', ['status' => $designRequest->status])</p>
-                    @endforeach
-                    <p class="mt-3"><a class="text-indigo-600 underline" href="{{ route('boxes.index') }}">Browse jewellery boxes</a></p>
-                </div>
             @endif
         </div>
     </div>

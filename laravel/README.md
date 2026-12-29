@@ -7,6 +7,7 @@ The working website. The static design reference stays in `../html` and is not c
 - PHP 8.3+ with pdo_mysql, mbstring, xml, curl, zip, gd or imagick
 - Composer 2
 - MySQL 8 (or MariaDB 10.6+)
+- Poppler (`pdfinfo`, `pdftoppm`) to prepare digital catalogues; Laravel Cloud has it, on a Mac: `brew install poppler`
 - Node 20+ only to build the admin CSS/JS (can be done on your machine, not the server)
 
 ## Local setup
@@ -24,6 +25,8 @@ npm install && npm run build    # admin panel styles
 php artisan serve
 ```
 
+PHP accepts only small uploads by default. To upload catalogue PDFs locally, start with `PHP_INI_SCAN_DIR=":$PWD/config/php" php artisan serve`.
+
 Demo accounts from the seeder (password `password`, local only):
 
 | Role | Email | Can do |
@@ -31,7 +34,7 @@ Demo accounts from the seeder (password `password`, local only):
 | Owner (main admin) | owner@example.com | Everything, including approving designs |
 | Designer | designer@example.com | Own designs only; submit for review |
 | Staff | boxes@example.com | Boxes, box categories, enquiries (areas ticked by the owner) |
-| Jeweller | jeweller@example.com | Dashboard only for now |
+| Jeweller | jeweller@example.com | My Account: library, orders, design requests |
 
 Run the tests with `php artisan test` (uses in-memory SQLite, no MySQL needed).
 
@@ -46,6 +49,9 @@ Run the tests with `php artisan test` (uses in-memory SQLite, no MySQL needed).
 | Custom Design Studio (public, behind a feature switch) | `/design-studio` | `Site\DesignStudioController` |
 | A customer's design request (secret link) | `/requests/{token}` | `Site\RequestTrackingController` |
 | Jewellery designs (public, approved only) | `/designs`, `/designs/{slug}` | `Site\DesignCatalogueController` |
+| Digital catalogues, Archive, plans (public, behind a feature switch) | `/digital`, `/archive`, `/subscription` | `Site\DigitalTitleController` |
+| Online reader | `/read/{slug}`, `/read/{slug}/pages/{n}` | `Site\ReaderController`, `public/js/reader.js` |
+| My Account, orders, payment simulator | `/account`, `/account/orders/{id}` | `Site\AccountController`, `Site\OrderController` |
 | Contact form (public) | `/contact` | `Site\ContactController` (stored as an enquiry without a box) |
 | About, Photography, FAQ (public) | `/about`, `/photography`, `/faq` | `resources/views/site` |
 | Box catalogue (public) | `/boxes`, `/boxes/{slug}` | `app/Http/Controllers/Site` |
@@ -54,6 +60,9 @@ Run the tests with `php artisan test` (uses in-memory SQLite, no MySQL needed).
 | Admin: trending products on the home page | `/admin/trending` | `Admin\TrendingController` |
 | Admin: designer profiles | `/admin/designers` | `Admin\DesignerProfileController`, `Admin\DesignerReviewController` |
 | Admin: design requests, and "My jobs" for designers | `/admin/requests` | `Admin\DesignRequestController`, `Admin\RequestStepController`, `Admin\Request*Controller` |
+| Admin: digital catalogues | `/admin/digital-titles` | `Admin\DigitalTitleController` |
+| Admin: orders, access, plans | `/admin/orders`, `/admin/access`, `/admin/plans` | `Admin\OrderController`, `Admin\AccessGrantController`, `Admin\AccessPlanController` |
+| Admin: payment settings (owner) | `/admin/payment-settings` | `Admin\PaymentSettingsController` |
 | Admin: designs | `/admin/designs` | `Admin\DesignController`, `Admin\DesignReviewController` |
 | Admin: boxes | `/admin/boxes` | `Admin\BoxController` |
 | Admin: categories | `/admin/categories` | `Admin\CategoryController` |
@@ -72,7 +81,11 @@ Design and portfolio photos are stored only as small watermarked copies (`App\Su
 
 Design requests: `App\Services\DesignRequests` holds every step (quote, accept, start, show, changes, approve, release, settle) and checks the current status on a locked row. The customer needs no account: the secret link is their key. Customer and designer never see each other's name, contact details, files or messages; `admin/requests/job.blade.php` is the designer's view. `App\Services\Payments` only writes down money received elsewhere.
 
-Private files (references, designs, final files) are on the disk named in `PRIVATE_DISK` and are only served by controllers. **On Laravel Cloud, connect a private bucket and set `PRIVATE_DISK` before switching the Custom Design Studio on**, because the server's own disk is emptied at every deploy.
+Orders: `App\Services\Orders` holds every step (place, paid, failed, cancel, refund) on locked rows; a paid order opens one `AccessGrant` until a date, and a renewal starts when the current one ends. `App\Services\Library` decides who may read or see what. How customers pay is chosen in Admin > Payments (`App\Enums\PaymentDriver`): directly to VBC, or a simulator that only the team gets in production. For a real provider, add a case and a class that implements `App\Services\Payment\PaymentGateway`; it must check the payment on the server before calling `Orders::markPaid()`.
+
+Online reading: the PDF is private and never sent. `App\Services\TitlePages` turns it into pictures with the VBC mark, a few pages per request while the edit page is open, so no queue is needed. `Site\ReaderController` checks the access again for every page and adds the reader's account code. Limits are in `config/vbc.php` (`reader`). A title shows only when it is switched on, its rights are confirmed and all pages are ready. Screenshots cannot be prevented.
+
+Private files (catalogue PDFs and pages, references, designs, final files) are on the disk named in `PRIVATE_DISK` and are only served by controllers. **On Laravel Cloud, connect a private bucket and set `PRIVATE_DISK` before switching the Custom Design Studio or Digital catalogues on**, because the server's own disk is emptied at every deploy.
 
 Adding a feature: add a case to `App\Enums\Feature`, put `feature:<name>` on its routes and one line in `App\Support\AdminMenu`. The owner then sets it to Off, Coming soon, Test (team only) or Live in Admin > Features. `FEATURES_OFF` on the server always wins. Other settings are read and written with `App\Support\Settings`. Use `App\Models\Activity::record()` for anything the owner may want to look up later.
 
@@ -93,6 +106,7 @@ Public pages share `layouts/site`, `partials/site` and `public/css/site.css`; st
 | .env key | Purpose |
 |---|---|
 | `PRIVATE_DISK` | Disk for private files. `local` on a normal server, a private bucket on Laravel Cloud. |
+| `POPPLER_PATH` | Folder of `pdfinfo` and `pdftoppm`, only if they are not found by themselves |
 | `ENQUIRY_NOTIFY_EMAIL` | Where new box enquiries are emailed. Empty = only stored. |
 | `MAIL_*` | Mail account. `MAIL_MAILER=log` sends nothing: emails wait in the Outbox |
 | `FEATURES_OFF` | Kill switch, e.g. `reviews,email` |
@@ -107,9 +121,9 @@ Public pages share `layouts/site`, `partials/site` and `public/css/site.css`; st
 
 ## Not built yet (TODOs in code)
 
-- Original design files on private storage, checkout, verified payments, protected downloads
-- Memberships, commissions, payouts and reports
+- Razorpay, selling design files with protected downloads, exclusive designs marked as sold
+- Limits on shared logins, payouts and reports
 - Enquiry CSV export, SMS alerts, designer review emails
-- Content for Archive, Social Media, Videography and Subscription (`site/coming-soon` for now)
+- Content for Social Media and Videography (`site/coming-soon` for now)
 - AI page: the films, and quarterly and yearly prices
 - Real FAQ answers (`/faq` has theme text, is not linked and is marked noindex)

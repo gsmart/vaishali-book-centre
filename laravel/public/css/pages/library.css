@@ -1,0 +1,41 @@
+/* Digital catalogues, plans and My Account. */
+.vbc-library { padding-top: 10px; padding-bottom: 80px; }
+.vbc-library h2 { margin: 0 0 14px; color: #B9785E; font-size: clamp(26px, 3vw, 40px); font-weight: 400; line-height: 1.25; }
+.vbc-library h3 { margin: 0 0 16px; font-size: 26px; }
+.vbc-library-intro { max-width: 680px; margin: 0 auto 34px; text-align: center; }
+.vbc-library-filter { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 34px; }
+.vbc-library-filter a { padding: 8px 18px; border: 1px solid rgba(185,120,94,.4); }
+.vbc-library-filter a[aria-current], .vbc-library-filter a:hover { background: #B9785E; color: #fff; }
+.vbc-library-more { margin: 30px 0 0; text-align: center; }
+.vbc-title-card { margin-bottom: 34px; }
+.vbc-title-cover { display: flex; align-items: center; justify-content: center; aspect-ratio: 3 / 4; padding: 18px; background: #F8F0E9; }
+.vbc-title-cover img { width: auto; max-width: 100%; height: auto; max-height: 100%; box-shadow: 0 8px 22px rgba(60,40,30,.22); }
+.vbc-title-card h3, .vbc-title-card h4 { margin: 14px 0 4px; font-size: 20px; }
+.vbc-title-card p { margin: 0; }
+.vbc-title-detail { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 50px; align-items: start; margin-bottom: 40px; }
+.vbc-title-facts { margin: 0 0 26px; }
+.vbc-title-facts div { display: grid; grid-template-columns: 130px 1fr; gap: 16px; padding: 10px 0; border-bottom: 1px solid rgba(185,120,94,.18); }
+.vbc-title-facts dt { color: #000; font-weight: 500; }
+.vbc-title-facts dd { margin: 0; overflow-wrap: anywhere; }
+.vbc-title-actions, .vbc-simulator { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+.vbc-title-text, .keep-lines { white-space: pre-line; }
+.vbc-title-text { max-width: 760px; margin-bottom: 40px; }
+.vbc-library p a, .vbc-account-list a { text-decoration: underline; }
+.vbc-library a.button, .vbc-library a.vbc-packaging-view-button { text-decoration: none; }
+.vbc-library button.button { border: 1px solid #B9785E; cursor: pointer; }
+.vbc-library .button.vbc-line-button { padding: 14px 28px; border: 1px solid #B9785E; background: transparent; color: #8f553d; }
+.vbc-library .button.vbc-line-button:hover { background: #B9785E; color: #fff; }
+.vbc-text-button { padding: 0; border: 0; background: none; color: #8f553d; text-decoration: underline; cursor: pointer; }
+.vbc-library :is(button, a):focus-visible { outline: 2px solid #B9785E; outline-offset: 2px; }
+.vbc-plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 24px; }
+.vbc-plan { display: flex; flex-direction: column; padding: 30px; background: #FEF9F3; border-top: 3px solid #B9785E; }
+.vbc-plan ul { flex: 1; margin: 0 0 22px; padding-left: 18px; }
+.vbc-plan-price { color: #000; font-size: 28px; }
+.vbc-plan-price small { font-size: 15px; }
+.vbc-account-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 24px; }
+.vbc-account-top h2 { flex: 1 1 300px; }
+.vbc-account-part { margin-top: 26px; padding-top: 28px; border-top: 1px solid rgba(185,120,94,.28); }
+.vbc-account-list { margin: 0; padding: 0; list-style: none; }
+.vbc-account-list li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; padding: 14px 0; border-bottom: 1px solid rgba(185,120,94,.18); line-height: 1.6; }
+.vbc-library .vbc-demo { display: inline-block; padding: 1px 9px; background: #ede4fb; color: #5b2a9d; font: 500 13px/1.7 sans-serif; }
+@media (max-width: 767px) { .vbc-title-detail { grid-template-columns: 1fr; gap: 26px; } }

@@ -5,9 +5,13 @@ namespace App\Providers;
 use App\Enums\CategoryType;
 use App\Enums\ProductType;
 use App\Mail\Transport\OutboxTransport;
+use App\Models\AccessPlan;
 use App\Models\Category;
 use App\Models\DesignRequest;
+use App\Models\DigitalTitle;
+use App\Models\Order;
 use App\Models\User;
+use App\Services\Library;
 use App\Services\Outbox;
 use App\Support\Settings;
 use Illuminate\Auth\Events\Login;
@@ -27,6 +31,8 @@ class AppServiceProvider extends ServiceProvider
     {
         // One instance per request, so settings are read from the database once.
         $this->app->scoped(Settings::class);
+        // The same for what the visitor may read.
+        $this->app->scoped(Library::class);
     }
 
     /**
@@ -35,7 +41,7 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         // Short names stored for images, design types, reviews and trending (also used in the review URL).
-        Relation::morphMap(ProductType::morphMap() + ['user' => User::class, 'design_request' => DesignRequest::class]);
+        Relation::morphMap(ProductType::morphMap() + ['user' => User::class, 'design_request' => DesignRequest::class, 'order' => Order::class, 'digital_title' => DigitalTitle::class, 'access_plan' => AccessPlan::class]);
 
         Carbon::macro('local', fn (string $format = 'd M Y, H:i') => $this->copy()->setTimezone(config('vbc.timezone'))->format($format));
 

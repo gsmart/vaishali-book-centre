@@ -4,9 +4,11 @@ namespace App\Models;
 
 use App\Contracts\Product;
 use App\Enums\DesignStatus;
+use App\Enums\LicenceType;
 use App\Enums\Role;
 use App\Models\Concerns\HasCategory;
 use App\Models\Concerns\IsProduct;
+use App\Services\Library;
 use Database\Factories\DesignFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
@@ -19,7 +21,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * mass assignable. Controllers set them explicitly so a designer can never
  * post their way into someone else's design or into "approved".
  */
-#[Fillable(['category_id', 'code', 'title', 'slug', 'description', 'specifications', 'price_paise', 'preview_image', 'is_featured', 'sold_count'])]
+#[Fillable(['category_id', 'code', 'title', 'slug', 'description', 'specifications', 'price_paise', 'preview_image', 'is_featured', 'sold_count', 'licence', 'is_members_only'])]
 class Design extends Model implements Product
 {
     /** @use HasFactory<DesignFactory> */
@@ -28,6 +30,7 @@ class Design extends Model implements Product
     protected $attributes = [
         'status' => 'draft',
         'sold_count' => 0,
+        'is_members_only' => false,
     ];
 
     protected function casts(): array
@@ -37,6 +40,8 @@ class Design extends Model implements Product
             'price_paise' => 'integer',
             'is_featured' => 'boolean',
             'sold_count' => 'integer',
+            'licence' => LicenceType::class,
+            'is_members_only' => 'boolean',
             'submitted_at' => 'datetime',
             'reviewed_at' => 'datetime',
         ];
@@ -58,8 +63,14 @@ class Design extends Model implements Product
         $query->where('status', DesignStatus::Approved);
     }
 
-    /** Visible on the public site: approved, in an active category, and by VBC or a designer who is on the site. */
+    /** On the public site for whoever is looking: members-only designs need a membership. */
     public function scopePublished(Builder $query): void
+    {
+        $query->listed()->when(! app(Library::class)->hasVault(auth()->user()), fn (Builder $q) => $q->where('is_members_only', false));
+    }
+
+    /** Approved, in an active category, and by VBC or a designer who is on the site. */
+    public function scopeListed(Builder $query): void
     {
         $query->approved()
             ->whereHas('category', fn (Builder $q) => $q->active())

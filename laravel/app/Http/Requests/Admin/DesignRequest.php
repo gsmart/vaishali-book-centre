@@ -4,6 +4,7 @@ namespace App\Http\Requests\Admin;
 
 use App\Enums\CategoryType;
 use App\Enums\DesignStatus;
+use App\Enums\LicenceType;
 use App\Enums\Permission;
 use App\Http\Requests\Admin\Concerns\ProductRules;
 use App\Models\Design;
@@ -42,6 +43,8 @@ class DesignRequest extends FormRequest
             'price' => ['required', 'decimal:0,2', 'min:0', 'max:1000000'],
             'sold_count' => ['nullable', 'integer', 'min:0', 'max:10000000'],
             'is_featured' => ['boolean'],
+            'licence' => ['nullable', Rule::enum(LicenceType::class)],
+            'is_members_only' => ['boolean'],
             // Only the team may set a status directly; designers use "Submit for review".
             'status' => $this->user()->hasPermission(Permission::Designs)
                 ? ['nullable', Rule::enum(DesignStatus::class)]
@@ -52,7 +55,7 @@ class DesignRequest extends FormRequest
     /** @return array<string, mixed> */
     public function designData(): array
     {
-        $data = $this->safe()->only(['category_id', 'code', 'title', 'description', 'specifications']);
+        $data = $this->safe()->only(['category_id', 'code', 'title', 'description', 'specifications', 'licence', 'is_members_only']);
         $data['price_paise'] = $this->priceInPaise();
 
         if ($this->user()->hasPermission(Permission::Designs)) {

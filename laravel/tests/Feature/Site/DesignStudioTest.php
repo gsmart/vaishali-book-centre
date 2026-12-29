@@ -109,7 +109,7 @@ class DesignStudioTest extends TestCase
         $this->actingAs($customer)->post('/design-studio', $this->form());
         $other = DesignRequest::factory()->create();
 
-        $this->get('/dashboard')->assertSee($customer->designRequests()->sole()->trackingUrl())->assertDontSee($other->trackingUrl());
+        $this->get('/account')->assertSee($customer->designRequests()->sole()->trackingUrl())->assertDontSee($other->trackingUrl());
 
         $this->post("{$other->trackingUrl()}/claim")->assertRedirect($other->trackingUrl());
         $this->assertSame($customer->id, $other->fresh()->user_id);

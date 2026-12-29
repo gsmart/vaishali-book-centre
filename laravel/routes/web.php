@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\Role;
 use App\Http\Controllers\Admin;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Site;
@@ -7,6 +8,7 @@ use App\Http\Middleware\KeepLinkPrivate;
 use App\Models\Design;
 use App\Models\DesignerProfile;
 use App\Models\DesignRequest;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -17,13 +19,26 @@ Route::view('/about', 'site.about')->name('about');
 Route::view('/photography', 'site.photography')->name('photography');
 Route::view('/ai', 'site.ai')->middleware('feature:ai_videos')->name('ai');
 // Menu pages that have no content yet. Give each its own view when the content arrives.
-foreach (['archive' => 'Archive', 'social-media' => 'Social Media', 'videography' => 'Videography', 'subscription' => 'Subscription'] as $slug => $title) {
+foreach (['social-media' => 'Social Media', 'videography' => 'Videography'] as $slug => $title) {
     Route::view("/{$slug}", 'site.coming-soon', ['title' => $title])->name($slug);
 }
 
 Route::view('/faq', 'site.faq')->name('faq');
 Route::get('/catalogue', [Site\CatalogueController::class, 'index'])->name('catalogue.index');
 Route::get('/catalogue/{slug}', [Site\CatalogueController::class, 'show'])->name('catalogue.show');
+
+// "Coming soon" until Digital catalogues is switched on.
+Route::get('/archive', [Site\DigitalTitleController::class, 'archive'])->name('archive');
+Route::get('/subscription', [Site\DigitalTitleController::class, 'plans'])->name('subscription');
+
+Route::middleware('feature:digital_library')->group(function () {
+    Route::get('/digital', [Site\DigitalTitleController::class, 'index'])->name('digital.index');
+    Route::get('/digital/{slug}', [Site\DigitalTitleController::class, 'show'])->name('digital.show');
+    Route::get('/read/{title:slug}', [Site\ReaderController::class, 'show'])->name('digital.read');
+    Route::get('/read/{title:slug}/pages/{page}', [Site\ReaderController::class, 'page'])->whereNumber('page')->name('digital.page');
+});
+// Outside the switch: the team also needs covers while the feature is off.
+Route::get('/digital/{slug}/cover', [Site\DigitalTitleController::class, 'cover'])->name('digital.cover');
 
 Route::get('/contact', [Site\ContactController::class, 'show'])->name('contact');
 Route::post('/contact', [Site\ContactController::class, 'store'])->middleware('throttle:5,1')->name('contact.store');
@@ -74,7 +89,7 @@ foreach ([
 /*
 | Signed-in area
 */
-Route::get('/dashboard', fn () => view('dashboard'))
+Route::get('/dashboard', fn (Request $request) => $request->user()->hasRole(Role::Jeweller) ? redirect()->route('account') : view('dashboard'))
     ->middleware(['auth', 'verified'])
     ->name('dashboard');
 
@@ -82,6 +97,17 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+
+    Route::get('/account', Site\AccountController::class)->name('account');
+    Route::post('/order/{type}/{id}', [Site\OrderController::class, 'store'])
+        ->whereIn('type', ['title', 'plan'])->whereNumber('id')
+        ->middleware(['feature:digital_library', 'feature:online_orders', 'throttle:10,1'])->name('orders.store');
+    Route::prefix('account/orders/{order}')->name('account.orders.')->group(function () {
+        Route::get('/', [Site\OrderController::class, 'show'])->name('show');
+        Route::post('cancel', [Site\OrderController::class, 'cancel'])->name('cancel');
+        Route::get('simulator', [Site\OrderController::class, 'simulator'])->name('simulator');
+        Route::post('simulator', [Site\OrderController::class, 'simulate'])->name('simulate');
+    });
 });
 
 /*
@@ -93,7 +119,7 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
         Route::resource('boxes', Admin\BoxController::class)->except('show');
     });
 
-    Route::middleware('permission:boxes,designs')->group(function () {
+    Route::middleware('permission:boxes,designs,catalogues')->group(function () {
         Route::resource('categories', Admin\CategoryController::class)->except('show');
     });
 
@@ -135,7 +161,16 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
 
     Route::middleware('permission:catalogues')->group(function () {
         Route::resource('catalogues', Admin\CatalogueController::class)->except('show');
+        Route::resource('digital-titles', Admin\DigitalTitleController::class)->except('show');
+        Route::post('digital-titles/{digital_title}/prepare', [Admin\DigitalTitleController::class, 'prepare'])->name('digital-titles.prepare');
         Route::resource('design-types', Admin\DesignTypeController::class)->only(['index', 'store', 'update', 'destroy']);
+    });
+
+    Route::middleware('permission:sales')->group(function () {
+        Route::resource('orders', Admin\OrderController::class)->only(['index', 'create', 'store', 'show']);
+        Route::post('orders/{order}/{step}', [Admin\OrderController::class, 'step'])->whereIn('step', ['paid', 'cancel', 'refund'])->name('orders.step');
+        Route::resource('access', Admin\AccessGrantController::class)->only(['index', 'update'])->parameters(['access' => 'grant']);
+        Route::resource('plans', Admin\AccessPlanController::class)->except('show');
     });
 
     Route::middleware('permission:website')->group(function () {
@@ -152,6 +187,8 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->name('admin.')->group(
     Route::middleware('role:admin')->group(function () {
         Route::get('features', [Admin\FeatureController::class, 'edit'])->name('features.edit');
         Route::put('features', [Admin\FeatureController::class, 'update'])->name('features.update');
+        Route::get('payment-settings', [Admin\PaymentSettingsController::class, 'edit'])->name('payment-settings.edit');
+        Route::put('payment-settings', [Admin\PaymentSettingsController::class, 'update'])->name('payment-settings.update');
         Route::get('quote-defaults', [Admin\QuoteDefaultsController::class, 'edit'])->name('quote-defaults.edit');
         Route::put('quote-defaults', [Admin\QuoteDefaultsController::class, 'update'])->name('quote-defaults.update');
         Route::resource('outbox', Admin\OutboxController::class)->only(['index', 'show', 'store', 'update'])->parameters(['outbox' => 'message']);

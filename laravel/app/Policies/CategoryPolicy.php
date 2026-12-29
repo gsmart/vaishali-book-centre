@@ -9,13 +9,13 @@ use App\Models\User;
 
 /**
  * The owner manages all categories. Staff manage the ones of their areas:
- * Boxes for box categories, Designs for design categories.
+ * Boxes for box categories, Designs for design categories, Catalogues for digital collections.
  */
 class CategoryPolicy
 {
     public function viewAny(User $user): bool
     {
-        return $user->hasPermission(Permission::Boxes, Permission::Designs);
+        return $user->hasPermission(Permission::Boxes, Permission::Designs, Permission::Catalogues);
     }
 
     public function create(User $user, ?CategoryType $type = null): bool
@@ -38,6 +38,7 @@ class CategoryPolicy
         return match ($type) {
             CategoryType::Design => $user->hasPermission(Permission::Designs),
             CategoryType::Box => $user->hasPermission(Permission::Boxes),
+            CategoryType::Title => $user->hasPermission(Permission::Catalogues),
         };
     }
 }

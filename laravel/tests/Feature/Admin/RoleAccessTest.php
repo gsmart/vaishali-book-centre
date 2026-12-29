@@ -26,6 +26,12 @@ class RoleAccessTest extends TestCase
             'features' => ['/admin/features', ['admin']],
             'outbox' => ['/admin/outbox', ['admin']],
             'activity' => ['/admin/activity', ['admin']],
+            'digital catalogues' => ['/admin/digital-titles', ['admin']],
+            'orders' => ['/admin/orders', ['admin']],
+            'new order' => ['/admin/orders/create', ['admin']],
+            'access' => ['/admin/access', ['admin']],
+            'plans' => ['/admin/plans', ['admin']],
+            'payment settings' => ['/admin/payment-settings', ['admin']],
             'enquiries' => ['/admin/enquiries', ['admin', 'staff']],
         ];
     }
@@ -50,9 +56,15 @@ class RoleAccessTest extends TestCase
         }
     }
 
-    public function test_dashboard_works_for_every_role(): void
+    public function test_customers_go_to_their_account_instead_of_the_dashboard(): void
     {
-        foreach (['admin', 'designer', 'staff', 'jeweller'] as $role) {
+        $this->actingAs(User::factory()->create())->get('/dashboard')->assertRedirect('/account');
+        $this->get('/account')->assertOk();
+    }
+
+    public function test_dashboard_works_for_every_team_role(): void
+    {
+        foreach (['admin', 'designer', 'staff'] as $role) {
             $this->actingAs(User::factory()->create(['role' => $role, 'permissions' => $role === 'staff' ? ['boxes', 'enquiries'] : null]))
                 ->get('/dashboard')
                 ->assertOk();
