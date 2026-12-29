@@ -83,5 +83,5 @@ Public pages share `layouts/site`, `partials/site` and `public/css/site.css`; st
 - Memberships, commissions, payouts and reports
 - Enquiry CSV export, SMS alerts, designer review emails
 - Content for Archive, Social Media, Videography and Subscription (`site/coming-soon` for now)
-- AI page: the two banner photos (`ai-brand-videos-model.webp`, `ai_campaign_edit.webp` in `html/media/banner`), the films, and quarterly and yearly prices
+- AI page: the films, and quarterly and yearly prices
 - Real FAQ answers (`/faq` has theme text, is not linked and is marked noindex)
